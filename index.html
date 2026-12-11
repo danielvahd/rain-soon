@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rain soon</title>
-<meta name="claude:search" content="A rain nowcast page that says how likely rain is at your location in the next 15 minutes and the next hour, each with a confidence level. It reads the latest weather radar pictures, works out which way the rain is moving, and blends that with a weather model. It shows a dark radar scope around your position, a bar for every five minutes of the coming hour, and a button that opens a full-screen animated rain radar map. Also called a rain radar, precipitation nowcast or will-it-rain checker.">
+<meta name="claude:search" content="A rain nowcast page that says how likely rain is at your location in the next 15 minutes and the next hour, each with a confidence level. It reads the latest weather radar pictures, works out which way the rain is moving, and blends that with a weather model. It shows a dark radar scope around your position, a bar for every five minutes of the coming hour, and a button that opens a full-screen animated rain radar map. A step-by-step explanation of the calculation is included. Also called a rain radar, precipitation nowcast or will-it-rain checker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -91,6 +91,18 @@ h3{font-size:22px;line-height:1.2;margin:0 0 16px;font-weight:700;letter-spacing
 #mclose{margin-left:auto}
 #map{flex:1;min-height:0;background:#dfe6ea}
 .mnote{margin:0;padding:8px 16px;font-size:13px;color:var(--muted)}
+.calc .wrap{max-width:900px}
+.lede{font-size:17px;max-width:70ch;margin:0 0 18px}
+.steps{padding-left:22px;margin:0 0 24px}
+.steps li{margin-bottom:14px;max-width:72ch}
+.steps b{font-weight:500}
+.calc code{font-size:14px;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.ctab{border-collapse:collapse;width:100%;font-size:15px}
+.ctab th,.ctab td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.ctab th{font-weight:500;color:var(--muted)}
+.ctab td:last-child{white-space:nowrap}
+.small{font-size:14px;color:var(--muted);margin:14px 0 0}
+@media(max-width:600px){.ctab td:last-child{white-space:normal}}
 @media(max-width:820px){.main .wrap{grid-template-columns:minmax(0,1fr)}.scope{order:-1}.scope .fig{margin:0 auto;max-width:440px}figcaption{margin:14px auto 0;max-width:440px}}
 @media(max-width:600px){.about .wrap{grid-template-columns:minmax(0,1fr)}.bars{height:150px;gap:3px}.ticks{gap:3px}.col .v{font-size:11px}.ticks span:nth-child(even){visibility:hidden}.top .wrap{display:block}.ctl{margin-top:14px}}
 @media(prefers-reduced-motion:reduce){.meter i,.col .b{transition:none}}
@@ -134,7 +146,8 @@ h3{font-size:22px;line-height:1.2;margin:0 0 16px;font-weight:700;letter-spacing
 <section class="band about"><div class="wrap">
   <div><h3>Where the numbers come from</h3>
     <p>The radar pictures come from <a href="https://www.rainviewer.com/api.html">RainViewer</a>, which collects the Israel Meteorological Service radars every 10 minutes. The page takes the last half hour of pictures, works out which way and how fast the rain is moving, and slides the latest picture forward to see what passes over you.</p>
-    <p>That is blended with the hourly rain chance from the <a href="https://open-meteo.com/">Open-Meteo</a> weather model, which matters more for the full hour because showers can form out of nothing.</p></div>
+    <p>That is blended with the hourly rain chance from the <a href="https://open-meteo.com/">Open-Meteo</a> weather model, which matters more for the full hour because showers can form out of nothing.</p>
+    <p><a href="#how">See every step of the calculation</a></p></div>
   <div><h3>What it can't do yet</h3><ul>
     <li>It can't see rain that hasn't formed yet, so a dry radar can still turn wet within the hour.</li>
     <li>Radar pictures arrive 5 to 15 minutes late, and the page counts that delay in.</li>
@@ -147,6 +160,36 @@ h3{font-size:22px;line-height:1.2;margin:0 0 16px;font-weight:700;letter-spacing
   <div id="map"></div>
   <p class="mnote" id="mnote">Radar: RainViewer, from the Israel Meteorological Service radars. The yellow line shows where rain that reaches you in the next hour is now.</p>
 </div>
+<section class="band calc" id="how"><div class="wrap">
+  <h3>How the estimate is calculated</h3>
+  <p class="lede">Every 5 minutes the page repeats the nine steps below. The radar answers "what is already raining, and where is it going". The weather model answers "how likely is new rain to form". The two are blended, and a confidence score says how much to trust the result.</p>
+  <ol class="steps">
+    <li><b>Get the latest radar pictures.</b> The page reads RainViewer's list of radar pictures and takes the newest 4. They are 10 minutes apart, so together they cover the last 30 minutes. For each picture it downloads a 3&times;3 block of 256-pixel map tiles at zoom level 7, centred on the tile you are in. That makes a 768&times;768 pixel picture about 800 km across, where one pixel is about 1 km at Israel's latitude.</li>
+    <li><b>Turn colours back into rain strength.</b> RainViewer paints rain in a fixed colour scale. Each pixel's colour is matched to the nearest colour in RainViewer's published table, which gives a radar reflectivity in dBZ, from &minus;10 to 64. Pixels are then grouped into 2&times;2 blocks, keeping the strongest value in each, which gives a grid of 384&times;384 cells, each about 2.1 km wide.</li>
+    <li><b>Decide what counts as rain.</b> A cell counts as rain at <code>20 dBZ</code> or more. By the usual Marshall&ndash;Palmer relation <code>Z = 200&middot;R<sup>1.6</sup></code>, that is about 0.6 mm of rain per hour, a light but real shower. If fewer than 0.2% of the cells within 120 km of you are rain, the page treats the area as dry and skips the motion step.</li>
+    <li><b>Work out how the rain is moving.</b> The page compares the oldest picture with the newest one, 30 minutes apart, inside a square about 330 km wide around you. It slides the old picture by every offset up to about 40 cells (roughly 80 km), first in steps of 2 cells and then &plusmn;1 cell around the best one. For each offset it measures the average difference in rain strength, counting only cells where either picture has rain, and keeps the offset with the smallest difference. Dividing that offset by the time between the pictures gives a speed and direction. It does the same with a 20-minute pair, averages the two answers, and records how far apart they were as the <i>motion disagreement</i> in km/h.</li>
+    <li><b>Slide the rain forward.</b> For each time ahead L = 0, 5, 10&hellip; 60 minutes, the page adds the age of the newest picture, which is usually 5 to 15 minutes, to get t. Rain that will be over you at that time is now about <code>speed &times; t</code> upwind, so it looks at a circle centred there. The circle's radius grows with time and speed, because the further ahead the guess, the less exact it is: <code>r = 2 km + 0.08&middot;t + 0.18&middot;speed&middot;t</code>, with speed in km per minute.</li>
+    <li><b>Turn each circle into a chance.</b> The chance for time L is the share of rain cells inside its circle, with cells near the centre counting more: weight <code>1 &minus; 0.5&middot;(d/r)<sup>2</sup></code>, where d is the distance from the centre. These 13 numbers are the 5-minute bars on the page. The first time with a chance of 50% or more is the "arrives in about N minutes" figure.</li>
+    <li><b>Combine the bars into one chance per window.</b> The radar chance for the next 15 minutes uses the bars for 0 to 15 minutes, and the one for the next hour uses all 13. Rain at one time is linked to rain 5 minutes later, so the bars can't simply be multiplied as if independent. The page uses <code>P = max(highest bar, 1 &minus; &prod;(1 &minus; p<sub>L</sub>)<sup>0.4</sup>)</code>, which grows when several bars show some chance without double-counting them.</li>
+    <li><b>Ask the weather model.</b> Open-Meteo gives the chance of rain for this hour (p0) and the next hour (p1). The 15-minute model chance is p0, raised to at least 60% if the model's own 15-minute forecast has 0.1 mm or more for now. The one-hour model chance spans the two hours, using f, the part of the current hour still left: <code>1 &minus; (1 &minus; p0&middot;max(f, 0.25))&middot;(1 &minus; p1&middot;(1 &minus; f))</code>. Outside Europe and North America the model's 15-minute values are filled in from its hourly ones, so the radar matters more.</li>
+    <li><b>Blend, then score the confidence.</b> Next 15 minutes = <code>0.85 &times; radar + 0.15 &times; model</code>. Next hour = <code>0.65 &times; radar + 0.35 &times; model</code>, and never less than 95% of the 15-minute figure. If the radar fails to load, the model is used alone. The confidence score then starts from a base and moves with how much the inputs can be trusted, as the table shows. It is kept between 5 and 95. 70 or more is High, 45 to 69 is Medium, and below 45 is Low.</li>
+  </ol>
+  <div class="scroll"><table class="ctab">
+    <thead><tr><th>What the page checks</th><th>Change to the score</th></tr></thead>
+    <tbody>
+      <tr><td>Radar loaded</td><td>starts at 78</td></tr>
+      <tr><td>Weather model only</td><td>starts at 38, or 34 for the hour</td></tr>
+      <tr><td>Newest radar picture older than 15 minutes</td><td>&minus;1 per extra minute</td></tr>
+      <tr><td>No rain on the radar within 120 km</td><td>+8</td></tr>
+      <tr><td>The two motion estimates differ by more than 25 km/h</td><td>&minus;8 to &minus;20</td></tr>
+      <tr><td>Fewer than 3 radar pictures loaded</td><td>&minus;10</td></tr>
+      <tr><td>Next hour rather than next 15 minutes</td><td>&minus;12</td></tr>
+      <tr><td>Radar and model disagree</td><td>up to &minus;18 for the hour, &minus;10 for 15 minutes</td></tr>
+      <tr><td>Your spot is outside radar coverage</td><td>&minus;30</td></tr>
+      <tr><td>The answer is near 0% or 100% rather than 50%</td><td>up to +8, or down to &minus;8 near 50%</td></tr>
+    </tbody></table></div>
+  <p class="small">These weights are hand-set first guesses, not fitted to past rain. Comparing the page's answers with what actually fell over a few rainy weeks is the way to tune them.</p>
+</div></section>
 <footer class="band"><div class="wrap foot"><span id="status">Starting…</span><button id="refresh" type="button">Refresh</button></div></footer>
 <script>
 {
