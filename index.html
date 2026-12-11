@@ -90,6 +90,7 @@ h3{font-size:22px;line-height:1.2;margin:0 0 16px;font-weight:700;letter-spacing
 #mslider{flex:1 1 140px;accent-color:var(--yel);min-height:44px}
 #mclose{margin-inline-start:auto}
 #map{flex:1;min-height:0;background:#dfe6ea}
+.mepin{background:none;border:0}.mepin svg{display:block;filter:drop-shadow(0 2px 3px #0007)}.metip{font:500 14px Rubik,system-ui,sans-serif}
 .mnote{margin:0;padding:8px 16px;font-size:13px;color:var(--muted)}
 .calc .wrap{max-width:900px}
 .lede{font-size:17px;max-width:70ch;margin:0 0 18px}
@@ -173,7 +174,7 @@ html[lang=he] h1,html[lang=he] h3,html[lang=he] .pct{letter-spacing:0}
 <div class="mapwrap" id="mapwrap" hidden role="dialog" aria-modal="true" data-ta="mapdlg">
   <div class="mapbar"><b data-t="radar">מכ״ם גשם</b><span id="mtime"></span><button id="mplay" type="button"></button><input type="range" id="mslider" min="0" max="0" value="0" data-ta="mtime"><button id="mclose" type="button" class="ghost" data-t="close">סגירה</button></div>
   <div id="map"></div>
-  <p class="mnote" id="mnote" data-t="mnote">מכ״ם: RainViewer, מנתוני מכ״מי השירות המטאורולוגי הישראלי. הקו הצהוב מראה איפה נמצא עכשיו הגשם שיגיע אליך בשעה הקרובה.</p>
+  <p class="mnote" id="mnote" data-t="mnote">מכ״ם: RainViewer, מנתוני מכ״מי השירות המטאורולוגי הישראלי. הסיכה הצהובה היא המיקום שלך, והקו הצהוב מראה איפה נמצא עכשיו הגשם שיגיע אליך בשעה הקרובה.</p>
 </div>
 <section class="band calc" id="how"><div class="wrap">
   <h3 data-t="how">איך מחושבת ההערכה</h3>
@@ -244,9 +245,9 @@ const TX={
 he:{title:"גשם בקרוב",h1:"האם יירד גשם בקרוב?",near:"ליד",mapbtn:"מפת גשם",coords:"קואורדינטות",lat:"קו רוחב",lon:"קו אורך",check:"לבדוק את הנקודה הזו",retry:"לנסות נתונים חיים",
   n15:"ב־15 הדקות הקרובות",n60:"בשעה הקרובה",conf:"ודאות",cap:"תמונת המכ״ם האחרונה, 75 ק״מ סביבך. הקו המקווקו מראה איפה נמצא עכשיו הגשם שיגיע אליך בעוד 15 ובעוד 60 דקות.",
   mapbtn2:"לפתוח את מפת הגשם המלאה",lg1:"קל",lg2:"בינוני",lg3:"חזק",lg4:"חזק מאוד",tl:"הסיכוי לגשם אצלך, כל 5 דקות",radar:"מכ״ם גשם",close:"סגירה",
-  mnote:"מכ״ם: RainViewer, מנתוני מכ״מי השירות המטאורולוגי הישראלי. הקו הצהוב מראה איפה נמצא עכשיו הגשם שיגיע אליך בשעה הקרובה.",how:"איך מחושבת ההערכה",refresh:"רענון",
+  mnote:"מכ״ם: RainViewer, מנתוני מכ״מי השירות המטאורולוגי הישראלי. הסיכה הצהובה היא המיקום שלך, והקו הצהוב מראה איפה נמצא עכשיו הגשם שיגיע אליך בשעה הקרובה.",how:"איך מחושבת ההערכה",refresh:"רענון",
   city:"בחירת עיר",scope:"תמונת המכ״ם סביב המיקום שלך",mapdlg:"מפת גשם",mtime:"זמן המכ״ם",other:"English",otherLang:"en",
-  pick:"בחירת עיר",useLoc:"המיקום שלי",finding:"מאתר…",checking:"בודק את המכ״ם.",starting:"מתחיל…",loading:"טוען…",pause:"השהיה",play:"הפעלה",
+  pick:"בחירת עיר",here:"המיקום שלך",useLoc:"המיקום שלי",finding:"מאתר…",checking:"בודק את המכ״ם.",starting:"מתחיל…",loading:"טוען…",pause:"השהיה",play:"הפעלה",
   yourLoc:(a,b)=>`המיקום שלך (${a}, ${b})`,
   dry15r:"יבש. שום גשם במכ״ם לא נע לכיוונך.",dry15m:"יבש, לפי מודל מזג האוויר.",dry60:"סביר מאוד שיהיה יבש בשעה הקרובה.",
   prob:"כנראה יבש, עם סיכוי קטן לממטר חולף.",couldA:a=>`ייתכן גשם. ממטרים עשויים להגיע בעוד כ־${a} דקות.`,could:"ייתכן גשם. הסיכוי קרוב לחצי.",
@@ -264,9 +265,9 @@ he:{title:"גשם בקרוב",h1:"האם יירד גשם בקרוב?",near:"לי
 en:{title:"Rain soon",h1:"Will it rain soon?",near:"Near",mapbtn:"Rain map",coords:"Coordinates",lat:"Latitude",lon:"Longitude",check:"Check this spot",retry:"Try live data",
   n15:"Next 15 minutes",n60:"Next hour",conf:"Confidence",cap:"Latest radar picture, 75 km around you. The dashed line shows where rain that reaches you in 15 and 60 minutes is now.",
   mapbtn2:"Open the full rain map",lg1:"light",lg2:"moderate",lg3:"heavy",lg4:"very heavy",tl:"Chance of rain at your spot, every 5 minutes",radar:"Rain radar",close:"Close",
-  mnote:"Radar: RainViewer, from the Israel Meteorological Service radars. The yellow line shows where rain that reaches you in the next hour is now.",how:"How the estimate is calculated",refresh:"Refresh",
+  mnote:"Radar: RainViewer, from the Israel Meteorological Service radars. The yellow pin is your location, and the yellow line shows where rain that reaches you in the next hour is now.",how:"How the estimate is calculated",refresh:"Refresh",
   city:"Choose a city",scope:"Radar picture around your location",mapdlg:"Rain map",mtime:"Radar time",other:"עברית",otherLang:"he",
-  pick:"Pick a city",useLoc:"Use my location",finding:"Finding you…",checking:"Checking the radar.",starting:"Starting…",loading:"Loading…",pause:"Pause",play:"Play",
+  pick:"Pick a city",here:"You are here",useLoc:"Use my location",finding:"Finding you…",checking:"Checking the radar.",starting:"Starting…",loading:"Loading…",pause:"Pause",play:"Play",
   yourLoc:(a,b)=>`your location (${a}, ${b})`,
   dry15r:"Dry. Nothing on the radar is heading your way.",dry15m:"Dry, going by the weather model.",dry60:"Very likely dry for the next hour.",
   prob:"Probably dry, with a small chance of a passing shower.",couldA:a=>`Could rain. Showers may arrive in about ${a} minutes.`,could:"Could rain. It's close to even.",
@@ -466,6 +467,7 @@ $("manform").addEventListener("submit",e=>{e.preventDefault();const la=parseFloa
   if(!(la>=-80&&la<=80&&lo>=-180&&lo<=180)){$("manerr").textContent=T("manErr");return}
   $("manerr").textContent="";$("man").open=false;setLoc({lat:la,lon:lo})});
 $("refresh").addEventListener("click",()=>run());$("retry").addEventListener("click",()=>run());
+const PIN='<svg width="34" height="46" viewBox="0 0 34 46" aria-hidden="true"><path d="M17 44C17 44 3 26.5 3 16a14 14 0 0 1 28 0c0 10.5-14 28-14 28z" fill="#ffc500" stroke="#063a56" stroke-width="3"/><circle cx="17" cy="16" r="5.5" fill="#063a56"/></svg>';
 let mapS={map:null,layers:[],i:0,timer:null,meta:0,me:null,path:null};
 function loadLeaflet(){if(window.L)return Promise.resolve();return new Promise((ok,no)=>{const l=document.createElement("link");l.rel="stylesheet";l.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(l);
   const s=document.createElement("script");s.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";s.onload=()=>ok();s.onerror=()=>no(new Error("map library didn't load"));document.head.appendChild(s)})}
@@ -474,7 +476,7 @@ function showFrame(i){const n=mapS.layers.length;if(!n)return;mapS.i=(i+n)%n;map
 function playMap(on){clearInterval(mapS.timer);mapS.timer=null;$("mplay").textContent=T(on?"pause":"play");if(!on)return;
   mapS.timer=setInterval(()=>{if(mapS.i==mapS.layers.length-1&&!mapS.hold){mapS.hold=true;return}mapS.hold=false;showFrame(mapS.i+1)},700)}
 function markMe(){const m=mapS.map,l=st.loc;if(!m)return;if(mapS.me)mapS.me.remove();if(mapS.path)mapS.path.remove();mapS.path=null;
-  mapS.me=L.circleMarker([l.lat,l.lon],{radius:7,color:"#ffc500",weight:3,fillColor:"#fff",fillOpacity:1}).addTo(m).bindTooltip(placeName(l));
+  mapS.me=L.marker([l.lat,l.lon],{icon:L.divIcon({className:"mepin",html:PIN,iconSize:[34,46],iconAnchor:[17,44],tooltipAnchor:[0,-44]}),zIndexOffset:1000,keyboard:false,title:placeName(l)}).addTo(m).bindTooltip(l.gps?T("here"):placeName(l),{permanent:true,direction:"top",className:"metip"});
   const nc=st.res&&st.res.res&&st.res.res.nc;if(nc&&nc.speed>.05&&!st.res.res.demo){const km=st.res.geo.km,t=60+nc.age,dx=-nc.v.x*t*km,dy=nc.v.y*t*km;
     mapS.path=L.polyline([[l.lat,l.lon],[l.lat+dy/110.57,l.lon+dx/(111.32*Math.cos(l.lat*Math.PI/180))]],{color:"#ffc500",weight:3,dashArray:"6 6"}).addTo(m)}}
 async function openMap(){
