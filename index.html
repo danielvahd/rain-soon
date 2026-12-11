@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rain soon</title>
-<meta name="claude:search" content="A rain nowcast page that says how likely rain is at your location in the next 15 minutes and the next hour, each with a confidence level. It reads the latest weather radar pictures, works out which way the rain is moving, and blends that with a weather model. It shows a dark radar scope around your position, a bar for every five minutes of the coming hour, and a button that opens a full-screen animated rain radar map. A step-by-step explanation of the calculation is included. Also called a rain radar, precipitation nowcast or will-it-rain checker.">
+<title>גשם בקרוב</title>
+<meta name="claude:search" content="A rain nowcast page that says how likely rain is at your location in the next 15 minutes and the next hour, each with a confidence level. It reads the latest weather radar pictures, works out which way the rain is moving, and blends that with a weather model. It shows a dark radar scope around your position, a bar for every five minutes of the coming hour, and a button that opens a full-screen animated rain radar map. A step-by-step explanation of the calculation is included. The page opens in Hebrew, with a button to switch to English. Also called a rain radar, precipitation nowcast or will-it-rain checker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -36,7 +36,7 @@ select{background:#0b4a6c;color:#fff;border:1px solid #5b8aa6;padding:0 10px}
 details.man{position:relative}
 details.man summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 14px;border:1px solid #5b8aa6;border-radius:10px}
 details.man summary::-webkit-details-marker{display:none}
-.manbox{position:absolute;right:0;top:52px;z-index:5;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;width:min(300px,86vw);box-shadow:0 8px 24px #0004}
+.manbox{position:absolute;inset-inline-end:0;top:52px;z-index:5;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;width:min(300px,86vw);box-shadow:0 8px 24px #0004}
 .manbox label{display:block;font-size:14px;color:var(--muted);margin-bottom:8px}
 .manbox input{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 10px;margin-top:2px}
 .manbox p{font-size:13px;color:var(--muted);margin:4px 0 10px}
@@ -49,7 +49,7 @@ details.man summary::-webkit-details-marker{display:none}
 .ans{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--bg)}
 .ans h2{margin:0;font-size:17px;font-weight:500;color:var(--muted)}
 .pct{font-size:clamp(56px,9vw,84px);font-weight:700;line-height:1;letter-spacing:-.03em;margin:6px 0 4px;font-variant-numeric:tabular-nums}
-.pct small{font-size:.42em;font-weight:500;margin-left:2px}
+.pct small{font-size:.42em;font-weight:500;margin-inline-start:2px}
 .verdict{margin:0 0 12px;font-size:17px}
 .conf{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;font-size:14px;color:var(--muted)}
 .conf b{color:var(--ink);font-weight:500;white-space:nowrap}
@@ -59,9 +59,9 @@ details.man summary::-webkit-details-marker{display:none}
 .now{margin:0;font-size:15px;color:var(--muted)}
 .hot .pct{color:light-dark(#b35c00,var(--yel))}
 figure{margin:0}
-.scope .fig{position:relative;aspect-ratio:1;width:100%;max-width:560px;margin-left:auto;border-radius:50%;background:var(--scope);box-shadow:0 0 0 6px light-dark(#dfeaf0,#11293a)}
+.scope .fig{position:relative;aspect-ratio:1;width:100%;max-width:560px;margin-inline-start:auto;border-radius:50%;background:var(--scope);box-shadow:0 0 0 6px light-dark(#dfeaf0,#11293a)}
 .scope canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
-figcaption{font-size:14px;color:var(--muted);margin-top:14px;max-width:560px;margin-left:auto}
+figcaption{font-size:14px;color:var(--muted);margin-top:14px;max-width:560px;margin-inline-start:auto}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
 .legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
@@ -76,7 +76,7 @@ h3{font-size:22px;line-height:1.2;margin:0 0 16px;font-weight:700;letter-spacing
 .about{background:var(--panel)}
 .about .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
 .about p,.about li{max-width:68ch}
-.about ul{padding-left:20px;margin:0}
+.about ul{padding-inline-start:20px;margin:0}
 .about li{margin-bottom:6px}
 .about a{color:var(--blue)}
 .foot{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
@@ -88,20 +88,24 @@ h3{font-size:22px;line-height:1.2;margin:0 0 16px;font-weight:700;letter-spacing
 .mapbar b{font-size:18px}
 #mtime{font-variant-numeric:tabular-nums;white-space:nowrap;color:#cfe6f2}
 #mslider{flex:1 1 140px;accent-color:var(--yel);min-height:44px}
-#mclose{margin-left:auto}
+#mclose{margin-inline-start:auto}
 #map{flex:1;min-height:0;background:#dfe6ea}
 .mnote{margin:0;padding:8px 16px;font-size:13px;color:var(--muted)}
 .calc .wrap{max-width:900px}
 .lede{font-size:17px;max-width:70ch;margin:0 0 18px}
-.steps{padding-left:22px;margin:0 0 24px}
+.steps{padding-inline-start:22px;margin:0 0 24px}
 .steps li{margin-bottom:14px;max-width:72ch}
 .steps b{font-weight:500}
-.calc code{font-size:14px;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.calc code{direction:ltr;unicode-bidi:isolate;font-size:14px;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
 .ctab{border-collapse:collapse;width:100%;font-size:15px}
-.ctab th,.ctab td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.ctab th,.ctab td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .ctab th{font-weight:500;color:var(--muted)}
 .ctab td:last-child{white-space:nowrap}
 .small{font-size:14px;color:var(--muted);margin:14px 0 0}
+html[lang=he] [data-lang=en],html[lang=en] [data-lang=he]{display:none!important}
+html[lang=he] h1,html[lang=he] h3,html[lang=he] .pct{letter-spacing:0}
+.manbox input{direction:ltr;text-align:start}
+#lang{font-weight:500}
 @media(max-width:600px){.ctab td:last-child{white-space:normal}}
 @media(max-width:820px){.main .wrap{grid-template-columns:minmax(0,1fr)}.scope{order:-1}.scope .fig{margin:0 auto;max-width:440px}figcaption{margin:14px auto 0;max-width:440px}}
 @media(max-width:600px){.about .wrap{grid-template-columns:minmax(0,1fr)}.bars{height:150px;gap:3px}.ticks{gap:3px}.col .v{font-size:11px}.ticks span:nth-child(even){visibility:hidden}.top .wrap{display:block}.ctl{margin-top:14px}}
@@ -110,58 +114,99 @@ h3{font-size:22px;line-height:1.2;margin:0 0 16px;font-weight:700;letter-spacing
 </head>
 <body>
 <header class="band top"><div class="wrap">
-  <div><h1>Will it rain soon?</h1><p class="where">Near <b id="place">your location</b></p></div>
+  <div><h1 data-t="h1">האם יירד גשם בקרוב?</h1><p class="where"><span data-t="near">ליד</span> <b id="place"></b></p></div>
   <div class="ctl">
-    <button id="mapbtn" type="button">Rain map</button>
-    <button id="geo" type="button" class="ghost">Use my location</button>
-    <select id="preset" aria-label="Choose a city"></select>
-    <details class="man" id="man"><summary>Coordinates</summary>
+    <button id="mapbtn" type="button" data-t="mapbtn">מפת גשם</button>
+    <button id="geo" type="button" class="ghost"></button>
+    <select id="preset" data-ta="city"></select>
+    <details class="man" id="man"><summary data-t="coords">קואורדינטות</summary>
       <form class="manbox" id="manform">
-        <label>Latitude<input id="lat" inputmode="decimal" placeholder="32.0853"></label>
-        <label>Longitude<input id="lon" inputmode="decimal" placeholder="34.7818"></label>
+        <label><span data-t="lat">קו רוחב</span><input id="lat" inputmode="decimal" placeholder="32.0853"></label>
+        <label><span data-t="lon">קו אורך</span><input id="lon" inputmode="decimal" placeholder="34.7818"></label>
         <p id="manerr"></p>
-        <button type="submit">Check this spot</button>
+        <button type="submit" data-t="check">לבדוק את הנקודה הזו</button>
       </form>
     </details>
+    <button id="lang" type="button" class="ghost"></button>
   </div>
 </div></header>
-<div class="band banner" id="banner" hidden><div class="wrap"><p id="bannertext"></p><button id="retry" type="button">Try live data</button></div></div>
+<div class="band banner" id="banner" hidden><div class="wrap"><p id="bannertext"></p><button id="retry" type="button" data-t="retry">לנסות נתונים חיים</button></div></div>
 <main class="band main"><div class="wrap">
   <section class="answers" aria-live="polite">
-    <article class="ans" id="a15"><h2>Next 15 minutes</h2><div class="pct"><span id="p15">…</span><small>%</small></div><p class="verdict" id="v15">Checking the radar.</p>
-      <div class="conf"><span>Confidence</span><b id="c15">…</b><div class="meter"><i id="m15"></i></div><p class="why" id="w15"></p></div></article>
-    <article class="ans" id="a60"><h2>Next hour</h2><div class="pct"><span id="p60">…</span><small>%</small></div><p class="verdict" id="v60"> </p>
-      <div class="conf"><span>Confidence</span><b id="c60">…</b><div class="meter"><i id="m60"></i></div><p class="why" id="w60"></p></div></article>
+    <article class="ans" id="a15"><h2 data-t="n15">ב־15 הדקות הקרובות</h2><div class="pct"><span id="p15">…</span><small>%</small></div><p class="verdict" id="v15"></p>
+      <div class="conf"><span data-t="conf">ודאות</span><b id="c15">…</b><div class="meter"><i id="m15"></i></div><p class="why" id="w15"></p></div></article>
+    <article class="ans" id="a60"><h2 data-t="n60">בשעה הקרובה</h2><div class="pct"><span id="p60">…</span><small>%</small></div><p class="verdict" id="v60"> </p>
+      <div class="conf"><span data-t="conf">ודאות</span><b id="c60">…</b><div class="meter"><i id="m60"></i></div><p class="why" id="w60"></p></div></article>
     <p class="now" id="now"></p>
   </section>
-  <figure class="scope"><div class="fig"><canvas id="sc" role="img" aria-label="Radar picture around your location"></canvas></div>
-    <figcaption><span id="cap">Latest radar picture, 75 km around you. The dashed line shows where rain that reaches you in 15 and 60 minutes is now.</span>
-      <button id="mapbtn2" type="button" class="mapopen">Open the full rain map</button>
-      <span class="legend"><span><i style="background:#36bae5"></i>light</span><span><i style="background:#005b8e"></i>moderate</span><span><i style="background:#ffc500"></i>heavy</span><span><i style="background:#e62800"></i>very heavy</span></span></figcaption></figure>
+  <figure class="scope"><div class="fig"><canvas id="sc" role="img" data-ta="scope"></canvas></div>
+    <figcaption><span id="cap" data-t="cap">תמונת המכ״ם האחרונה, 75 ק״מ סביבך. הקו המקווקו מראה איפה נמצא עכשיו הגשם שיגיע אליך בעוד 15 ובעוד 60 דקות.</span>
+      <button id="mapbtn2" type="button" class="mapopen" data-t="mapbtn2">לפתוח את מפת הגשם המלאה</button>
+      <span class="legend"><span><i style="background:#36bae5"></i><span data-t="lg1">קל</span></span><span><i style="background:#005b8e"></i><span data-t="lg2">בינוני</span></span><span><i style="background:#ffc500"></i><span data-t="lg3">חזק</span></span><span><i style="background:#e62800"></i><span data-t="lg4">חזק מאוד</span></span></span></figcaption></figure>
 </div></main>
 <section class="band tl"><div class="wrap">
-  <h3>Chance of rain at your spot, every 5 minutes</h3>
+  <h3 data-t="tl">הסיכוי לגשם אצלך, כל 5 דקות</h3>
   <div class="bars" id="bars"></div><div class="ticks" id="ticks"></div>
 </div></section>
 <section class="band about"><div class="wrap">
-  <div><h3>Where the numbers come from</h3>
+  <div data-lang="he"><h3>מאיפה המספרים מגיעים</h3>
+    <p>תמונות המכ״ם מגיעות מ־<a href="https://www.rainviewer.com/api.html">RainViewer</a>, שאוסף את נתוני מכ״מי השירות המטאורולוגי הישראלי כל 10 דקות. הדף לוקח את התמונות של חצי השעה האחרונה, מחשב לאיזה כיוון ובאיזו מהירות הגשם נע, ומזיז את התמונה האחרונה קדימה בזמן כדי לראות מה יעבור מעליך.</p>
+    <p>התוצאה משולבת עם הסיכוי השעתי לגשם ממודל מזג האוויר של <a href="https://open-meteo.com/">Open-Meteo</a>. המודל חשוב יותר לשעה המלאה, כי ממטרים יכולים להיווצר משום מקום.</p>
+    <p><a href="#how">לכל שלבי החישוב</a></p></div>
+  <div data-lang="he"><h3>מה הדף עוד לא יודע לעשות</h3><ul>
+    <li>הוא לא רואה גשם שעוד לא נוצר, כך שמכ״ם יבש עדיין יכול להתחלף בגשם בתוך השעה.</li>
+    <li>תמונות המכ״ם מגיעות באיחור של 5 עד 15 דקות, והדף מביא את העיכוב הזה בחשבון.</li>
+    <li>ההנחה היא שהגשם שומר על המהירות, הכיוון והעוצמה שלו. סופות שמתחזקות, נחלשות או משנות כיוון יטעו אותו.</li>
+    <li>רחוק מהמכ״מים, או מאחורי הרים, גשם קל עלול להתפספס.</li>
+  </ul></div>
+  <div data-lang="en"><h3>Where the numbers come from</h3>
     <p>The radar pictures come from <a href="https://www.rainviewer.com/api.html">RainViewer</a>, which collects the Israel Meteorological Service radars every 10 minutes. The page takes the last half hour of pictures, works out which way and how fast the rain is moving, and slides the latest picture forward to see what passes over you.</p>
     <p>That is blended with the hourly rain chance from the <a href="https://open-meteo.com/">Open-Meteo</a> weather model, which matters more for the full hour because showers can form out of nothing.</p>
     <p><a href="#how">See every step of the calculation</a></p></div>
-  <div><h3>What it can't do yet</h3><ul>
+  <div data-lang="en"><h3>What it can't do yet</h3><ul>
     <li>It can't see rain that hasn't formed yet, so a dry radar can still turn wet within the hour.</li>
     <li>Radar pictures arrive 5 to 15 minutes late, and the page counts that delay in.</li>
     <li>Rain is assumed to keep its speed, direction and strength. Storms that grow, fade or turn will fool it.</li>
     <li>Away from the radars, or behind mountains, light rain can be missed.</li>
   </ul></div>
 </div></section>
-<div class="mapwrap" id="mapwrap" hidden role="dialog" aria-modal="true" aria-label="Rain map">
-  <div class="mapbar"><b>Rain radar</b><span id="mtime">Loading…</span><button id="mplay" type="button">Pause</button><input type="range" id="mslider" min="0" max="0" value="0" aria-label="Radar time"><button id="mclose" type="button" class="ghost">Close</button></div>
+<div class="mapwrap" id="mapwrap" hidden role="dialog" aria-modal="true" data-ta="mapdlg">
+  <div class="mapbar"><b data-t="radar">מכ״ם גשם</b><span id="mtime"></span><button id="mplay" type="button"></button><input type="range" id="mslider" min="0" max="0" value="0" data-ta="mtime"><button id="mclose" type="button" class="ghost" data-t="close">סגירה</button></div>
   <div id="map"></div>
-  <p class="mnote" id="mnote">Radar: RainViewer, from the Israel Meteorological Service radars. The yellow line shows where rain that reaches you in the next hour is now.</p>
+  <p class="mnote" id="mnote" data-t="mnote">מכ״ם: RainViewer, מנתוני מכ״מי השירות המטאורולוגי הישראלי. הקו הצהוב מראה איפה נמצא עכשיו הגשם שיגיע אליך בשעה הקרובה.</p>
 </div>
 <section class="band calc" id="how"><div class="wrap">
-  <h3>How the estimate is calculated</h3>
+  <h3 data-t="how">איך מחושבת ההערכה</h3>
+  <div data-lang="he">
+  <p class="lede">כל 5 דקות הדף חוזר על תשעת השלבים שלמטה. המכ״ם עונה על השאלה "איפה כבר יורד גשם, ולאן הוא נע". מודל מזג האוויר עונה על השאלה "מה הסיכוי שייווצר גשם חדש". השניים משולבים, וציון ודאות אומר עד כמה אפשר לסמוך על התוצאה.</p>
+  <ol class="steps">
+    <li><b>הורדת תמונות המכ״ם האחרונות.</b> הדף קורא את רשימת תמונות המכ״ם של RainViewer ולוקח את 4 החדשות ביותר. יש ביניהן 10 דקות, כך שיחד הן מכסות את 30 הדקות האחרונות. לכל תמונה הוא מוריד גוש של 3&times;3 אריחי מפה בגודל 256 פיקסלים ברמת זום 7, שבמרכזו האריח של המיקום שלך. כך מתקבלת תמונה של 768&times;768 פיקסלים, ברוחב של כ־800 ק״מ, שבה כל פיקסל הוא בערך 1 ק״מ בקו הרוחב של ישראל.</li>
+    <li><b>המרת הצבעים בחזרה לעוצמת גשם.</b> RainViewer צובע את הגשם בסולם צבעים קבוע. הצבע של כל פיקסל מותאם לצבע הקרוב ביותר בטבלה ש־RainViewer פרסם, וכך מתקבלת עוצמת ההחזר של המכ״ם (רפלקטיביות) ביחידות dBZ, מ־&lrm;&minus;10 עד 64. אחר כך הפיקסלים מקובצים לגושים של 2&times;2, ובכל גוש נשמר הערך החזק ביותר. התוצאה היא רשת של 384&times;384 תאים, כל אחד ברוחב של כ־2.1 ק״מ.</li>
+    <li><b>מה נחשב גשם.</b> תא נחשב גשם מ־<code>20 dBZ</code> ומעלה. לפי הנוסחה המקובלת של מרשל ופאלמר, <code>Z = 200&middot;R<sup>1.6</sup></code>, זה בערך 0.6 מ״מ גשם לשעה: ממטר קל, אבל אמיתי. אם פחות מ־0.2% מהתאים ברדיוס 120 ק״מ ממך הם גשם, הדף מתייחס לאזור כיבש ומדלג על שלב התנועה.</li>
+    <li><b>חישוב תנועת הגשם.</b> הדף משווה את התמונה הישנה ביותר לחדשה ביותר, בהפרש של 30 דקות, בתוך ריבוע ברוחב של כ־330 ק״מ סביבך. הוא מזיז את התמונה הישנה בכל היסט של עד כ־40 תאים (בערך 80 ק״מ), קודם בצעדים של 2 תאים ואז בתא אחד לכל כיוון סביב ההיסט הטוב ביותר. לכל היסט הוא מודד את ההפרש הממוצע בעוצמת הגשם, רק בתאים שיש בהם גשם באחת משתי התמונות, ושומר את ההיסט עם ההפרש הקטן ביותר. חלוקת ההיסט בזמן שעבר בין התמונות נותנת מהירות וכיוון. אותו חישוב נעשה גם על זוג תמונות בהפרש של 20 דקות, ממוצע שתי התשובות נלקח, והמרחק ביניהן נרשם בקמ״ש בתור <i>אי־ההסכמה על התנועה</i>.</li>
+    <li><b>הזזת הגשם קדימה בזמן.</b> לכל זמן קדימה L = 0, 5, 10&hellip; 60 דקות, הדף מוסיף את הגיל של התמונה החדשה ביותר, בדרך כלל 5 עד 15 דקות, ומקבל t. גשם שיהיה מעליך באותו זמן נמצא עכשיו במרחק של בערך <code>speed &times; t</code> בכיוון שממנו הגשם מגיע, ולכן הדף בודק עיגול שמרכזו שם. רדיוס העיגול גדל עם הזמן ועם המהירות, כי ככל שההערכה רחוקה יותר קדימה היא פחות מדויקת: <code>r = 2 km + 0.08&middot;t + 0.18&middot;speed&middot;t</code>, כשהמהירות בק״מ לדקה.</li>
+    <li><b>הפיכת כל עיגול לסיכוי.</b> הסיכוי לזמן L הוא החלק של תאי הגשם בתוך העיגול, כשתאים קרובים למרכז נחשבים יותר: משקל <code>1 &minus; 0.5&middot;(d/r)<sup>2</sup></code>, כש־d הוא המרחק מהמרכז. 13 המספרים האלה הם העמודות של כל 5 דקות בדף. הזמן הראשון שבו הסיכוי הוא 50% ומעלה הוא הנתון "בעוד כ־N דקות".</li>
+    <li><b>איחוד העמודות לסיכוי אחד לכל טווח זמן.</b> הסיכוי מהמכ״ם ל־15 הדקות הקרובות מחושב מהעמודות של 0 עד 15 דקות, והסיכוי לשעה הקרובה מכל 13 העמודות. גשם בזמן מסוים קשור לגשם 5 דקות אחריו, ולכן אי אפשר פשוט להכפיל את העמודות כאילו הן בלתי תלויות. הדף משתמש בנוסחה <code>P = max(highest bar, 1 &minus; &prod;(1 &minus; p<sub>L</sub>)<sup>0.4</sup>)</code>, שגדלה כשכמה עמודות מראות סיכוי כלשהו, בלי לספור אותן פעמיים.</li>
+    <li><b>שאלת מודל מזג האוויר.</b> Open-Meteo נותן את הסיכוי לגשם בשעה הנוכחית (p0) ובשעה הבאה (p1). הסיכוי של המודל ל־15 דקות הוא p0, והוא מועלה ל־60% לפחות אם תחזית ה־15 דקות של המודל עצמו מראה 0.1 מ״מ או יותר לעכשיו. הסיכוי של המודל לשעה מכסה את שתי השעות בעזרת f, החלק שנשאר מהשעה הנוכחית: <code>1 &minus; (1 &minus; p0&middot;max(f, 0.25))&middot;(1 &minus; p1&middot;(1 &minus; f))</code>. מחוץ לאירופה ולצפון אמריקה ערכי ה־15 דקות של המודל מחושבים מהערכים השעתיים שלו, ולכן למכ״ם יש משקל גדול יותר.</li>
+    <li><b>שילוב, ואז ציון ודאות.</b> 15 הדקות הקרובות = <code>0.85 &times; radar + 0.15 &times; model</code>. השעה הקרובה = <code>0.65 &times; radar + 0.35 &times; model</code>, ולעולם לא פחות מ־95% מהנתון של 15 הדקות. אם המכ״ם לא נטען, הדף משתמש במודל בלבד. אחר כך ציון הוודאות מתחיל מבסיס וזז לפי מידת האמינות של הנתונים, כמו שהטבלה מראה. הוא נשמר בין 5 ל־95. ציון 70 ומעלה הוא ודאות גבוהה, 45 עד 69 בינונית, ומתחת ל־45 נמוכה.</li>
+  </ol>
+  <div class="scroll"><table class="ctab">
+    <thead><tr><th>מה הדף בודק</th><th>שינוי בציון</th></tr></thead>
+    <tbody>
+      <tr><td>המכ״ם נטען</td><td>מתחיל ב־78</td></tr>
+      <tr><td>מודל מזג האוויר בלבד</td><td>מתחיל ב־38, או 34 לשעה</td></tr>
+      <tr><td>תמונת המכ״ם החדשה ביותר ישנה מ־15 דקות</td><td>&lrm;&minus;1 לכל דקה נוספת</td></tr>
+      <tr><td>אין גשם במכ״ם ברדיוס 120 ק״מ</td><td>&lrm;+8</td></tr>
+      <tr><td>שתי הערכות התנועה שונות ביותר מ־25 קמ״ש</td><td>&lrm;&minus;8 עד &lrm;&minus;20</td></tr>
+      <tr><td>נטענו פחות מ־3 תמונות מכ״ם</td><td>&lrm;&minus;10</td></tr>
+      <tr><td>השעה הקרובה, ולא 15 הדקות הקרובות</td><td>&lrm;&minus;12</td></tr>
+      <tr><td>המכ״ם והמודל לא מסכימים</td><td>עד &lrm;&minus;18 לשעה, &lrm;&minus;10 ל־15 דקות</td></tr>
+      <tr><td>המיקום שלך מחוץ לכיסוי המכ״ם</td><td>&lrm;&minus;30</td></tr>
+      <tr><td>התשובה קרובה ל־0% או ל־100%, ולא ל־50%</td><td>עד &lrm;+8, או עד &lrm;&minus;8 קרוב ל־50%</td></tr>
+    </tbody></table></div>
+  <p class="small">המשקלים האלה הם ניחושים ראשונים שנקבעו ביד, ולא הותאמו לגשם שירד בעבר. הדרך לכוונן אותם היא להשוות את התשובות של הדף למה שירד בפועל במשך כמה שבועות גשומים.</p>
+  </div>
+  <div data-lang="en">
   <p class="lede">Every 5 minutes the page repeats the nine steps below. The radar answers "what is already raining, and where is it going". The weather model answers "how likely is new rain to form". The two are blended, and a confidence score says how much to trust the result.</p>
   <ol class="steps">
     <li><b>Get the latest radar pictures.</b> The page reads RainViewer's list of radar pictures and takes the newest 4. They are 10 minutes apart, so together they cover the last 30 minutes. For each picture it downloads a 3&times;3 block of 256-pixel map tiles at zoom level 7, centred on the tile you are in. That makes a 768&times;768 pixel picture about 800 km across, where one pixel is about 1 km at Israel's latitude.</li>
@@ -189,11 +234,55 @@ h3{font-size:22px;line-height:1.2;margin:0 0 16px;font-weight:700;letter-spacing
       <tr><td>The answer is near 0% or 100% rather than 50%</td><td>up to +8, or down to &minus;8 near 50%</td></tr>
     </tbody></table></div>
   <p class="small">These weights are hand-set first guesses, not fitted to past rain. Comparing the page's answers with what actually fell over a few rainy weeks is the way to tune them.</p>
+  </div>
 </div></section>
-<footer class="band"><div class="wrap foot"><span id="status">Starting…</span><button id="refresh" type="button">Refresh</button></div></footer>
+<footer class="band"><div class="wrap foot"><span id="status"></span><button id="refresh" type="button" data-t="refresh">רענון</button></div></footer>
 <script>
 {
-const PLACES=[["Tel Aviv",32.0853,34.7818],["Jerusalem",31.7683,35.2137],["Haifa",32.794,34.9896],["Be'er Sheva",31.2518,34.7913],["Ashdod",31.8014,34.6435],["Netanya",32.3215,34.8532],["Rishon LeZion",31.973,34.7925],["Petah Tikva",32.084,34.8878],["Modi'in",31.898,35.0104],["Kfar Saba",32.175,34.9069],["Rehovot",31.8928,34.8113],["Herzliya",32.1624,34.8447],["Nazareth",32.6996,35.3035],["Tiberias",32.7922,35.5312],["Ashkelon",31.6688,34.5743],["Eilat",29.5577,34.9519]];
+const PLACES=[["תל אביב","Tel Aviv",32.0853,34.7818],["ירושלים","Jerusalem",31.7683,35.2137],["חיפה","Haifa",32.794,34.9896],["באר שבע","Be'er Sheva",31.2518,34.7913],["אשדוד","Ashdod",31.8014,34.6435],["נתניה","Netanya",32.3215,34.8532],["ראשון לציון","Rishon LeZion",31.973,34.7925],["פתח תקווה","Petah Tikva",32.084,34.8878],["מודיעין","Modi'in",31.898,35.0104],["כפר סבא","Kfar Saba",32.175,34.9069],["רחובות","Rehovot",31.8928,34.8113],["הרצליה","Herzliya",32.1624,34.8447],["נצרת","Nazareth",32.6996,35.3035],["טבריה","Tiberias",32.7922,35.5312],["אשקלון","Ashkelon",31.6688,34.5743],["אילת","Eilat",29.5577,34.9519]];
+const TX={
+he:{title:"גשם בקרוב",h1:"האם יירד גשם בקרוב?",near:"ליד",mapbtn:"מפת גשם",coords:"קואורדינטות",lat:"קו רוחב",lon:"קו אורך",check:"לבדוק את הנקודה הזו",retry:"לנסות נתונים חיים",
+  n15:"ב־15 הדקות הקרובות",n60:"בשעה הקרובה",conf:"ודאות",cap:"תמונת המכ״ם האחרונה, 75 ק״מ סביבך. הקו המקווקו מראה איפה נמצא עכשיו הגשם שיגיע אליך בעוד 15 ובעוד 60 דקות.",
+  mapbtn2:"לפתוח את מפת הגשם המלאה",lg1:"קל",lg2:"בינוני",lg3:"חזק",lg4:"חזק מאוד",tl:"הסיכוי לגשם אצלך, כל 5 דקות",radar:"מכ״ם גשם",close:"סגירה",
+  mnote:"מכ״ם: RainViewer, מנתוני מכ״מי השירות המטאורולוגי הישראלי. הקו הצהוב מראה איפה נמצא עכשיו הגשם שיגיע אליך בשעה הקרובה.",how:"איך מחושבת ההערכה",refresh:"רענון",
+  city:"בחירת עיר",scope:"תמונת המכ״ם סביב המיקום שלך",mapdlg:"מפת גשם",mtime:"זמן המכ״ם",other:"English",otherLang:"en",
+  pick:"בחירת עיר",useLoc:"המיקום שלי",finding:"מאתר…",checking:"בודק את המכ״ם.",starting:"מתחיל…",loading:"טוען…",pause:"השהיה",play:"הפעלה",
+  yourLoc:(a,b)=>`המיקום שלך (${a}, ${b})`,
+  dry15r:"יבש. שום גשם במכ״ם לא נע לכיוונך.",dry15m:"יבש, לפי מודל מזג האוויר.",dry60:"סביר מאוד שיהיה יבש בשעה הקרובה.",
+  prob:"כנראה יבש, עם סיכוי קטן לממטר חולף.",couldA:a=>`ייתכן גשם. ממטרים עשויים להגיע בעוד כ־${a} דקות.`,could:"ייתכן גשם. הסיכוי קרוב לחצי.",
+  likelyA:a=>`גשם צפוי, החל מבעוד כ־${a} דקות.`,likely:"גשם צפוי.",comingA:a=>`הגשם בדרך, בעוד כ־${a} דקות.`,coming:"הגשם בדרך, או שכבר יורד.",
+  noData:"לא התקבלו נתונים.",rainingNow:"יורד גשם אצלך עכשיו, או שעומד לרדת.",easeA:e=>`הגשם אמור להיחלש בעוד כ־${e} דקות.`,cont:"נראה שהגשם יימשך לאורך כל השעה.",
+  nowNoRadar:"המכ״ם לא נטען, ולכן המספרים מבוססים על מודל מזג האוויר בלבד.",nowOver:"תמונת המכ״ם האחרונה מראה גשם מעליך ממש עכשיו.",nowNone:"אין גשם במכ״ם ברדיוס 120 ק״מ ממך.",
+  nowNear:(d,k)=>`יש גשם במכ״ם בסביבה, והוא נע ${d} במהירות של כ־${k} קמ״ש.`,
+  high:"גבוהה",medium:"בינונית",low:"נמוכה",whyR:x=>`מכ״ם ${x}%`,whyNoR:"אין מכ״ם, מודל בלבד",whyM:x=>`מודל ${x}%`,tnow:"עכשיו",
+  stRadar:(t,a)=>`תמונת מכ״ם מ־${t} (לפני ${a} דק׳)`,stNoRadar:"המכ״ם לא זמין",stModel:"מודל Open-Meteo",stOut:"מחוץ לכיסוי המכ״ם",stChecked:t=>`נבדק ב־${t}`,stSample:"נתוני דוגמה · ",
+  slowly:"לאט",dirs:["צפונה","לצפון־מזרח","מזרחה","לדרום־מזרח","דרומה","לדרום־מערב","מערבה","לצפון־מערב"],
+  noPic:"אין תמונת מכ״ם",loadingRadar:"טוען מכ״ם…",m15:"15 דק׳",m60:"60 דק׳",north:"צ",km25:"25 ק״מ",
+  loadingPics:"טוען את תמונות המכ״ם האחרונות…",banner:"הנתונים החיים לא נטענו, ולכן מוצגת רצועת גשם לדוגמה. בתצוגה המקדימה של Claude המכ״ם החי תמיד חסום. עותק מתארח, כמו זה שב־GitHub Pages, טוען אותו.",
+  oops:"משהו השתבש: ",noGeo:"הדפדפן הזה לא יכול לשתף מיקום. אפשר לבחור עיר.",geoDenied:n=>`המיקום לא שותף, ולכן מוצג ${n}. אפשר לבחור עיר או להזין קואורדינטות.`,
+  manErr:"יש להזין קו רוחב בין \u200e-80 ל־80, וקו אורך בין \u200e-180 ל־180.",ago:(t,a)=>`${t} · לפני ${a} דק׳`,mapFail:"המפה לא הצליחה להיטען כאן.",radarFail:"המכ״ם לא נטען. כדאי לנסות שוב בעוד דקה."},
+en:{title:"Rain soon",h1:"Will it rain soon?",near:"Near",mapbtn:"Rain map",coords:"Coordinates",lat:"Latitude",lon:"Longitude",check:"Check this spot",retry:"Try live data",
+  n15:"Next 15 minutes",n60:"Next hour",conf:"Confidence",cap:"Latest radar picture, 75 km around you. The dashed line shows where rain that reaches you in 15 and 60 minutes is now.",
+  mapbtn2:"Open the full rain map",lg1:"light",lg2:"moderate",lg3:"heavy",lg4:"very heavy",tl:"Chance of rain at your spot, every 5 minutes",radar:"Rain radar",close:"Close",
+  mnote:"Radar: RainViewer, from the Israel Meteorological Service radars. The yellow line shows where rain that reaches you in the next hour is now.",how:"How the estimate is calculated",refresh:"Refresh",
+  city:"Choose a city",scope:"Radar picture around your location",mapdlg:"Rain map",mtime:"Radar time",other:"עברית",otherLang:"he",
+  pick:"Pick a city",useLoc:"Use my location",finding:"Finding you…",checking:"Checking the radar.",starting:"Starting…",loading:"Loading…",pause:"Pause",play:"Play",
+  yourLoc:(a,b)=>`your location (${a}, ${b})`,
+  dry15r:"Dry. Nothing on the radar is heading your way.",dry15m:"Dry, going by the weather model.",dry60:"Very likely dry for the next hour.",
+  prob:"Probably dry, with a small chance of a passing shower.",couldA:a=>`Could rain. Showers may arrive in about ${a} minutes.`,could:"Could rain. It's close to even.",
+  likelyA:a=>`Rain likely, starting in about ${a} minutes.`,likely:"Rain likely.",comingA:a=>`Rain is coming, in about ${a} minutes.`,coming:"Rain is on its way or already falling.",
+  noData:"No data reached the page.",rainingNow:"It's raining at your spot, or about to.",easeA:e=>`The rain should ease off in about ${e} minutes.`,cont:"Rain looks set to continue through the hour.",
+  nowNoRadar:"The radar didn't load, so these numbers come from the weather model alone.",nowOver:"The latest radar picture shows rain over you right now.",nowNone:"No rain on the radar within 120 km of you.",
+  nowNear:(d,k)=>`Rain is on the radar nearby, moving ${d} at about ${k} km/h.`,
+  high:"High",medium:"Medium",low:"Low",whyR:x=>`radar ${x}%`,whyNoR:"no radar, model only",whyM:x=>`model ${x}%`,tnow:"now",
+  stRadar:(t,a)=>`Radar picture from ${t} (${a} min old)`,stNoRadar:"Radar unavailable",stModel:"Open-Meteo model",stOut:"outside radar coverage",stChecked:t=>`checked ${t}`,stSample:"Sample data · ",
+  slowly:"slowly",dirs:["north","northeast","east","southeast","south","southwest","west","northwest"].map(d=>"toward the "+d),
+  noPic:"No radar picture",loadingRadar:"Loading radar…",m15:"15 min",m60:"60 min",north:"N",km25:"25 km",
+  loadingPics:"Loading the latest radar pictures…",banner:"Live data didn't load, so this shows a sample rain band. Inside Claude's preview the live radar is always blocked. A hosted copy, like one on GitHub Pages, loads it.",
+  oops:"Something went wrong: ",noGeo:"This browser can't share its location. Pick a city instead.",geoDenied:n=>`Location wasn't shared, so this uses ${n}. Pick a city or enter coordinates.`,
+  manErr:"Enter a latitude between -80 and 80 and a longitude between -180 and 180.",ago:(t,a)=>`${t} · ${a} min ago`,mapFail:"The map couldn't load here.",radarFail:"The radar didn't load. Try again in a minute."}};
+let LANG="he";try{LANG=location.hash=="#en"?"en":location.hash=="#he"?"he":localStorage.getItem("rain-lang")=="en"?"en":"he"}catch(e){}
+const T=(k,...a)=>{const v=TX[LANG][k];return typeof v=="function"?v(...a):v};
 const UB="63615914 66635a19 69665c1e 6c685d24 6f6b5f29 726e612e 75706234 78736439 7c75653e 7f786744 827b6949 857d6a4e 88806c54 8b826d59 8e856f5e 92887164 9e93756e aa9e7978 b6a97e82 c2b4828c cec08796 d2c48ba0 d6c88faa dacc93b4 ded097be 88ddeeff 6cd1ebff 51c5e8ff 36bae5ff 1baee2ff 00a3e0ff 009ad5ff 0091caff 0088bfff 007fb4ff 0077aaff 0070a3ff 00699cff 006295ff 005b8eff 005588ff 005180ff 004e78ff 004a70ff 004768ff ffee00ff ffe000ff ffd200ff ffc500ff ffb700ff ffaa00ff ff9f00ff ff9500ff ff8b00ff ff8100ff ff4400ff f23600ff e62800ff d91b00ff cd0d00ff c10000ff a80000ff 8f0000ff 760000ff 5d0000ff ffaaffff ff9fffff ff95ffff ff8bffff ff81ffff ff77ffff ff6cffff ff62ffff ff58ffff ff4effff".split(" ").map((h,i)=>[i-10,parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16),parseInt(h.slice(6,8),16)]);
 const Z=7,TS=256,N=3*TS/2,RAIN=20,LEADS=[0,5,10,15,20,25,30,35,40,45,50,55,60];
 const $=id=>document.getElementById(id);
@@ -296,11 +385,11 @@ function confidence(lead,P,pr,pm,nc,covered){
   else{s=38-(lead==60?4:0)}
   s+=(Math.abs(P-.5)*2-.5)*16;return Math.round(Math.min(95,Math.max(5,s)));
 }
-const confLabel=c=>c>=70?"High":c>=45?"Medium":"Low";
-function verdict(P,lead,arr,radar){if(P<.1)return lead==15?(radar?"Dry. Nothing on the radar is heading your way.":"Dry, going by the weather model."):"Very likely dry for the next hour.";
-  if(P<.3)return"Probably dry, with a small chance of a passing shower.";if(P<.6)return arr!=null?`Could rain. Showers may arrive in about ${arr} minutes.`:"Could rain. It's close to even.";
-  if(P<.85)return arr!=null?`Rain likely, starting in about ${arr} minutes.`:"Rain likely.";return arr!=null&&arr>0?`Rain is coming, in about ${arr} minutes.`:"Rain is on its way or already falling."}
-const tfmt=s=>new Date(s*1000).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+const confLabel=c=>T(c>=70?"high":c>=45?"medium":"low");
+function verdict(P,lead,arr,radar){if(P<.1)return T(lead==15?(radar?"dry15r":"dry15m"):"dry60");
+  if(P<.3)return T("prob");if(P<.6)return arr!=null?T("couldA",arr):T("could");
+  if(P<.85)return arr!=null?T("likelyA",arr):T("likely");return arr!=null&&arr>0?T("comingA",arr):T("coming")}
+const tfmt=s=>new Date(s*1000).toLocaleTimeString(LANG=="he"?"he-IL":[],{hour:"2-digit",minute:"2-digit"});
 function compute(R,M,geo){
   const nc=R?nowcast(R,geo):null;
   const r15=nc?comb(nc.p.slice(0,4)):null,r60=nc?comb(nc.p):null;
@@ -308,35 +397,35 @@ function compute(R,M,geo){
   const bl=(r,m,w)=>r==null?m:m==null?r:w*r+(1-w)*m;
   const P15=bl(r15,m15,.85),P60=Math.max(bl(r60,m60,.65),P15*.95);
   const arrive=nc?LEADS.find(L=>nc.p[LEADS.indexOf(L)]>=.5):null;
-  return{nc,P15,P60,r15,r60,m15,m60,arrive,c15:confidence(15,P15,r15,m15,nc,R&&R.covered),c60:confidence(60,P60,r60,m60,nc,R&&R.covered),demo:R&&R.demo,covered:R&&R.covered};
+  return{at:Date.now()/1000,nc,P15,P60,r15,r60,m15,m60,arrive,c15:confidence(15,P15,r15,m15,nc,R&&R.covered),c60:confidence(60,P60,r60,m60,nc,R&&R.covered),demo:R&&R.demo,covered:R&&R.covered};
 }
 function render(res,geo,R){
   st.res={res,geo,R};
   for(const [k,P,c] of [["15",res.P15,res.c15],["60",res.P60,res.c60]]){
     $("p"+k).textContent=P==null?"–":Math.round(P*100);$("a"+k).classList.toggle("hot",P!=null&&P>=.6);
-    $("v"+k).textContent=P==null?"No data reached the page.":verdict(P,+k,k=="15"?(res.arrive<=15?res.arrive:null):res.arrive,!!res.nc);
+    $("v"+k).textContent=P==null?T("noData"):verdict(P,+k,k=="15"?(res.arrive<=15?res.arrive:null):res.arrive,!!res.nc);
     $("c"+k).textContent=P==null?"–":`${confLabel(c)} (${c}%)`;$("m"+k).style.width=(P==null?0:c)+"%";
-    const parts=[];if(res.nc){parts.push(`radar ${Math.round((k=="15"?res.r15:res.r60)*100)}%`)}else parts.push("no radar, model only");
-    if(res.m15!=null)parts.push(`model ${Math.round((k=="15"?res.m15:res.m60)*100)}%`);$("w"+k).textContent=parts.join(" · ");
+    const parts=[];if(res.nc){parts.push(T("whyR",Math.round((k=="15"?res.r15:res.r60)*100)))}else parts.push(T("whyNoR"));
+    if(res.m15!=null)parts.push(T("whyM",Math.round((k=="15"?res.m15:res.m60)*100)));$("w"+k).textContent=parts.join(" · ");
   }
   const nc=res.nc;
-  if(nc&&nc.p[0]>=.5){$("v15").textContent="It's raining at your spot, or about to.";const e=LEADS.find((L,i)=>i>0&&nc.p[i]<.25);
-    $("v60").textContent=e!=null?`The rain should ease off in about ${e} minutes.`:"Rain looks set to continue through the hour."}
-  $("now").textContent=!nc?"The radar didn't load, so these numbers come from the weather model alone.":nc.p[0]>=.5?"The latest radar picture shows rain over you right now.":!nc.rainNear?"No rain on the radar within 120 km of you.":`Rain is on the radar nearby, moving ${dirName(nc.v)} at about ${Math.round(nc.speed*60)} km/h.`;
+  if(nc&&nc.p[0]>=.5){$("v15").textContent=T("rainingNow");const e=LEADS.find((L,i)=>i>0&&nc.p[i]<.25);
+    $("v60").textContent=e!=null?T("easeA",e):T("cont")}
+  $("now").textContent=!nc?T("nowNoRadar"):nc.p[0]>=.5?T("nowOver"):!nc.rainNear?T("nowNone"):T("nowNear",dirName(nc.v),Math.round(nc.speed*60));
   const pa=res.nc?res.nc.p:LEADS.map(()=>null);
   $("bars").innerHTML=pa.map((p,i)=>`<div class="col${p!=null&&p>=.5?" hi":""}"><span class="v">${p==null?"–":Math.round(p*100)+"%"}</span><div class="b" style="height:${p==null?0:Math.max(1.5,p*82)}%"></div></div>`).join("");
-  $("ticks").innerHTML=LEADS.map(L=>`<span>${L?L+"′":"now"}</span>`).join("");
+  $("ticks").innerHTML=LEADS.map(L=>`<span>${L?L+"′":T("tnow")}</span>`).join("");
   drawScope();
-  const bits=[];if(nc)bits.push(`Radar picture from ${tfmt(nc.last)} (${Math.round(nc.age)} min old)`);else bits.push("Radar unavailable");
-  if(res.m15!=null)bits.push("Open-Meteo model");if(res.covered===false)bits.push("outside radar coverage");bits.push(`checked ${tfmt(Date.now()/1000)}`);
-  $("status").textContent=(res.demo?"Sample data · ":"")+bits.join(" · ");
+  const bits=[];if(nc)bits.push(T("stRadar",tfmt(nc.last),Math.round(nc.age)));else bits.push(T("stNoRadar"));
+  if(res.m15!=null)bits.push(T("stModel"));if(res.covered===false)bits.push(T("stOut"));bits.push(T("stChecked",tfmt(res.at||Date.now()/1000)));
+  $("status").textContent=(res.demo?T("stSample"):"")+bits.join(" · ");
 }
-function dirName(v){if(!v.x&&!v.y)return"slowly";const a=(Math.atan2(v.x,-v.y)*180/Math.PI+360)%360;return"toward the "+["north","northeast","east","southeast","south","southwest","west","northwest"][Math.round(a/45)%8]}
+function dirName(v){if(!v.x&&!v.y)return T("slowly");const a=(Math.atan2(v.x,-v.y)*180/Math.PI+360)%360;return T("dirs")[Math.round(a/45)%8]}
 const PAL=[[45,"#e62800"],[35,"#ffc500"],[27,"#005b8e"],[20,"#0091ca"],[15,"#36bae5"],[-20,"rgba(140,170,190,.28)"]];
 function drawScope(){
   const cv=$("sc"),W=cv.clientWidth;if(!W)return;const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=cv.height=Math.round(W*dpr);
   const x=cv.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle="#06222e";x.fillRect(0,0,W,W);
-  const S=st.res;if(!S||!S.R){x.fillStyle="#9db3c2";x.font="15px Rubik,sans-serif";x.textAlign="center";x.fillText(S?"No radar picture":"Loading radar…",W/2,W/2);return}
+  const S=st.res;if(!S||!S.R){x.fillStyle="#9db3c2";x.font="15px Rubik,sans-serif";x.textAlign="center";x.fillText(T(S?"noPic":"loadingRadar"),W/2,W/2);return}
   const {geo,R,res}=S,g=R.frames[R.frames.length-1].grid,u=geo.u,Rk=75,sc=W/2/(Rk/geo.km),cx=W/2,cy=W/2;
   const px=(gx,gy)=>[cx+(gx-u.x)*sc,cy+(gy-u.y)*sc];
   x.save();x.beginPath();x.arc(cx,cy,W/2,0,7);x.clip();
@@ -344,52 +433,53 @@ function drawScope(){
   x.strokeStyle="rgba(157,179,194,.28)";x.lineWidth=1;for(const k of[25,50]){x.beginPath();x.arc(cx,cy,k/Rk*W/2,0,7);x.stroke()}
   x.beginPath();x.moveTo(cx,0);x.lineTo(cx,W);x.moveTo(0,cy);x.lineTo(W,cy);x.stroke();
   x.font="13px Rubik,sans-serif";x.textAlign="left";
-  for(const [n,la,lo] of PLACES){const c=geo.toCell(la,lo),[a,b]=px(c.x,c.y);if(Math.hypot(a-cx,b-cy)>W/2-24||Math.hypot(a-cx,b-cy)<16)continue;x.fillStyle="#cfe6f2";x.beginPath();x.arc(a,b,2.5,0,7);x.fill();
+  for(const pl of PLACES){const n=pl[LANG=="he"?0:1],la=pl[2],lo=pl[3];const c=geo.toCell(la,lo),[a,b]=px(c.x,c.y);if(Math.hypot(a-cx,b-cy)>W/2-24||Math.hypot(a-cx,b-cy)<16)continue;x.fillStyle="#cfe6f2";x.beginPath();x.arc(a,b,2.5,0,7);x.fill();
     x.lineWidth=3;x.strokeStyle="#06222e";x.strokeText(n,a+6,b+4);x.fillText(n,a+6,b+4)}
   const nc=res.nc;if(nc&&nc.speed>.05){const pts=[15,60].map(L=>{const t=L+nc.age;return px(u.x-nc.v.x*t,u.y-nc.v.y*t)});
     x.setLineDash([6,6]);x.strokeStyle="#ffc500";x.lineWidth=2;x.beginPath();x.moveTo(cx,cy);x.lineTo(...pts[1]);x.stroke();x.setLineDash([]);
-    pts.forEach((p,i)=>{x.fillStyle="#ffc500";x.beginPath();x.arc(p[0],p[1],4,0,7);x.fill();x.lineWidth=3;x.strokeStyle="#06222e";const t=i?"60 min":"15 min";x.strokeText(t,p[0]+7,p[1]-7);x.fillText(t,p[0]+7,p[1]-7)})}
+    pts.forEach((p,i)=>{x.fillStyle="#ffc500";x.beginPath();x.arc(p[0],p[1],4,0,7);x.fill();x.lineWidth=3;x.strokeStyle="#06222e";const t=T(i?"m60":"m15");x.strokeText(t,p[0]+7,p[1]-7);x.fillText(t,p[0]+7,p[1]-7)})}
   x.restore();
   x.fillStyle="#fff";x.strokeStyle="#ffc500";x.lineWidth=3;x.beginPath();x.arc(cx,cy,6,0,7);x.fill();x.stroke();
-  x.fillStyle="#9db3c2";x.font="12px Rubik,sans-serif";x.textAlign="center";x.fillText("N",cx,16);x.fillText("25 km",cx+25/Rk*W/2-20,cy-6);
+  x.fillStyle="#9db3c2";x.font="12px Rubik,sans-serif";x.textAlign="center";x.fillText(T("north"),cx,16);x.fillText(T("km25"),cx+25/Rk*W/2-20,cy-6);
 }
 new ResizeObserver(()=>drawScope()).observe($("sc"));
 function saveLoc(l){try{localStorage.setItem("rain-loc",JSON.stringify(l))}catch(e){}}
-function setLoc(l,go=true){st.loc=l;$("place").textContent=l.name;const i=PLACES.findIndex(p=>p[0]==l.name);$("preset").value=i>=0?String(i):"";saveLoc(l);if(mapS.map&&!$("mapwrap").hidden){mapS.map.setView([l.lat,l.lon]);markMe()}if(go)run()}
+function placeName(l){if(l.p!=null&&PLACES[l.p])return PLACES[l.p][LANG=="he"?0:1];if(l.gps)return T("yourLoc",l.lat.toFixed(3),l.lon.toFixed(3));return`${l.lat.toFixed(3)}, ${l.lon.toFixed(3)}`}
+function setLoc(l,go=true){st.loc=l;$("place").textContent=placeName(l);$("preset").value=l.p!=null?String(l.p):"";saveLoc(l);if(mapS.map&&!$("mapwrap").hidden){mapS.map.setView([l.lat,l.lon]);markMe()}if(go)run()}
 async function run(){
-  if(st.busy){st.again=true;return}st.busy=true;st.again=false;const l=st.loc,geo=frameGeo(l.lat,l.lon);$("status").textContent="Loading the latest radar pictures…";
+  if(st.busy){st.again=true;return}st.busy=true;st.again=false;const l=st.loc,geo=frameGeo(l.lat,l.lon);$("status").textContent=T("loadingPics");
   const [r,m]=await Promise.allSettled([getRadar(geo),getModel(l.lat,l.lon)]);
   let R=r.status=="fulfilled"?r.value:null,M=m.status=="fulfilled"?m.value:null;
-  if(!R&&!M){R=makeDemo(geo);M={m15:.45,m60:.7};$("bannertext").textContent="Live data didn't load, so this shows a sample rain band. Inside Claude's preview the live radar is always blocked. A hosted copy, like one on GitHub Pages, loads it.";$("banner").hidden=false}
+  if(!R&&!M){R=makeDemo(geo);M={m15:.45,m60:.7};$("bannertext").textContent=T("banner");$("banner").hidden=false}
   else $("banner").hidden=true;
-  try{render(compute(R,M,geo),geo,R)}catch(e){$("status").textContent="Something went wrong: "+e.message}
+  try{render(compute(R,M,geo),geo,R)}catch(e){$("status").textContent=T("oops")+e.message}
   st.busy=false;if(st.again)run();
 }
-$("preset").innerHTML=`<option value="">Pick a city</option>`+PLACES.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join("");
-$("preset").addEventListener("change",e=>{const p=PLACES[+e.target.value];if(e.target.value!==""&&p)setLoc({name:p[0],lat:p[1],lon:p[2]})});
-function locate(){if(!navigator.geolocation){$("status").textContent="This browser can't share its location. Pick a city instead.";return}
-  $("geo").textContent="Finding you…";
-  navigator.geolocation.getCurrentPosition(p=>{$("geo").textContent="Use my location";setLoc({name:`your location (${p.coords.latitude.toFixed(3)}, ${p.coords.longitude.toFixed(3)})`,lat:p.coords.latitude,lon:p.coords.longitude,gps:true})},
-    ()=>{$("geo").textContent="Use my location";$("status").textContent="Location wasn't shared, so this uses "+st.loc.name+". Pick a city or enter coordinates.";},{enableHighAccuracy:false,timeout:10000,maximumAge:300000})}
+function fillPresets(){$("preset").innerHTML=`<option value="">${T("pick")}</option>`+PLACES.map((p,i)=>`<option value="${i}">${p[LANG=="he"?0:1]}</option>`).join("");if(st.loc)$("preset").value=st.loc.p!=null?String(st.loc.p):""}
+$("preset").addEventListener("change",e=>{const i=+e.target.value,p=PLACES[i];if(e.target.value!==""&&p)setLoc({p:i,lat:p[2],lon:p[3]})});
+function locate(){if(!navigator.geolocation){$("status").textContent=T("noGeo");return}
+  st.finding=true;$("geo").textContent=T("finding");
+  navigator.geolocation.getCurrentPosition(p=>{st.finding=false;$("geo").textContent=T("useLoc");setLoc({lat:p.coords.latitude,lon:p.coords.longitude,gps:true})},
+    ()=>{st.finding=false;$("geo").textContent=T("useLoc");$("status").textContent=T("geoDenied",placeName(st.loc));},{enableHighAccuracy:false,timeout:10000,maximumAge:300000})}
 $("geo").addEventListener("click",locate);
 $("manform").addEventListener("submit",e=>{e.preventDefault();const la=parseFloat($("lat").value),lo=parseFloat($("lon").value);
-  if(!(la>=-80&&la<=80&&lo>=-180&&lo<=180)){$("manerr").textContent="Enter a latitude between -80 and 80 and a longitude between -180 and 180.";return}
-  $("manerr").textContent="";$("man").open=false;setLoc({name:`${la.toFixed(3)}, ${lo.toFixed(3)}`,lat:la,lon:lo})});
+  if(!(la>=-80&&la<=80&&lo>=-180&&lo<=180)){$("manerr").textContent=T("manErr");return}
+  $("manerr").textContent="";$("man").open=false;setLoc({lat:la,lon:lo})});
 $("refresh").addEventListener("click",()=>run());$("retry").addEventListener("click",()=>run());
 let mapS={map:null,layers:[],i:0,timer:null,meta:0,me:null,path:null};
 function loadLeaflet(){if(window.L)return Promise.resolve();return new Promise((ok,no)=>{const l=document.createElement("link");l.rel="stylesheet";l.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(l);
   const s=document.createElement("script");s.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";s.onload=()=>ok();s.onerror=()=>no(new Error("map library didn't load"));document.head.appendChild(s)})}
 function showFrame(i){const n=mapS.layers.length;if(!n)return;mapS.i=(i+n)%n;mapS.layers.forEach((f,k)=>f.layer.setOpacity(k==mapS.i?.75:0));const f=mapS.layers[mapS.i];
-  const ago=Math.round((Date.now()/1000-f.time)/60);$("mtime").textContent=`${tfmt(f.time)} · ${ago} min ago`;$("mslider").value=mapS.i}
-function playMap(on){clearInterval(mapS.timer);mapS.timer=null;$("mplay").textContent=on?"Pause":"Play";if(!on)return;
+  const ago=Math.round((Date.now()/1000-f.time)/60);$("mtime").textContent=T("ago",tfmt(f.time),ago);$("mslider").value=mapS.i}
+function playMap(on){clearInterval(mapS.timer);mapS.timer=null;$("mplay").textContent=T(on?"pause":"play");if(!on)return;
   mapS.timer=setInterval(()=>{if(mapS.i==mapS.layers.length-1&&!mapS.hold){mapS.hold=true;return}mapS.hold=false;showFrame(mapS.i+1)},700)}
 function markMe(){const m=mapS.map,l=st.loc;if(!m)return;if(mapS.me)mapS.me.remove();if(mapS.path)mapS.path.remove();mapS.path=null;
-  mapS.me=L.circleMarker([l.lat,l.lon],{radius:7,color:"#ffc500",weight:3,fillColor:"#fff",fillOpacity:1}).addTo(m).bindTooltip(l.name);
+  mapS.me=L.circleMarker([l.lat,l.lon],{radius:7,color:"#ffc500",weight:3,fillColor:"#fff",fillOpacity:1}).addTo(m).bindTooltip(placeName(l));
   const nc=st.res&&st.res.res&&st.res.res.nc;if(nc&&nc.speed>.05&&!st.res.res.demo){const km=st.res.geo.km,t=60+nc.age,dx=-nc.v.x*t*km,dy=nc.v.y*t*km;
     mapS.path=L.polyline([[l.lat,l.lon],[l.lat+dy/110.57,l.lon+dx/(111.32*Math.cos(l.lat*Math.PI/180))]],{color:"#ffc500",weight:3,dashArray:"6 6"}).addTo(m)}}
 async function openMap(){
-  $("mapwrap").hidden=false;document.body.style.overflow="hidden";$("mclose").focus();
-  try{await loadLeaflet()}catch(e){$("mtime").textContent="The map couldn't load here.";return}
+  $("mapwrap").hidden=false;document.body.style.overflow="hidden";$("mclose").focus();if(!mapS.layers.length)$("mtime").textContent=T("loading");
+  try{await loadLeaflet()}catch(e){$("mtime").textContent=T("mapFail");return}
   if(!mapS.map){mapS.map=L.map("map",{zoomControl:true,attributionControl:true}).setView([st.loc.lat,st.loc.lon],8);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:12,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Radar <a href="https://www.rainviewer.com/">RainViewer</a>'}).addTo(mapS.map)}
   else{mapS.map.invalidateSize();mapS.map.setView([st.loc.lat,st.loc.lon],mapS.map.getZoom())}
@@ -399,7 +489,7 @@ async function openMap(){
       mapS.layers.forEach(f=>f.layer.remove());
       mapS.layers=past.map(f=>({time:f.time,layer:L.tileLayer(`${meta.host}${f.path}/256/{z}/{x}/{y}/2/1_0.png`,{opacity:0,maxNativeZoom:7,maxZoom:12,zIndex:5}).addTo(mapS.map)}));
       mapS.meta=Date.now();$("mslider").max=Math.max(0,mapS.layers.length-1)}
-    catch(e){$("mtime").textContent="The radar didn't load. Try again in a minute.";return}}
+    catch(e){$("mtime").textContent=T("radarFail");return}}
   showFrame(mapS.layers.length-1);playMap(true);
 }
 function closeMap(){$("mapwrap").hidden=true;document.body.style.overflow="";playMap(false);$("mapbtn").focus()}
@@ -407,8 +497,20 @@ $("mapbtn").addEventListener("click",openMap);$("mapbtn2").addEventListener("cli
 $("mplay").addEventListener("click",()=>playMap(!mapS.timer));
 $("mslider").addEventListener("input",e=>{playMap(false);showFrame(+e.target.value)});
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!$("mapwrap").hidden)closeMap()});
+function applyLang(){const h=document.documentElement;h.lang=LANG;h.dir=LANG=="he"?"rtl":"ltr";document.title=T("title");
+  document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML=T(e.dataset.t));document.querySelectorAll("[data-ta]").forEach(e=>e.setAttribute("aria-label",T(e.dataset.ta)));
+  const b=$("lang");b.textContent=T("other");b.lang=T("otherLang");
+  if(!st.finding)$("geo").textContent=T("useLoc");fillPresets();$("mplay").textContent=T(mapS.timer?"pause":"play");
+  if(st.loc){$("place").textContent=placeName(st.loc)}
+  if(!$("banner").hidden)$("bannertext").textContent=T("banner");if($("manerr").textContent)$("manerr").textContent=T("manErr");
+  if(st.res&&st.res.res)render(st.res.res,st.res.geo,st.res.R);else drawScope();
+  if(mapS.map){if(mapS.layers.length)showFrame(mapS.i);markMe()}}
+$("lang").addEventListener("click",()=>{LANG=LANG=="he"?"en":"he";try{localStorage.setItem("rain-lang",LANG)}catch(e){}
+  if(/^#(en|he)$/.test(location.hash))try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}applyLang()});
+applyLang();$("v15").textContent=T("checking");$("status").textContent=T("starting");
 let saved=null;try{saved=JSON.parse(localStorage.getItem("rain-loc"))}catch(e){}
-setLoc(saved&&saved.lat!=null?saved:{name:"Tel Aviv",lat:32.0853,lon:34.7818});
+if(saved&&saved.p==null&&saved.name&&!saved.gps){const i=PLACES.findIndex(p=>p[1]==saved.name);if(i>=0)saved.p=i}
+setLoc(saved&&saved.lat!=null?saved:{p:0,lat:32.0853,lon:34.7818});
 if(!saved||saved.gps)locate();
 st.timer=setInterval(()=>{if(!document.hidden)run()},5*60*1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&st.res&&st.res.R&&!st.res.res.demo&&Date.now()/1000-st.res.R.frames.at(-1).time>900)run()});
