@@ -65,6 +65,7 @@ figcaption{font-size:14px;color:var(--muted);margin-top:14px;max-width:560px;mar
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
 .legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.attr{display:block;font-size:12px;margin-top:6px}.attr a{color:inherit}
 .tl{border-top:1px solid var(--line)}
 h3{font-size:22px;line-height:1.2;margin:0 0 16px;font-weight:700;letter-spacing:-.01em}
 .bars{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;align-items:end;height:200px}
@@ -141,9 +142,9 @@ html[lang=he] h1,html[lang=he] h3,html[lang=he] .pct{letter-spacing:0}
     <p class="now" id="now"></p>
   </section>
   <figure class="scope"><div class="fig"><canvas id="sc" role="img" data-ta="scope"></canvas></div>
-    <figcaption><span id="cap" data-t="cap">תמונת המכ״ם האחרונה, 75 ק״מ סביבך. הקו המקווקו מראה איפה נמצא עכשיו הגשם שיגיע אליך בעוד 15 ובעוד 60 דקות.</span>
+    <figcaption><span id="cap" data-t="cap">תמונת המכ״ם האחרונה על גבי המפה, 75 ק״מ סביבך. הקו המקווקו מראה איפה נמצא עכשיו הגשם שיגיע אליך בעוד 15 ובעוד 60 דקות.</span>
       <button id="mapbtn2" type="button" class="mapopen" data-t="mapbtn2">לפתוח את מפת הגשם המלאה</button>
-      <span class="legend"><span><i style="background:#36bae5"></i><span data-t="lg1">קל</span></span><span><i style="background:#005b8e"></i><span data-t="lg2">בינוני</span></span><span><i style="background:#ffc500"></i><span data-t="lg3">חזק</span></span><span><i style="background:#e62800"></i><span data-t="lg4">חזק מאוד</span></span></span></figcaption></figure>
+      <span class="legend" id="legend"><span><i style="background:#36bae5"></i><span data-t="lg1">קל</span></span><span><i style="background:#005b8e"></i><span data-t="lg2">בינוני</span></span><span><i style="background:#ffc500"></i><span data-t="lg3">חזק</span></span><span><i style="background:#e62800"></i><span data-t="lg4">חזק מאוד</span></span></span><span class="attr" data-t="osm">מפה: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></span></figcaption></figure>
 </div></main>
 <section class="band tl"><div class="wrap">
   <h3 data-t="tl">הסיכוי לגשם אצלך, כל 5 דקות</h3>
@@ -243,8 +244,8 @@ html[lang=he] h1,html[lang=he] h3,html[lang=he] .pct{letter-spacing:0}
 const PLACES=[["תל אביב","Tel Aviv",32.0853,34.7818],["ירושלים","Jerusalem",31.7683,35.2137],["חיפה","Haifa",32.794,34.9896],["באר שבע","Be'er Sheva",31.2518,34.7913],["אשדוד","Ashdod",31.8014,34.6435],["נתניה","Netanya",32.3215,34.8532],["ראשון לציון","Rishon LeZion",31.973,34.7925],["פתח תקווה","Petah Tikva",32.084,34.8878],["מודיעין","Modi'in",31.898,35.0104],["כפר סבא","Kfar Saba",32.175,34.9069],["רחובות","Rehovot",31.8928,34.8113],["הרצליה","Herzliya",32.1624,34.8447],["נצרת","Nazareth",32.6996,35.3035],["טבריה","Tiberias",32.7922,35.5312],["אשקלון","Ashkelon",31.6688,34.5743],["אילת","Eilat",29.5577,34.9519]];
 const TX={
 he:{title:"גשם בקרוב",h1:"האם יירד גשם בקרוב?",near:"ליד",mapbtn:"מפת גשם",coords:"קואורדינטות",lat:"קו רוחב",lon:"קו אורך",check:"לבדוק את הנקודה הזו",retry:"לנסות נתונים חיים",
-  n15:"ב־15 הדקות הקרובות",n60:"בשעה הקרובה",conf:"ודאות",cap:"תמונת המכ״ם האחרונה, 75 ק״מ סביבך. הקו המקווקו מראה איפה נמצא עכשיו הגשם שיגיע אליך בעוד 15 ובעוד 60 דקות.",
-  mapbtn2:"לפתוח את מפת הגשם המלאה",lg1:"קל",lg2:"בינוני",lg3:"חזק",lg4:"חזק מאוד",tl:"הסיכוי לגשם אצלך, כל 5 דקות",radar:"מכ״ם גשם",close:"סגירה",
+  n15:"ב־15 הדקות הקרובות",n60:"בשעה הקרובה",conf:"ודאות",cap:"תמונת המכ״ם האחרונה על גבי המפה, 75 ק״מ סביבך. הקו המקווקו מראה איפה נמצא עכשיו הגשם שיגיע אליך בעוד 15 ובעוד 60 דקות.",
+  mapbtn2:"לפתוח את מפת הגשם המלאה",lg1:"קל",lg2:"בינוני",lg3:"חזק",lg4:"חזק מאוד",tl:"הסיכוי לגשם אצלך, כל 5 דקות",osm:'מפה: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',radar:"מכ״ם גשם",close:"סגירה",
   mnote:"מכ״ם: RainViewer, מנתוני מכ״מי השירות המטאורולוגי הישראלי. הסיכה הצהובה היא המיקום שלך, והקו הצהוב מראה איפה נמצא עכשיו הגשם שיגיע אליך בשעה הקרובה. הקשה על המפה מעבירה את הסיכה ואת התחזית לנקודה אחרת.",how:"איך מחושבת ההערכה",refresh:"רענון",
   city:"בחירת עיר",scope:"תמונת המכ״ם סביב המיקום שלך",mapdlg:"מפת גשם",mtime:"זמן המכ״ם",other:"English",otherLang:"en",
   pick:"בחירת עיר",here:"המיקום שלך",picked:(a,b)=>`הנקודה שבחרת (${a}, ${b})`,useLoc:"המיקום שלי",finding:"מאתר…",checking:"בודק את המכ״ם.",starting:"מתחיל…",loading:"טוען…",pause:"השהיה",play:"הפעלה",
@@ -263,8 +264,8 @@ he:{title:"גשם בקרוב",h1:"האם יירד גשם בקרוב?",near:"לי
   oops:"משהו השתבש: ",noGeo:"הדפדפן הזה לא יכול לשתף מיקום. אפשר לבחור עיר.",geoDenied:n=>`המיקום לא שותף, ולכן מוצג ${n}. אפשר לבחור עיר או להזין קואורדינטות.`,
   manErr:"יש להזין קו רוחב בין \u200e-80 ל־80, וקו אורך בין \u200e-180 ל־180.",ago:(t,a)=>`${t} · לפני ${a} דק׳`,mapFail:"המפה לא הצליחה להיטען כאן.",radarFail:"המכ״ם לא נטען. כדאי לנסות שוב בעוד דקה."},
 en:{title:"Rain soon",h1:"Will it rain soon?",near:"Near",mapbtn:"Rain map",coords:"Coordinates",lat:"Latitude",lon:"Longitude",check:"Check this spot",retry:"Try live data",
-  n15:"Next 15 minutes",n60:"Next hour",conf:"Confidence",cap:"Latest radar picture, 75 km around you. The dashed line shows where rain that reaches you in 15 and 60 minutes is now.",
-  mapbtn2:"Open the full rain map",lg1:"light",lg2:"moderate",lg3:"heavy",lg4:"very heavy",tl:"Chance of rain at your spot, every 5 minutes",radar:"Rain radar",close:"Close",
+  n15:"Next 15 minutes",n60:"Next hour",conf:"Confidence",cap:"Latest radar picture over the map, 75 km around you. The dashed line shows where rain that reaches you in 15 and 60 minutes is now.",
+  mapbtn2:"Open the full rain map",lg1:"light",lg2:"moderate",lg3:"heavy",lg4:"very heavy",tl:"Chance of rain at your spot, every 5 minutes",osm:'Map &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',radar:"Rain radar",close:"Close",
   mnote:"Radar: RainViewer, from the Israel Meteorological Service radars. The yellow pin is your location, and the yellow line shows where rain that reaches you in the next hour is now. Tap the map to move the pin and the forecast to another spot.",how:"How the estimate is calculated",refresh:"Refresh",
   city:"Choose a city",scope:"Radar picture around your location",mapdlg:"Rain map",mtime:"Radar time",other:"עברית",otherLang:"he",
   pick:"Pick a city",here:"You are here",picked:(a,b)=>`the spot you picked (${a}, ${b})`,useLoc:"Use my location",finding:"Finding you…",checking:"Checking the radar.",starting:"Starting…",loading:"Loading…",pause:"Pause",play:"Play",
@@ -423,25 +424,37 @@ function render(res,geo,R){
 }
 function dirName(v){if(!v.x&&!v.y)return T("slowly");const a=(Math.atan2(v.x,-v.y)*180/Math.PI+360)%360;return T("dirs")[Math.round(a/45)%8]}
 const PAL=[[45,"#e62800"],[35,"#ffc500"],[27,"#005b8e"],[20,"#0091ca"],[15,"#36bae5"],[-20,"rgba(140,170,190,.28)"]];
+const tileCache=new Map();let tileRaf=0;
+function tileImg(z,x,y){const n=2**z;if(y<0||y>=n)return null;x=((x%n)+n)%n;const key=z+"/"+x+"/"+y;let t=tileCache.get(key);
+  if(!t){const im=new Image();t={im,ok:false};tileCache.set(key,t);if(tileCache.size>300)tileCache.delete(tileCache.keys().next().value);
+    im.onload=()=>{t.ok=true;if(!tileRaf)tileRaf=requestAnimationFrame(()=>{tileRaf=0;drawScope()})};im.src=`https://tile.openstreetmap.org/${z}/${x}/${y}.png`}
+  return t.ok?t.im:null}
+function halo(x,t,a,b,fill="#063a56",line="#fff"){x.lineWidth=3;x.strokeStyle=line;x.strokeText(t,a,b);x.fillStyle=fill;x.fillText(t,a,b)}
 function drawScope(){
   const cv=$("sc"),W=cv.clientWidth;if(!W)return;const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=cv.height=Math.round(W*dpr);
-  const x=cv.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle="#06222e";x.fillRect(0,0,W,W);
-  const S=st.res;if(!S||!S.R){x.fillStyle="#9db3c2";x.font="15px Rubik,sans-serif";x.textAlign="center";x.fillText(T(S?"noPic":"loadingRadar"),W/2,W/2);return}
-  const {geo,R,res}=S,g=R.frames[R.frames.length-1].grid,u=geo.u,Rk=75,sc=W/2/(Rk/geo.km),cx=W/2,cy=W/2;
-  const px=(gx,gy)=>[cx+(gx-u.x)*sc,cy+(gy-u.y)*sc];
+  const x=cv.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle="#dfe6ea";x.fillRect(0,0,W,W);
+  const S=st.res,geo=S&&S.geo||(st.loc&&frameGeo(st.loc.lat,st.loc.lon));
+  const msg=t=>{x.font="500 15px Rubik,sans-serif";x.textAlign="center";const w=(x.measureText(t).width||0)+28;x.fillStyle="rgba(6,34,46,.85)";x.fillRect(W/2-w/2,W/2+20,w,32);x.fillStyle="#fff";x.fillText(t,W/2,W/2+41)};
+  if(!geo){msg(T("loadingRadar"));return}
+  const u=geo.u,Rk=75,sc=W/2/(Rk/geo.km),cx=W/2,cy=W/2,px=(gx,gy)=>[cx+(gx-u.x)*sc,cy+(gy-u.y)*sc];
   x.save();x.beginPath();x.arc(cx,cy,W/2,0,7);x.clip();
-  const rc=Rk/geo.km;for(let gy=Math.floor(u.y-rc);gy<=u.y+rc;gy++)for(let gx=Math.floor(u.x-rc);gx<=u.x+rc;gx++){if(gx<0||gy<0||gx>=N||gy>=N)continue;const d=g[gy*N+gx];if(d<5)continue;const c=PAL.find(p=>d>=p[0]);if(!c)continue;x.fillStyle=c[1];const [a,b]=px(gx,gy);x.fillRect(a,b,sc+.6,sc+.6)}
-  x.strokeStyle="rgba(157,179,194,.28)";x.lineWidth=1;for(const k of[25,50]){x.beginPath();x.arc(cx,cy,k/Rk*W/2,0,7);x.stroke()}
+  const z=Math.max(5,Math.min(12,Math.round(6+Math.log2(sc)))),k=sc/2**(z-6),f=256*2**(z-7),Ux=(geo.tx-1+u.x*2/TS)*f,Uy=(geo.ty-1+u.y*2/TS)*f,half=W/2/k;let mapOk=0;
+  for(let j=Math.floor((Uy-half)/256);j<=Math.floor((Uy+half)/256);j++)for(let i=Math.floor((Ux-half)/256);i<=Math.floor((Ux+half)/256);i++){const im=tileImg(z,i,j);if(im){x.drawImage(im,cx+(i*256-Ux)*k,cy+(j*256-Uy)*k,256*k+.6,256*k+.6);mapOk++}}
+  if(S&&S.R){const g=S.R.frames[S.R.frames.length-1].grid,rc=Rk/geo.km;x.globalAlpha=mapOk?.72:1;
+    for(let gy=Math.floor(u.y-rc);gy<=u.y+rc;gy++)for(let gx=Math.floor(u.x-rc);gx<=u.x+rc;gx++){if(gx<0||gy<0||gx>=N||gy>=N)continue;const d=g[gy*N+gx];if(d<(mapOk?15:5))continue;const c=PAL.find(p=>d>=p[0]);if(!c)continue;x.fillStyle=c[1];const [a,b]=px(gx,gy);x.fillRect(a,b,sc+.6,sc+.6)}
+    x.globalAlpha=1}
+  x.strokeStyle=mapOk?"rgba(6,34,46,.45)":"rgba(6,34,46,.3)";x.lineWidth=1;for(const r of[25,50]){x.beginPath();x.arc(cx,cy,r/Rk*W/2,0,7);x.stroke()}
   x.beginPath();x.moveTo(cx,0);x.lineTo(cx,W);x.moveTo(0,cy);x.lineTo(W,cy);x.stroke();
   x.font="13px Rubik,sans-serif";x.textAlign="left";
-  for(const pl of PLACES){const n=pl[LANG=="he"?0:1],la=pl[2],lo=pl[3];const c=geo.toCell(la,lo),[a,b]=px(c.x,c.y);if(Math.hypot(a-cx,b-cy)>W/2-24||Math.hypot(a-cx,b-cy)<16)continue;x.fillStyle="#cfe6f2";x.beginPath();x.arc(a,b,2.5,0,7);x.fill();
-    x.lineWidth=3;x.strokeStyle="#06222e";x.strokeText(n,a+6,b+4);x.fillText(n,a+6,b+4)}
-  const nc=res.nc;if(nc&&nc.speed>.05){const pts=[15,60].map(L=>{const t=L+nc.age;return px(u.x-nc.v.x*t,u.y-nc.v.y*t)});
-    x.setLineDash([6,6]);x.strokeStyle="#ffc500";x.lineWidth=2;x.beginPath();x.moveTo(cx,cy);x.lineTo(...pts[1]);x.stroke();x.setLineDash([]);
-    pts.forEach((p,i)=>{x.fillStyle="#ffc500";x.beginPath();x.arc(p[0],p[1],4,0,7);x.fill();x.lineWidth=3;x.strokeStyle="#06222e";const t=T(i?"m60":"m15");x.strokeText(t,p[0]+7,p[1]-7);x.fillText(t,p[0]+7,p[1]-7)})}
+  if(!mapOk)for(const pl of PLACES){const n=pl[LANG=="he"?0:1],c=geo.toCell(pl[2],pl[3]),[a,b]=px(c.x,c.y);if(Math.hypot(a-cx,b-cy)>W/2-24||Math.hypot(a-cx,b-cy)<16)continue;x.fillStyle="#063a56";x.beginPath();x.arc(a,b,2.5,0,7);x.fill();halo(x,n,a+6,b+4)}
+  const nc=S&&S.res&&S.res.nc;if(nc&&nc.speed>.05){const pts=[15,60].map(L=>{const t=L+nc.age;return px(u.x-nc.v.x*t,u.y-nc.v.y*t)});
+    x.setLineDash([]);x.strokeStyle="#063a56";x.lineWidth=5;x.beginPath();x.moveTo(cx,cy);x.lineTo(...pts[1]);x.stroke();
+    x.setLineDash([6,6]);x.strokeStyle="#ffc500";x.lineWidth=3;x.beginPath();x.moveTo(cx,cy);x.lineTo(...pts[1]);x.stroke();x.setLineDash([]);
+    x.font="500 13px Rubik,sans-serif";pts.forEach((p,i)=>{x.fillStyle="#ffc500";x.strokeStyle="#063a56";x.lineWidth=2;x.beginPath();x.arc(p[0],p[1],5,0,7);x.fill();x.stroke();halo(x,T(i?"m60":"m15"),p[0]+8,p[1]-8)})}
   x.restore();
-  x.fillStyle="#fff";x.strokeStyle="#ffc500";x.lineWidth=3;x.beginPath();x.arc(cx,cy,6,0,7);x.fill();x.stroke();
-  x.fillStyle="#9db3c2";x.font="12px Rubik,sans-serif";x.textAlign="center";x.fillText(T("north"),cx,16);x.fillText(T("km25"),cx+25/Rk*W/2-20,cy-6);
+  x.fillStyle="#ffc500";x.strokeStyle="#063a56";x.lineWidth=3;x.beginPath();x.arc(cx,cy,7,0,7);x.fill();x.stroke();
+  x.font="500 12px Rubik,sans-serif";x.textAlign="center";halo(x,T("north"),cx,16);halo(x,T("km25"),cx+25/Rk*W/2-20,cy-7);
+  if(!S||!S.R)msg(T(S?"noPic":"loadingRadar"));
 }
 new ResizeObserver(()=>drawScope()).observe($("sc"));
 function saveLoc(l){try{localStorage.setItem("rain-loc",JSON.stringify(l))}catch(e){}}
