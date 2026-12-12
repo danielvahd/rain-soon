@@ -1,0 +1,63 @@
+name: Accuracy study collector
+# Records the site's forecast and the radar's answer for 50 points every 5 minutes.
+# Each run collects for about 5.5 hours, saves to the study-data branch every 30 minutes,
+# then starts the next run. It stops by itself after END_DATE.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: study-collect
+  cancel-in-progress: false
+env:
+  END_DATE: "2026-12-26"
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Get the study-data branch
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code origin study-data >/dev/null; then
+            git clone --depth 1 --branch study-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sd
+          else
+            mkdir sd && cd sd && git init -q -b study-data
+            git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+            echo "Data for the rain-soon accuracy study. Written by .github/workflows/study-collect.yml on main." > README.md
+            git add README.md && git commit -q -m "Start the study data" && git push -q origin study-data
+          fi
+      - name: Collect, saving every 30 minutes
+        run: |
+          start=$(date +%s)
+          if [ "$(date -u +%F)" \> "$END_DATE" ]; then echo "Study ended on $END_DATE"; exit 0; fi
+          while [ $(( $(date +%s) - start )) -lt 19200 ]; do
+            node study/collect.mjs index.html sd 30 || echo "collector exited with an error"
+            cd sd
+            git add -A
+            if ! git diff --cached --quiet; then
+              git commit -q -m "Study data $(date -u +%FT%H:%MZ)"
+              git push -q origin HEAD:study-data || { git pull -q --rebase origin study-data && git push -q origin HEAD:study-data; } || echo "push failed"
+            fi
+            cd ..
+            if [ "$(date -u +%F)" \> "$END_DATE" ]; then break; fi
+          done
+      - name: Start the next run
+        if: always()
+        run: |
+          if [ "$(date -u +%F)" \> "$END_DATE" ]; then echo "Study ended, not starting another run"; exit 0; fi
+          # if this run ended quickly (an error), wait a little so failures don't loop fast
+          up=$(awk '{print int($1)}' /proc/uptime)
+          if [ "$up" -lt 600 ]; then sleep 300; fi
+          curl -s -o /dev/null -w "dispatch %{http_code}\n" -X POST \
+            -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/study-collect.yml/dispatches" \
+            -d '{"ref":"main"}'
