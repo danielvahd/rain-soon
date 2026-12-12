@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>גשם בקרוב</title>
+<title>יורד גשם?</title>
 <meta name="claude:search" content="A rain nowcast page that says how likely rain is at your location in the next 15 minutes and the next hour, each with a confidence level. It reads the latest weather radar pictures, works out which way the rain is moving, and blends that with a weather model. It shows a dark radar scope around your position, a bar for every five minutes of the coming hour, and a button that opens a full-screen animated rain radar map. A step-by-step explanation of the calculation is included. The page opens in Hebrew, with a button to switch to English. Also called a rain radar, precipitation nowcast or will-it-rain checker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -154,9 +154,9 @@ html[lang=he] h1,html[lang=he] h3,html[lang=he] .pct{letter-spacing:0}
 <main class="band main"><div class="wrap">
   <section class="answers" aria-live="polite">
     <article class="ans" id="a15"><h2 data-t="n15">ב־15 הדקות הקרובות</h2><div class="pct"><span id="p15">…</span><small>%</small></div><p class="verdict" id="v15"></p>
-      <div class="conf"><span data-t="conf">ודאות</span><b id="c15">…</b><div class="meter"><i id="m15"></i></div><p class="why" id="w15"></p></div></article>
+      <div class="conf"><span data-t="conf">רמת ביטחון</span><b id="c15">…</b><div class="meter"><i id="m15"></i></div><p class="why" id="w15"></p></div></article>
     <article class="ans" id="a60"><h2 data-t="n60">בשעה הקרובה</h2><div class="pct"><span id="p60">…</span><small>%</small></div><p class="verdict" id="v60"> </p>
-      <div class="conf"><span data-t="conf">ודאות</span><b id="c60">…</b><div class="meter"><i id="m60"></i></div><p class="why" id="w60"></p></div></article>
+      <div class="conf"><span data-t="conf">רמת ביטחון</span><b id="c60">…</b><div class="meter"><i id="m60"></i></div><p class="why" id="w60"></p></div></article>
     <p class="now" id="now"></p>
   </section>
   <figure class="scope" id="scope"><div class="seg" role="group" data-ta="viewgrp"><button type="button" id="vrad" aria-pressed="true" data-t="vrad">מכ״ם עכשיו</button><button type="button" id="vprob" aria-pressed="false" data-t="vprob">סיכוי לגשם בשעה הקרובה</button></div><div class="fig"><canvas id="sc" role="img" data-ta="scope"></canvas></div>
@@ -211,7 +211,7 @@ html[lang=he] h1,html[lang=he] h3,html[lang=he] .pct{letter-spacing:0}
 <section class="band calc" id="how"><div class="wrap">
   <h3 data-t="how">איך מחושבת ההערכה</h3>
   <div data-lang="he">
-  <p class="lede">כל 5 דקות הדף חוזר על תשעת השלבים שלמטה. המכ״ם עונה על השאלה "איפה כבר יורד גשם, ולאן הוא נע". מודל מזג האוויר עונה על השאלה "מה הסיכוי שייווצר גשם חדש". השניים משולבים, וציון ודאות אומר עד כמה אפשר לסמוך על התוצאה.</p>
+  <p class="lede">כל 5 דקות הדף חוזר על תשעת השלבים שלמטה. המכ״ם עונה על השאלה "איפה כבר יורד גשם, ולאן הוא נע". מודל מזג האוויר עונה על השאלה "מה הסיכוי שייווצר גשם חדש". השניים משולבים, וציון רמת ביטחון אומר עד כמה אפשר לסמוך על התוצאה.</p>
   <ol class="steps">
     <li><b>הורדת תמונות המכ״ם האחרונות.</b> הדף קורא את רשימת תמונות המכ״ם של RainViewer ולוקח את 4 החדשות ביותר. יש ביניהן 10 דקות, כך שיחד הן מכסות את 30 הדקות האחרונות. לכל תמונה הוא מוריד גוש של 3&times;3 אריחי מפה בגודל 256 פיקסלים ברמת זום 7, שבמרכזו האריח של המיקום שלך. כך מתקבלת תמונה של 768&times;768 פיקסלים, ברוחב של כ־800 ק״מ, שבה כל פיקסל הוא בערך 1 ק״מ בקו הרוחב של ישראל.</li>
     <li><b>המרת הצבעים בחזרה לעוצמת גשם.</b> RainViewer צובע את הגשם בסולם צבעים קבוע. הצבע של כל פיקסל מותאם לצבע הקרוב ביותר בטבלה ש־RainViewer פרסם, וכך מתקבלת עוצמת ההחזר של המכ״ם (רפלקטיביות) ביחידות dBZ, מ־&lrm;&minus;10 עד 64. אחר כך הפיקסלים מקובצים לגושים של 2&times;2, ובכל גוש נשמר הערך החזק ביותר. התוצאה היא רשת של 384&times;384 תאים, כל אחד ברוחב של כ־2.1 ק״מ.</li>
@@ -221,7 +221,7 @@ html[lang=he] h1,html[lang=he] h3,html[lang=he] .pct{letter-spacing:0}
     <li><b>הפיכת כל עיגול לסיכוי.</b> הסיכוי לזמן L הוא החלק של תאי הגשם בתוך העיגול, כשתאים קרובים למרכז נחשבים יותר: משקל <code>1 &minus; 0.5&middot;(d/r)<sup>2</sup></code>, כש־d הוא המרחק מהמרכז. 13 המספרים האלה הם העמודות של כל 5 דקות בדף. הזמן הראשון שבו הסיכוי הוא 50% ומעלה הוא הנתון "בעוד כ־N דקות".</li>
     <li><b>איחוד העמודות לסיכוי אחד לכל טווח זמן.</b> הסיכוי מהמכ״ם ל־15 הדקות הקרובות מחושב מהעמודות של 0 עד 15 דקות, והסיכוי לשעה הקרובה מכל 13 העמודות. גשם בזמן מסוים קשור לגשם 5 דקות אחריו, ולכן אי אפשר פשוט להכפיל את העמודות כאילו הן בלתי תלויות. הדף משתמש בנוסחה <code>P = max(highest bar, 1 &minus; &prod;(1 &minus; p<sub>L</sub>)<sup>0.4</sup>)</code>, שגדלה כשכמה עמודות מראות סיכוי כלשהו, בלי לספור אותן פעמיים.</li>
     <li><b>שאלת מודל מזג האוויר.</b> Open-Meteo נותן את הסיכוי לגשם בשעה הנוכחית (p0) ובשעה הבאה (p1). הסיכוי של המודל ל־15 דקות הוא p0, והוא מועלה ל־60% לפחות אם תחזית ה־15 דקות של המודל עצמו מראה 0.1 מ״מ או יותר לעכשיו. הסיכוי של המודל לשעה מכסה את שתי השעות בעזרת f, החלק שנשאר מהשעה הנוכחית: <code>1 &minus; (1 &minus; p0&middot;max(f, 0.25))&middot;(1 &minus; p1&middot;(1 &minus; f))</code>. מחוץ לאירופה ולצפון אמריקה ערכי ה־15 דקות של המודל מחושבים מהערכים השעתיים שלו, ולכן למכ״ם יש משקל גדול יותר.</li>
-    <li><b>שילוב, ואז ציון ודאות.</b> 15 הדקות הקרובות = <code>0.85 &times; radar + 0.15 &times; model</code>. השעה הקרובה = <code>0.65 &times; radar + 0.35 &times; model</code>, ולעולם לא פחות מ־95% מהנתון של 15 הדקות. אם המכ״ם לא נטען, הדף משתמש במודל בלבד. אחר כך ציון הוודאות מתחיל מבסיס וזז לפי מידת האמינות של הנתונים, כמו שהטבלה מראה. הוא נשמר בין 5 ל־95. ציון 70 ומעלה הוא ודאות גבוהה, 45 עד 69 בינונית, ומתחת ל־45 נמוכה.</li>
+    <li><b>שילוב, ואז ציון רמת ביטחון.</b> 15 הדקות הקרובות = <code>0.85 &times; radar + 0.15 &times; model</code>. השעה הקרובה = <code>0.65 &times; radar + 0.35 &times; model</code>, ולעולם לא פחות מ־95% מהנתון של 15 הדקות. אם המכ״ם לא נטען, הדף משתמש במודל בלבד. אחר כך ציון רמת הביטחון מתחיל מבסיס וזז לפי מידת האמינות של הנתונים, כמו שהטבלה מראה. הוא נשמר בין 5 ל־95. ציון 70 ומעלה הוא רמת ביטחון גבוהה, 45 עד 69 בינונית, ומתחת ל־45 נמוכה.</li>
   </ol>
   <div class="scroll"><table class="ctab">
     <thead><tr><th>מה הדף בודק</th><th>שינוי בציון</th></tr></thead>
@@ -274,12 +274,12 @@ html[lang=he] h1,html[lang=he] h3,html[lang=he] .pct{letter-spacing:0}
 {
 const PLACES=[["תל אביב","Tel Aviv",32.0853,34.7818],["ירושלים","Jerusalem",31.7683,35.2137],["חיפה","Haifa",32.794,34.9896],["באר שבע","Be'er Sheva",31.2518,34.7913],["אשדוד","Ashdod",31.8014,34.6435],["נתניה","Netanya",32.3215,34.8532],["ראשון לציון","Rishon LeZion",31.973,34.7925],["פתח תקווה","Petah Tikva",32.084,34.8878],["מודיעין","Modi'in",31.898,35.0104],["כפר סבא","Kfar Saba",32.175,34.9069],["רחובות","Rehovot",31.8928,34.8113],["הרצליה","Herzliya",32.1624,34.8447],["נצרת","Nazareth",32.6996,35.3035],["טבריה","Tiberias",32.7922,35.5312],["אשקלון","Ashkelon",31.6688,34.5743],["אילת","Eilat",29.5577,34.9519]];
 const TX={
-he:{title:"גשם בקרוב",h1:"האם יירד גשם בקרוב?",near:"ליד",mapbtn:"מפת גשם",coords:"קואורדינטות",lat:"קו רוחב",lon:"קו אורך",check:"לבדוק את הנקודה הזו",retry:"לנסות נתונים חיים",
-  n15:"ב־15 הדקות הקרובות",n60:"בשעה הקרובה",conf:"ודאות",cap:"תמונת המכ״ם האחרונה על גבי המפה, 75 ק״מ סביבך. הקו המקווקו מראה איפה נמצא עכשיו הגשם שיגיע אליך בעוד 15 ובעוד 60 דקות.",
+he:{title:"יורד גשם?",h1:"האם יירד גשם בקרוב?",near:"ליד",mapbtn:"מפת גשם",coords:"קואורדינטות",lat:"קו רוחב",lon:"קו אורך",check:"לבדוק את הנקודה הזו",retry:"לנסות נתונים חיים",
+  n15:"ב־15 הדקות הקרובות",n60:"בשעה הקרובה",conf:"רמת ביטחון",cap:"תמונת המכ״ם האחרונה על גבי המפה, 75 ק״מ סביבך. הקו המקווקו מראה איפה נמצא עכשיו הגשם שיגיע אליך בעוד 15 ובעוד 60 דקות.",
   mapbtn2:"לפתוח את מפת הגשם המלאה",lg1:"קל",lg2:"בינוני",lg3:"חזק",lg4:"חזק מאוד",tl:"הסיכוי לגשם אצלך, כל 5 דקות",vrad:"מכ״ם עכשיו",vprob:"סיכוי לגשם בשעה הקרובה",viewgrp:"תצוגת המפה",scopeProb:"הסיכוי לגשם בשעה הקרובה סביב המיקום שלך",capProb:"הסיכוי שיירד גשם בשעה הקרובה בכל נקודה, 75 ק״מ סביבך, לפי תנועת הגשם במכ״ם. גשם חדש שעוד לא נוצר לא נכלל, ולכן בנקודה שלך המספר בכרטיס, שכולל גם את מודל מזג האוויר, יכול להיות שונה.",osm:'מפה: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',radar:"מכ״ם גשם",close:"סגירה",
   mnote:"מכ״ם: RainViewer, מנתוני מכ״מי השירות המטאורולוגי הישראלי. הסיכה הצהובה היא המיקום שלך, והקו הצהוב מראה איפה נמצא עכשיו הגשם שיגיע אליך בשעה הקרובה. הקשה על המפה מעבירה את הסיכה ואת התחזית לנקודה אחרת.",how:"איך מחושבת ההערכה",refresh:"רענון",
   city:"בחירת עיר",scope:"תמונת המכ״ם סביב המיקום שלך",mapdlg:"מפת גשם",mtime:"זמן המכ״ם",other:"English",otherLang:"en",
-  pick:"בחירת עיר",here:"המיקום שלך",picked:(a,b)=>`הנקודה שבחרת (${a}, ${b})`,useLoc:"המיקום שלי",finding:"מאתר…",checking:"בודק את המכ״ם.",starting:"מתחיל…",loading:"טוען…",pause:"השהיה",play:"הפעלה",
+  pick:"בחירת עיר",here:"המיקום שלך",picked:(a,b)=>`הנקודה שבחרת (${a}, ${b})`,useLoc:"המיקום שלי",finding:"מחפש את המיקום שלך…",checking:"בודק את המכ״ם.",starting:"מתחיל…",loading:"טוען…",pause:"עצור",play:"נגן",
   yourLoc:(a,b)=>`המיקום שלך (${a}, ${b})`,
   dry15r:"יבש. שום גשם במכ״ם לא נע לכיוונך.",dry15m:"יבש, לפי מודל מזג האוויר.",dry60:"סביר מאוד שיהיה יבש בשעה הקרובה.",
   prob:"כנראה יבש, עם סיכוי קטן לממטר חולף.",couldA:a=>`ייתכן גשם. ממטרים עשויים להגיע בעוד כ־${a} דקות.`,could:"ייתכן גשם. הסיכוי קרוב לחצי.",
