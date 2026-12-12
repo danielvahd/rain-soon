@@ -195,6 +195,7 @@ html[lang=he] h1,html[lang=he] h3,html[lang=he] .pct{letter-spacing:0}
   <div data-lang="he"><h3>מאיפה המספרים מגיעים</h3>
     <p>תמונות המכ״ם מגיעות מ־<a href="https://www.rainviewer.com/api.html">RainViewer</a>, שאוסף את נתוני מכ״מי השירות המטאורולוגי הישראלי כל 10 דקות. הדף לוקח את התמונות של חצי השעה האחרונה, מחשב לאיזה כיוון ובאיזו מהירות הגשם נע, ומזיז את התמונה האחרונה קדימה בזמן כדי לראות מה יעבור מעליך.</p>
     <p>התוצאה משולבת עם הסיכוי השעתי לגשם ממודל מזג האוויר של <a href="https://open-meteo.com/">Open-Meteo</a>. המודל חשוב יותר לשעה המלאה, כי ממטרים יכולים להיווצר משום מקום.</p>
+    <p>כשלא צפוי גשם בשעה הקרובה, השורה העליונה נעזרת בתחזית של 8 ימים מאותו מקור, ואומרת מתי בערך הגשם הבא. ככל שהוא רחוק יותר, הניסוח כללי יותר: הלילה, מחר בערב, בהמשך השבוע.</p>
     <p>מדי הגשם של <a href="https://ims.gov.il/">השירות המטאורולוגי הישראלי</a> מוצגים בנפרד, מהתחנות הקרובות אליך. הם מראים מה נמדד בפועל, ולא משנים את האחוזים.</p>
     <p><a href="#how">לכל שלבי החישוב</a></p></div>
   <div data-lang="he"><h3>מה הדף עוד לא יודע לעשות</h3><ul>
@@ -206,6 +207,7 @@ html[lang=he] h1,html[lang=he] h3,html[lang=he] .pct{letter-spacing:0}
   <div data-lang="en"><h3>Where the numbers come from</h3>
     <p>The radar pictures come from <a href="https://www.rainviewer.com/api.html">RainViewer</a>, which collects the Israel Meteorological Service radars every 10 minutes. The page takes the last half hour of pictures, works out which way and how fast the rain is moving, and slides the latest picture forward to see what passes over you.</p>
     <p>That is blended with the hourly rain chance from the <a href="https://open-meteo.com/">Open-Meteo</a> weather model, which matters more for the full hour because showers can form out of nothing.</p>
+    <p>When no rain is expected in the coming hour, the top line uses an 8-day forecast from the same source to say roughly when the next rain is. The further away it is, the looser the wording: tonight, tomorrow evening, later this week.</p>
     <p>Rain gauges of the <a href="https://ims.gov.il/en">Israel Meteorological Service</a> are shown separately, from the stations nearest you. They show what was actually measured and don't change the percentages.</p>
     <p><a href="#how">See every step of the calculation</a></p></div>
   <div data-lang="en"><h3>What it can't do yet</h3><ul>
@@ -326,7 +328,12 @@ he:{title:"יורד גשם?",h1:"האם יירד גשם בקרוב?",near:"לי�
   manErr:"יש להזין קו רוחב בין \u200e-80 ל־80, וקו אורך בין \u200e-180 ל־180.",ago:(t,a)=>`${t} · לפני ${a} דק׳`,mapFail:"המפה לא הצליחה להיטען כאן.",radarFail:"המכ״ם לא נטען. כדאי לנסות שוב בעוד דקה.",
   dryUntil:t=>`יבש עד בערך ${t}, ואז צפוי גשם.`,stopsAt:t=>`הגשם אמור להיפסק בערך ב־${t}.`,rainTill:t=>`הגשם צפוי להימשך לפחות עד ${t}.`,
   dryHour:t=>`צפוי יבש לפחות עד ${t}.`,dryNew:"אין במכ״ם גשם בדרך אליך, אבל ייתכנו ממטרים חדשים בשעה הקרובה.",
-  dryHourM:t=>`לפי המודל, כנראה יבש לפחות עד ${t}.`,maybeM:n=>`המכ״ם לא זמין, והמודל נותן ${n}% לגשם בשעה הקרובה.`,
+  dryHourM:t=>`לפי המודל, כנראה יבש לפחות עד ${t}.`,
+  parts:["בבוקר","אחר הצהריים","בערב","בלילה"],days:["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"],
+  farToday:(s,p)=>`${s?"צפוי":"ייתכן"} גשם בהמשך היום, ${p}.`,farTonight:s=>`${s?"צפוי":"ייתכן"} גשם הלילה.`,
+  farTomorrow:(s,p)=>`לא היום. ${s?"צפוי":"ייתכן"} גשם מחר ${p}.`,farDay2:"לא היום וגם לא מחר. ייתכן גשם מחרתיים.",
+  farDay3:d=>`לא בימים הקרובים. ייתכן גשם ${d=="שבת"?"בשבת":"ביום "+d}.`,farWeek:"לא בקרוב. אולי בהמשך השבוע.",farNextWeek:"לא בקרוב. אולי בשבוע הבא.",
+  farNone:"לא בקרוב. אין גשם בתחזית לשבוע הקרוב.",maybeM:n=>`המכ״ם לא זמין, והמודל נותן ${n}% לגשם בשעה הקרובה.`,
   stnH:"מה מודדות תחנות השירות המטאורולוגי הקרובות",fNow:"יורד גשם עכשיו?",fLong:"כמה זמן כבר יורד",fLast:"הגשם האחרון באזור",fYday:"אתמול, בממוצע",
   yes:"כן",no:"לא",nowIn:(a,b)=>`ב־${a} מתוך ${b} התחנות`,stnDry:n=>n==1?"בתחנה הקרובה":`באף אחת מ־${n} התחנות`,nowOld:"אין מדידה עדכנית",
   forMin:m=>m<60?`${m} דק׳`:m<120?`שעה ו־${m-60} דק׳`.replace(" ו־0 דק׳",""):`${Math.floor(m/60)} שעות`,sinceT:(t,n)=>`מאז ${t}, בתחנת ${n}`,notNow:"עכשיו לא יורד",
@@ -356,7 +363,12 @@ en:{title:"Rain soon",h1:"Will it rain soon?",near:"Near",mapbtn:"Rain map",coor
   manErr:"Enter a latitude between -80 and 80 and a longitude between -180 and 180.",ago:(t,a)=>`${t} · ${a} min ago`,mapFail:"The map couldn't load here.",radarFail:"The radar didn't load. Try again in a minute.",
   dryUntil:t=>`Dry until about ${t}, then rain is likely.`,stopsAt:t=>`The rain should stop around ${t}.`,rainTill:t=>`The rain looks set to last until at least ${t}.`,
   dryHour:t=>`Dry until at least ${t}.`,dryNew:"No rain on the radar is heading your way, but new showers could still form within the hour.",
-  dryHourM:t=>`By the weather model, probably dry until at least ${t}.`,maybeM:n=>`The radar isn't available, and the model gives a ${n}% chance of rain within the hour.`,
+  dryHourM:t=>`By the weather model, probably dry until at least ${t}.`,
+  parts:["morning","afternoon","evening","night"],days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+  farToday:(s,p)=>`Rain is ${s?"likely":"possible"} later today, in the ${p}.`,farTonight:s=>`Rain is ${s?"likely":"possible"} tonight.`,
+  farTomorrow:(s,p)=>`Not today. Rain is ${s?"likely":"possible"} tomorrow ${p=="night"?"night":p}.`,farDay2:"Not today or tomorrow. Rain is possible the day after.",
+  farDay3:d=>`Not in the next few days. Rain is possible on ${d}.`,farWeek:"Not soon. Maybe later this week.",farNextWeek:"Not soon. Maybe next week.",
+  farNone:"Not soon. No rain in the forecast for the coming week.",maybeM:n=>`The radar isn't available, and the model gives a ${n}% chance of rain within the hour.`,
   stnH:"What the nearest Meteorological Service stations measure",fNow:"Raining now?",fLong:"Raining for",fLast:"Last rain nearby",fYday:"Yesterday, on average",
   yes:"Yes",no:"No",nowIn:(a,b)=>`at ${a} of ${b} stations`,stnDry:n=>n==1?"at the nearest station":`at none of ${n} stations`,nowOld:"No recent reading",
   forMin:m=>m<60?`${m} min`:m<120?`1 h ${m-60} min`.replace(" 0 min",""):`${Math.floor(m/60)} hours`,sinceT:(t,n)=>`since ${t}, at ${n}`,notNow:"Not raining now",
@@ -411,13 +423,19 @@ async function getRadar(geo){
   return{frames,covered};
 }
 async function getModel(lat,lon){
+  const farP=getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(4)}&longitude=${lon.toFixed(4)}&hourly=precipitation_probability,precipitation&forecast_days=8&timeformat=unixtime&timezone=auto`).catch(()=>null);
   const j=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(4)}&longitude=${lon.toFixed(4)}&hourly=precipitation_probability,precipitation&minutely_15=precipitation&forecast_hours=3&forecast_minutely_15=6&timeformat=unixtime&timezone=auto`);
   const now=Date.now()/1000,h=j.hourly,t=h.time;let i=t.findIndex((x,k)=>x<=now&&now<(t[k+1]??x+3600));if(i<0)i=0;
   const p0=(h.precipitation_probability[i]??0)/100,p1=(h.precipitation_probability[i+1]??h.precipitation_probability[i]??0)/100;
   const f=1-(now-t[i])/3600;let m15=p0;
   const mt=j.minutely_15&&j.minutely_15.time||[],mp=j.minutely_15&&j.minutely_15.precipitation||[];
   const k=mt.findIndex(x=>x>=now-900&&x<now+900);if(k>=0&&(mp[k]||0)>=0.1)m15=Math.max(m15,0.6);
-  return{m15,m60:1-(1-p0*Math.max(f,.25))*(1-p1*(1-f)),p0,p1};
+  // next rainy hour after the coming hour, for the longer-range line, from a separate 8-day request
+  const J=await farP;let next=null,far=false;
+  if(J&&J.hourly&&J.hourly.time){far=true;const H=J.hourly,t=H.time,P=H.precipitation_probability,Q=H.precipitation;
+  for(let q=0;q<t.length;q++){if(t[q]<now+3600)continue;const pp=P[q],pr=Q[q]||0;
+    if((pp!=null&&pp>=50)||(pr>=0.2&&(pp==null||pp>=25))){let mx=0;for(let r=q;r<Math.min(t.length,q+6);r++)mx=Math.max(mx,P[r]??0);next={t:t[q],p:mx};break}}}
+  return{m15,m60:1-(1-p0*Math.max(f,.25))*(1-p1*(1-f)),p0,p1,...(far?{next,off:J.utc_offset_seconds||0}:{})};
 }
 function makeDemo(geo){
   const now=Math.floor(Date.now()/1000/600)*600-420,v={x:.62/geo.km,y:-.12/geo.km},frames=[];
@@ -492,7 +510,7 @@ function compute(R,M,geo){
   const bl=(r,m,w)=>r==null?m:m==null?r:w*r+(1-w)*m;
   const P15=bl(r15,m15,.85),P60=Math.max(bl(r60,m60,.65),P15*.95);
   const arrive=nc?LEADS.find(L=>nc.p[LEADS.indexOf(L)]>=.5):null;
-  return{at:Date.now()/1000,nc,P15,P60,r15,r60,m15,m60,arrive,c15:confidence(15,P15,r15,m15,nc,R&&R.covered),c60:confidence(60,P60,r60,m60,nc,R&&R.covered),demo:R&&R.demo,covered:R&&R.covered};
+  return{at:Date.now()/1000,far:M&&"next" in M?M:null,nc,P15,P60,r15,r60,m15,m60,arrive,c15:confidence(15,P15,r15,m15,nc,R&&R.covered),c60:confidence(60,P60,r60,m60,nc,R&&R.covered),demo:R&&R.demo,covered:R&&R.covered};
 }
 function render(res,geo,R){
   st.res={res,geo,R};
@@ -554,8 +572,20 @@ function untilText(res){
   if(nc){const p=nc.p;
     if(p[0]>=.5){const k=p.findIndex((v,i)=>i>0&&v<.3);return k>0?T("stopsAt",clk(LEADS[k])):T("rainTill",clk(60))}
     const k=p.findIndex(v=>v>=.5);if(k>0)return T("dryUntil",clk(LEADS[k]));
-    return res.P60<.3?T("dryHour",clk(60)):T("dryNew")}
-  if(res.P60==null)return"";return res.P60<.3?T("dryHourM",clk(60)):T("maybeM",Math.round(res.P60*100))}
+    return res.P60<.3?(farText(res.far,T("dryHour",clk(60)))):T("dryNew")}
+  if(res.P60==null)return"";return res.P60<.3?farText(res.far,T("dryHourM",clk(60))):T("maybeM",Math.round(res.P60*100))}
+function farText(F,hourLine){
+  if(!F)return hourLine;const now=Date.now()/1000,off=F.off,day=x=>Math.floor((x+off)/86400);
+  if(!F.next)return T("farNone");
+  let dd=day(F.next.t)-day(now);const hr=Math.floor(((F.next.t+off)%86400+86400)%86400/3600);let part=hr>=5&&hr<12?0:hr>=12&&hr<17?1:hr>=17&&hr<21?2:3;
+  if(hr<5){dd-=1;part=3}
+  const sure=F.next.p>=70&&dd<=1;
+  if(dd<=0)return hourLine+" "+T(part==3?"farTonight":"farToday",sure,T("parts")[part]);
+  if(dd==1)return T("farTomorrow",sure,T("parts")[part]);
+  if(dd==2)return T("farDay2");
+  if(dd==3){const wd=new Date((day(F.next.t))*864e5).getUTCDay();return T("farDay3",T("days")[wd])}
+  const wdNow=new Date(day(now)*864e5).getUTCDay();return T(dd<=6-wdNow?"farWeek":"farNextWeek");
+}
 function dirName(v){if(!v.x&&!v.y)return T("slowly");const a=(Math.atan2(v.x,-v.y)*180/Math.PI+360)%360;return T("dirs")[Math.round(a/45)%8]}
 const PAL=[[45,"#e62800"],[35,"#ffc500"],[27,"#005b8e"],[20,"#0091ca"],[15,"#36bae5"],[-20,"rgba(140,170,190,.28)"]];
 const tileCache=new Map();let tileRaf=0;
