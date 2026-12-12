@@ -295,7 +295,7 @@ he:{title:"גשם בקרוב",h1:"האם יירד גשם בקרוב?",near:"לי
   oops:"משהו השתבש: ",noGeo:"הדפדפן הזה לא יכול לשתף מיקום. אפשר לבחור עיר.",geoDenied:n=>`המיקום לא שותף, ולכן מוצג ${n}. אפשר לבחור עיר או להזין קואורדינטות.`,
   manErr:"יש להזין קו רוחב בין \u200e-80 ל־80, וקו אורך בין \u200e-180 ל־180.",ago:(t,a)=>`${t} · לפני ${a} דק׳`,mapFail:"המפה לא הצליחה להיטען כאן.",radarFail:"המכ״ם לא נטען. כדאי לנסות שוב בעוד דקה.",
   stnH:"מה מודדות תחנות השירות המטאורולוגי הקרובות",fNow:"יורד גשם עכשיו?",fLong:"כמה זמן כבר יורד",fLast:"הגשם האחרון באזור",fYday:"אתמול, בממוצע",
-  yes:"כן",no:"לא",nowIn:(a,b)=>`ב־${a} מתוך ${b} התחנות`,nowNone:n=>n==1?"בתחנה הקרובה":`באף אחת מ־${n} התחנות`,nowOld:"אין מדידה עדכנית",
+  yes:"כן",no:"לא",nowIn:(a,b)=>`ב־${a} מתוך ${b} התחנות`,stnDry:n=>n==1?"בתחנה הקרובה":`באף אחת מ־${n} התחנות`,nowOld:"אין מדידה עדכנית",
   forMin:m=>m<60?`${m} דק׳`:m<120?`שעה ו־${m-60} דק׳`.replace(" ו־0 דק׳",""):`${Math.floor(m/60)} שעות`,sinceT:(t,n)=>`מאז ${t}, בתחנת ${n}`,notNow:"עכשיו לא יורד",
   rightNow:"ממש עכשיו",today:t=>`היום ב־${t}`,yday:t=>`אתמול ב־${t}`,daysAgo:d=>`לפני ${d} ימים`,onDate:d=>`ב־${d}`,lastIn:n=>`בתחנת ${n}`,lastNone:"לא בחודשיים האחרונים",
   mm:v=>`${v} מ״מ`,avgOf:n=>n==1?"בתחנה אחת":`ממוצע של ${n} תחנות`,noYday:"אין נתון",
@@ -322,7 +322,7 @@ en:{title:"Rain soon",h1:"Will it rain soon?",near:"Near",mapbtn:"Rain map",coor
   oops:"Something went wrong: ",noGeo:"This browser can't share its location. Pick a city instead.",geoDenied:n=>`Location wasn't shared, so this uses ${n}. Pick a city or enter coordinates.`,
   manErr:"Enter a latitude between -80 and 80 and a longitude between -180 and 180.",ago:(t,a)=>`${t} · ${a} min ago`,mapFail:"The map couldn't load here.",radarFail:"The radar didn't load. Try again in a minute.",
   stnH:"What the nearest Meteorological Service stations measure",fNow:"Raining now?",fLong:"Raining for",fLast:"Last rain nearby",fYday:"Yesterday, on average",
-  yes:"Yes",no:"No",nowIn:(a,b)=>`at ${a} of ${b} stations`,nowNone:n=>n==1?"at the nearest station":`at none of ${n} stations`,nowOld:"No recent reading",
+  yes:"Yes",no:"No",nowIn:(a,b)=>`at ${a} of ${b} stations`,stnDry:n=>n==1?"at the nearest station":`at none of ${n} stations`,nowOld:"No recent reading",
   forMin:m=>m<60?`${m} min`:m<120?`1 h ${m-60} min`.replace(" 0 min",""):`${Math.floor(m/60)} hours`,sinceT:(t,n)=>`since ${t}, at ${n}`,notNow:"Not raining now",
   rightNow:"Right now",today:t=>`Today at ${t}`,yday:t=>`Yesterday at ${t}`,daysAgo:d=>`${d} days ago`,onDate:d=>`on ${d}`,lastIn:n=>`at ${n}`,lastNone:"Not in the last two months",
   mm:v=>`${v} mm`,avgOf:n=>n==1?"at one station":`average of ${n} stations`,noYday:"No data",
@@ -497,7 +497,7 @@ function renderStations(){
   sec.hidden=false;
   const isFresh=s=>now-Date.parse(s.latest)<=40*60*1000,fresh=near.filter(isFresh),wet=fresh.filter(s=>s.now_mm>0);
   const set=(id,v,sub,cls)=>{$(id+"V").textContent=v;$(id+"S").textContent=sub||"";$(id).classList.toggle("wet",!!cls)};
-  if(!fresh.length)set("fNow","–",T("nowOld"));else if(wet.length)set("fNow",T("yes"),T("nowIn",wet.length,fresh.length),1);else set("fNow",T("no"),T("nowNone",fresh.length));
+  if(!fresh.length)set("fNow","–",T("nowOld"));else if(wet.length)set("fNow",T("yes"),T("nowIn",wet.length,fresh.length),1);else set("fNow",T("no"),T("stnDry",fresh.length));
   if(wet.length){const w=wet[0],m=w.since?Math.max(10,Math.round((now-Date.parse(w.since))/60000)):null;
     set("fLong",m!=null?T("forMin",m):"–",w.since?T("sinceT",hm(w.since),stnName(w.name)):"",1)}else set("fLong","–",T("notNow"));
   if(wet.length)set("fLast",T("rightNow"),T("lastIn",stnName(wet[0].name)),1);
