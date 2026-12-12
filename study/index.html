@@ -95,7 +95,7 @@ a{color:var(--series-1)}
       <dt>הנקודות</dt><dd>50 נקודות שנבחרו באקראי על היבשה בתחומי ישראל (מפת Natural Earth), לפחות 1.5 ק״מ מהגבול ומהחוף ו־6 ק״מ אחת מהשנייה, ורק כאלה שהמכ״ם מכסה. הבחירה קבועה (זרע אקראי 20261212), כך שאפשר לשחזר אותה.</dd>
       <dt>התחזית</dt><dd>כל 5 דקות מריצים לכל נקודה בדיוק את הקוד של האתר (הוא נלקח מהעמוד עצמו), עם אותן תמונות מכ״ם ואותו מודל Open-Meteo, כאילו מבקר עומד באותה נקודה. נשמר הסיכוי לגשם בנקודה בכל 5 דקות עד שעה קדימה, וגם שני המספרים שהאתר מציג: "ברבע השעה הקרובה" ו"בשעה הקרובה", עם רמת הביטחון.</dd>
       <dt>מה קרה בפועל</dt><dd>עוצמת ההד במכ״ם (dBZ) בתא של כ־2 ק״מ שבו הנקודה, בכל תמונת מכ״ם (כל 10 דקות). כשהזמן נופל בין שתי תמונות, ברירת המחדל היא ממוצע שלהן. המכ״ם הוא לא מד גשם: הוא יכול לראות גשם שמתאדה לפני שהוא מגיע לקרקע, ולפספס גשם נמוך. כשיגיע המפתח מהשירות המטאורולוגי אפשר יהיה להוסיף בדיקה מול תחנות.</dd>
-      <dt>תקופות יבשות</dt><dd>תחזית נכנסת לניתוח רק אם בנקודה הזו ירד גשם בטווח של המרווח שנבחר לפני שעת התחזית, או עד שעה ועוד המרווח אחריה. כך שעות ארוכות של שמיים בהירים, שבהן כל תחזית "יבש" צודקת, לא מנפחות את הציונים.</dd>
+      <dt>תקופות יבשות</dt><dd>תחזית נכנסת לניתוח רק אם בנקודה הזו ירד גשם בטווח של המרווח שנבחר לפני שעת התחזית, או עד שעה ועוד המרווח אחריה. תחזית שאמרה שיירד גשם (מעל הסף) נשארת תמיד, כדי שאזעקות שווא בזמן יבש ייספרו. כך שעות ארוכות של שמיים בהירים, שבהן כל תחזית "יבש" צודקת, לא מנפחות את הציונים.</dd>
       <dt>POD (אחוז הגילוי)</dt><dd>מכל הפעמים שירד גשם, בכמה האתר אמר שיירד.</dd>
       <dt>FAR (אזעקות שווא)</dt><dd>מכל הפעמים שהאתר אמר שיירד, בכמה לא ירד.</dd>
       <dt>CSI</dt><dd>פגיעות חלקי (פגיעות + פספוסים + אזעקות שווא). לא מושפע מהרבה זמן יבש.</dd>
@@ -185,7 +185,8 @@ function analyse(){
   const conf={P15:{},P60:{}},timing=[],perPt=D.pts.map(()=>cont()),perDay={};let total=0,kept=0,falseOn=0,onN=0;
   for(const r of D.fc){const p=D.pts[r.pt];if(!p||!inRegion(p,S.region)||(S.point!="all"&&+S.point!==r.pt))continue;
     const day=ilDate(r.t);if((S.from&&day<S.from)||(S.to&&day>S.to))continue;total++;
-    if(!hasWet(WT[r.pt],r.t-S.H,r.t+3600+S.H))continue;
+    const said=r.P60>=S.thr||r.p.some(v=>v!=null&&v>=S.thr);
+    if(!said&&!hasWet(WT[r.pt],r.t-S.H,r.t+3600+S.H))continue;
     const now=nowObs(r,S);kept++;const dy=perDay[day]=perDay[day]||{n:0,c15:cont(),h60:cont()};dy.n++;
     LEADS.forEach((L,i)=>{const pv=r.p[i];const o=obsAt(r.pt,r.t+L*60,S);if(o==null)return;
       if(pv!=null){add(M[i],pv,o,S.thr);if(L==30)add(perPt[r.pt],pv,o,S.thr);if(L==15)add(dy.c15,pv,o,S.thr);
@@ -198,7 +199,7 @@ function analyse(){
     if(now===false){const w=windowObs(r.pt,r.t,3600,S);const i=LEADS.findIndex((L,j)=>L>0&&r.p[j]!=null&&r.p[j]>=S.thr);const pred=i>0?LEADS[i]:null;
       if(w&&w.any){onN++;timing.push({act:w.first/60,pred})}else if(w&&pred!=null)falseOn++}}
   last={S,M:M.map(sc),P:P.map(sc),H:{P15:sc(H.P15),P60:sc(H.P60),pP15:sc(H.pP15),pP60:sc(H.pP60)},rel,conf,timing,falseOn,onN,perPt:perPt.map(sc),perDay,total,kept};
-  $("kept").textContent=total?`בניתוח ${kept.toLocaleString("he-IL")} תחזיות מתוך ${total.toLocaleString("he-IL")}. ${(total-kept).toLocaleString("he-IL")} נשארו בחוץ כי היו בתקופה יבשה ארוכה.`:"";
+  $("kept").textContent=total?`בניתוח ${kept.toLocaleString("he-IL")} תחזיות מתוך ${total.toLocaleString("he-IL")}. ${(total-kept).toLocaleString("he-IL")} נשארו בחוץ כי היו בתקופה יבשה ארוכה והתחזית אמרה יבש.`:"";
   drawTiles();drawLeadCharts();drawLeadTable();drawRel();drawTiming();drawHeadTables();drawMap();drawDays();
 }
 // ---------- rendering
