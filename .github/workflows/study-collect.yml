@@ -37,17 +37,17 @@ jobs:
           fi
       - name: Collect, saving every 30 minutes
         run: |
-          start=$(date +%s)
+          start=$(date +%s); seg=4
           if [ "$(date -u +%F)" \> "$END_DATE" ]; then echo "Study ended on $END_DATE"; exit 0; fi
           while [ $(( $(date +%s) - start )) -lt 19200 ]; do
-            node study/collect.mjs index.html sd 30 || echo "collector exited with an error"
+            node study/collect.mjs index.html sd $seg || echo "collector exited with an error"
             cd sd
             git add -A
             if ! git diff --cached --quiet; then
               git commit -q -m "Study data $(date -u +%FT%H:%MZ)"
               git push -q origin HEAD:study-data || { git pull -q --rebase origin study-data && git push -q origin HEAD:study-data; } || echo "push failed"
             fi
-            cd ..
+            cd ..; seg=30
             if [ "$(date -u +%F)" \> "$END_DATE" ]; then break; fi
           done
       - name: Start the next run
