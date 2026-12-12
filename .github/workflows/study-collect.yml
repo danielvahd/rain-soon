@@ -1,6 +1,6 @@
 name: Accuracy study collector
 # Records the site's forecast and the radar's answer for 50 points every 5 minutes.
-# Each run first queues the next run, then collects for about 5.3 hours,
+# Each run first queues the next run, then collects for about 5 hours,
 # saving to the study-data branch every 30 minutes. It stops by itself after END_DATE.
 on:
   workflow_dispatch:
@@ -47,7 +47,7 @@ jobs:
         run: |
           start=$(date +%s); seg=4
           if [ "$(date -u +%F)" \> "$END_DATE" ]; then echo "Study ended on $END_DATE"; exit 0; fi
-          while [ $(( $(date +%s) - start )) -lt 19200 ]; do
+          while [ $(( $(date +%s) - start )) -lt 17400 ]; do
             node study/collect.mjs index.html sd $seg || echo "collector exited with an error"
             cd sd
             git add -A
