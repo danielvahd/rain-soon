@@ -1,7 +1,7 @@
 // Rain-soon accuracy study: collects the site's own forecast and the radar's answer
 // for 50 fixed points every 5 minutes, and writes CSV files to the study-data branch.
 // Usage: node study/collect.mjs <site index.html> <data dir> <minutes to run>
-import fs from "node:fs";import zlib from "node:zlib";import vm from "node:vm";import crypto from "node:crypto";import path from "node:path";
+import fs from "node:fs";import zlib from "node:zlib";import vm from "node:vm";import crypto from "node:crypto";import path from "node:path";import {execSync} from "node:child_process";
 const [,,SITE,DATA,RUNMIN="5"]=process.argv;
 const LOG=(...a)=>console.log(new Date().toISOString().slice(11,19),...a);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -44,53 +44,68 @@ function png(buf){
 // the browser draws tiles into a canvas and reads them back; canvas keeps colour premultiplied by alpha
 function premul(img){const d=img.data;for(let i=0;i<d.length;i+=4){const a=d[i+3];if(a<255&&a>0){for(let k=0;k<3;k++)d[i+k]=Math.round(Math.round(d[i+k]*a/255)*255/a)}else if(a==0){d[i]=d[i+1]=d[i+2]=0}}return img}
 
+let tileTimes=[];
+async function limit(){ // RainViewer allows about 100 requests a minute; stay under 80
+  for(;;){const now=Date.now();tileTimes=tileTimes.filter(t=>now-t<60000);if(tileTimes.length<80){tileTimes.push(now);return}await sleep(60000-(now-tileTimes[0])+50)}}
 async function get(url,kind="json",tries=3){
-  for(let i=0;i<tries;i++){try{const r=await fetch(url,{headers:{"user-agent":"rain-soon-study (github.com/danielvahd/rain-soon)"}});
+  for(let i=0;i<tries;i++){try{if(kind=="png")await limit();const r=await fetch(url,{headers:{"user-agent":"rain-soon-study (github.com/danielvahd/rain-soon)"}});
       if(r.status==404&&kind=="png")return null;if(!r.ok)throw new Error(r.status+" "+url);
       return kind=="json"?await r.json():Buffer.from(await r.arrayBuffer())}catch(e){if(i==tries-1)throw e;await sleep(2000*(i+1))}}
 }
 const tileCache=new Map();
 async function tile(url){if(tileCache.has(url))return tileCache.get(url);const b=await get(url,"png");const t=b?premul(png(b)):null;tileCache.set(url,t);
-  if(tileCache.size>400)tileCache.delete(tileCache.keys().next().value);return t}
+  if(tileCache.size>600)tileCache.delete(tileCache.keys().next().value);return t}
 
 // ---- files
 const dayOf=t=>new Date(t*1000).toISOString().slice(0,10);
 function readJSON(f,d){try{return JSON.parse(fs.readFileSync(f,"utf8"))}catch(e){return d}}
 function append(f,header,lines){if(!lines.length)return;const p=path.join(DATA,f);const add=(fs.existsSync(p)?"":header+"\n")+lines.join("\n")+"\n";fs.appendFileSync(p,add)}
 
+// the study areas. Israel: 50 random points, then 10 points added by hand in Gush Dan (Dec 12).
+const GUSHDAN=[["צפון תל אביב",32.110,34.800],["יפו",32.050,34.765],["רמת גן",32.075,34.825],["בני ברק",32.090,34.842],["פתח תקווה",32.090,34.885],
+  ["חולון",32.015,34.785],["בת ים",32.020,34.755],["הרצליה",32.165,34.845],["ראשון לציון",31.965,34.800],["אור יהודה",32.030,34.855]];
+const SETS=[{id:"il",cand:"candidates.json",extra:GUSHDAN},{id:"uk",cand:"candidates-uk.json",extra:[]}];
+
+async function pickPoints(M,host,set){
+  const C=readJSON(new URL("./"+set.cand,import.meta.url).pathname).candidates,pts=[];
+  for(const [lat,lon] of C){if(pts.length>=NPTS)break;const c=await covered(M,host,lat,lon);if(c!==false)pts.push({id:pts.length,lat,lon,cov:c})}
+  return pts}
+async function covered(M,host,lat,lon){const g=M.frameGeo(lat,lon);
+  const t=await tile(`${host}/v2/coverage/0/${M.TS}/${M.Z}/${g.tx}/${g.ty}/0/0_0.png`);if(!t)return null;
+  const x=Math.min(M.TS-1,Math.floor(g.u.x*2-M.TS)),y=Math.min(M.TS-1,Math.floor(g.u.y*2-M.TS));return t.data[(y*t.width+x)*4+3]<128}
+
 async function main(){
   const M=loadModel();LOG("model version",M.ver);
   fs.mkdirSync(path.join(DATA,"data"),{recursive:true});
   const status=readJSON(path.join(DATA,"status.json"),{started:null,cycles:0,errors:0});
-  let pts=readJSON(path.join(DATA,"points.json"),null);
+  let PJ=readJSON(path.join(DATA,"points.json"),{});
   const meta0=await get("https://api.rainviewer.com/public/weather-maps.json");
-  if(!pts){ // first run: keep the first 50 candidates that the radar covers
-    const C=readJSON(new URL("./candidates.json",import.meta.url).pathname).candidates;pts=[];
-    for(const [lat,lon] of C){if(pts.length>=NPTS)break;const g=M.frameGeo(lat,lon);
-      const t=await tile(`${meta0.host}/v2/coverage/0/${M.TS}/${M.Z}/${g.tx}/${g.ty}/0/0_0.png`);
-      let cov=null;if(t){const x=Math.min(M.TS-1,Math.floor(g.u.x*2-M.TS)),y=Math.min(M.TS-1,Math.floor(g.u.y*2-M.TS));cov=t.data[(y*t.width+x)*4+3]<128}
-      if(cov!==false)pts.push({id:pts.length,lat,lon,cov})}
-    fs.writeFileSync(path.join(DATA,"points.json"),JSON.stringify({made:new Date().toISOString(),points:pts},null,1));LOG("picked",pts.length,"points")}
-  else pts=pts.points;
-  const geos=pts.map(p=>M.frameGeo(p.lat,p.lon));
-  const seen=readJSON(path.join(DATA,"seen.json"),{frames:[]});const seenSet=new Set(seen.frames);
-  let model=null,modelAt=0;
-  const end=Date.now()+RUNMIN*60000;
+  if(PJ.points&&!PJ.sets)PJ={made:PJ.made,sets:{il:PJ.points}}; // first version had Israel only
+  PJ.sets=PJ.sets||{};
+  for(const set of SETS){let pts=PJ.sets[set.id];
+    if(!pts){pts=await pickPoints(M,meta0.host,set);LOG(set.id,"picked",pts.length,"points")}
+    for(const [name,lat,lon] of set.extra){if(pts.some(p=>p.name==name))continue;pts.push({id:pts.length,lat,lon,cov:await covered(M,meta0.host,lat,lon),name,manual:true,added:new Date().toISOString()})}
+    PJ.sets[set.id]=pts}
+  fs.writeFileSync(path.join(DATA,"points.json"),JSON.stringify(PJ,null,1));
+  const seen=readJSON(path.join(DATA,"seen.json"),{});if(seen.frames&&!seen.il){seen.il=seen.frames;delete seen.frames}
+  const S=SETS.map(set=>({id:set.id,pts:PJ.sets[set.id],geos:PJ.sets[set.id].map(p=>M.frameGeo(p.lat,p.lon)),seen:new Set(seen[set.id]||[]),model:null,modelAt:0}));
+  const end=Date.now()+RUNMIN*60000;let lastPush=Date.now(),pushed=false;
   while(true){
-    const now=Date.now();
-    try{await cycle()}catch(e){status.errors++;status.lastError=String(e).slice(0,300);LOG("cycle error",e)}
+    let meta=null;try{meta=await get("https://api.rainviewer.com/public/weather-maps.json")}catch(e){status.errors++;status.lastError=String(e).slice(0,300);LOG("meta error",e)}
+    if(meta)for(const D of S){try{await cycle(D,meta)}catch(e){status.errors++;status.lastError=D.id+": "+String(e).slice(0,300);LOG(D.id,"cycle error",e)}}
     status.cycles++;status.last=new Date().toISOString();status.model=M.ver;if(!status.started)status.started=status.last;
     fs.writeFileSync(path.join(DATA,"status.json"),JSON.stringify(status,null,1));
     try{const fl=fs.readdirSync(path.join(DATA,"data")).filter(f=>f.endsWith(".csv")).sort();fs.writeFileSync(path.join(DATA,"index.json"),JSON.stringify({files:fl,updated:status.last}))}catch(e){}
-    seen.frames=[...seenSet].sort((a,b)=>a-b).slice(-200);fs.writeFileSync(path.join(DATA,"seen.json"),JSON.stringify(seen));
+    for(const D of S)seen[D.id]=[...D.seen].sort((a,b)=>a-b).slice(-200);fs.writeFileSync(path.join(DATA,"seen.json"),JSON.stringify(seen));
+    if(process.env.PUSH&&(Date.now()-lastPush>30*60000||!pushed)){pushed=true;lastPush=Date.now();save()}
     const next=Math.ceil((Date.now()+1000)/300000)*300000+20000;if(next>end)break;
     await sleep(next-Date.now());
   }
-  async function cycle(){
-    const meta=await get("https://api.rainviewer.com/public/weather-maps.json"),host=meta.host;
+  async function cycle(D,meta){
+    const host=meta.host,pts=D.pts,geos=D.geos,seenSet=D.seen;
     const past=(meta.radar&&meta.radar.past||[]);
-    // radar grids per point for the frames the site would use (last 4), plus any frame not yet recorded
-    const need=new Set(past.slice(-4).map(f=>f.time));for(const f of past)if(!seenSet.has(f.time))need.add(f.time);
+    // radar grids per point for the frames the site would use (last 4), plus recent frames not yet recorded
+    const need=new Set(past.slice(-4).map(f=>f.time));for(const f of past.slice(-7))if(!seenSet.has(f.time))need.add(f.time);
     const grids=new Map(); // time -> [grid per point]
     for(const f of past){if(!need.has(f.time))continue;const per=[];let any=false;
       const winCache=new Map();
@@ -108,25 +123,26 @@ async function main(){
       obs.push([t,...d,...n].join(","));seenSet.add(t)}
     const oh="ft,"+pts.map(p=>"d"+p.id).join(",")+","+pts.map(p=>"n"+p.id).join(",");
     const byDay={};for(const l of obs){const d=dayOf(+l.split(",")[0]);(byDay[d]=byDay[d]||[]).push(l)}
-    for(const d in byDay)append(`data/obs-${d}.csv`,oh,byDay[d]);
+    // a new point list gets new files (v = number of points), since the obs columns change
+    for(const d in byDay)append(`data/${D.id}-obs-${d}-p${pts.length}.csv`,oh,byDay[d]);
     // model (Open-Meteo), refreshed every 30 minutes for all points in one request
-    if(!model||Date.now()-modelAt>30*60000){try{
+    if(!D.model||Date.now()-D.modelAt>30*60000){try{
         const la=pts.map(p=>p.lat.toFixed(4)).join(","),lo=pts.map(p=>p.lon.toFixed(4)).join(",");
         const j=await get(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&hourly=precipitation_probability,precipitation&minutely_15=precipitation&forecast_hours=3&forecast_minutely_15=6&past_hours=1&timeformat=unixtime&timezone=auto`);
-        model=Array.isArray(j)?j:[j];modelAt=Date.now()}catch(e){LOG("model error",String(e));if(Date.now()-modelAt>2*3600000)model=null}}
+        D.model=Array.isArray(j)?j:[j];D.modelAt=Date.now()}catch(e){LOG(D.id,"model error",String(e));if(Date.now()-D.modelAt>2*3600000)D.model=null}}
     // the site's forecast for each point, as a visitor at that point would get it right now
     const last4=past.slice(-4).map(f=>f.time).filter(t=>grids.has(t));
     const nowS=Date.now()/1000,rows=[];
     pts.forEach((p,k)=>{
       const frames=last4.map(t=>({time:t,grid:grids.get(t)[k]})).filter(f=>f.grid);
       const R=frames.length?{frames,covered:p.cov}:null;
-      const Mo=model&&model[k]?modelAt_m(model[k],nowS):null;
+      const Mo=D.model&&D.model[k]?modelAt_m(D.model[k],nowS):null;
       const r=M.compute(R,Mo,geos[k]),nc=r.nc;
       const pc=x=>x==null?"":Math.round(x*100);
       rows.push([Math.round(nowS),p.id,nc?nc.last:"",nc?nc.age.toFixed(1):"",...LEADS_OUT.map((L,i)=>nc?pc(nc.p[i]):""),pc(r.P15),pc(r.P60),pc(r.r15),pc(r.r60),pc(r.m15),pc(r.m60),r.c15,r.c60,
         nc?nc.speed.toFixed(3):"",nc?nc.v.x.toFixed(4):"",nc?nc.v.y.toFixed(4):"",nc?(nc.rainNear?1:0):"",nc&&nc.spread!=null?nc.spread.toFixed(1):"",M.ver].join(","))});
-    append(`data/fc-${dayOf(nowS)}.csv`,"t,pt,ft,age,"+LEADS_OUT.map(L=>"p"+L).join(",")+",P15,P60,r15,r60,m15,m60,c15,c60,spd,vx,vy,near,spread,mv",rows);
-    LOG("cycle ok: frames",grids.size,"new obs",obs.length,"forecasts",rows.length,"model",!!model);
+    append(`data/${D.id}-fc-${dayOf(nowS)}.csv`,"t,pt,ft,age,"+LEADS_OUT.map(L=>"p"+L).join(",")+",P15,P60,r15,r60,m15,m60,c15,c60,spd,vx,vy,near,spread,mv",rows);
+    LOG(D.id,"cycle ok: frames",grids.size,"new obs",obs.length,"forecasts",rows.length,"model",!!D.model);
   }
 }
 // same arithmetic as the site's getModel(), for one point at time now
@@ -136,4 +152,6 @@ function modelAt_m(j,now){const h=j.hourly,t=h.time;let i=t.findIndex((x,k)=>x<=
   const mt=j.minutely_15&&j.minutely_15.time||[],mp=j.minutely_15&&j.minutely_15.precipitation||[];
   const k=mt.findIndex(x=>x>=now-900&&x<now+900);if(k>=0&&(mp[k]||0)>=0.1)m15=Math.max(m15,0.6);
   return{m15,m60:1-(1-p0*Math.max(f,.25))*(1-p1*(1-f)),p0,p1}}
-main().catch(e=>{console.error(e);process.exit(1)});
+// commit and push the data branch (only in GitHub Actions, where PUSH is set)
+function save(){try{execSync(`git add -A && (git diff --cached --quiet || (git commit -q -m "Study data $(date -u +%FT%H:%MZ)" && (git push -q origin HEAD:study-data || (git pull -q --rebase origin study-data && git push -q origin HEAD:study-data))))`,{cwd:DATA,stdio:"inherit",shell:"/bin/bash"});LOG("saved")}catch(e){LOG("save failed",String(e).slice(0,200))}}
+main().then(()=>{if(process.env.PUSH)save()}).catch(e=>{console.error(e);if(process.env.PUSH)save();process.exit(1)});

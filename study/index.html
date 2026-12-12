@@ -45,7 +45,7 @@ a{color:var(--series-1)}
 <body>
 <header>
   <h1>כמה מדויקת התחזית של "יורד גשם?"</h1>
-  <p class="sub">50 נקודות אקראיות בישראל. כל 5 דקות נשמרת התחזית של האתר לכל נקודה, ואחר כך היא נבדקת מול מה שהמכ״ם ראה בפועל. <a href="../">לאתר עצמו</a></p>
+  <p class="sub">50 נקודות אקראיות בישראל ועוד 10 בגוש דן, ומחקר נפרד ב־50 נקודות בבריטניה, שבה יורד יותר גשם. כל 5 דקות נשמרת התחזית של האתר לכל נקודה, ואחר כך היא נבדקת מול מה שהמכ״ם ראה בפועל. <a href="../">לאתר עצמו</a></p>
 </header>
 <main>
   <div class="card" id="statusCard"><h2>מצב האיסוף</h2><div id="status">טוען נתונים…</div></div>
@@ -53,9 +53,10 @@ a{color:var(--series-1)}
   <div class="card">
     <h2>הגדרות הניתוח</h2>
     <div class="row">
+      <label>מחקר<select id="set"><option value="il">ישראל</option><option value="uk">בריטניה</option></select></label>
       <label>מתאריך<input type="date" id="from"></label>
       <label>עד תאריך<input type="date" id="to"></label>
-      <label>אזור<select id="region"><option value="all">כל הארץ</option><option value="n">צפון (מעל 32.4°)</option><option value="c">מרכז (31.3° עד 32.4°)</option><option value="s">דרום (מתחת ל־31.3°)</option></select></label>
+      <label>אזור<select id="region"></select></label>
       <label>נקודה<select id="point"><option value="all">כל הנקודות</option></select></label>
       <label>מרווח סביב גשם: <span id="hv"></span><input type="range" id="hours" min="0.5" max="6" step="0.5" value="2"></label>
       <label>סף "יירד גשם": <span id="thv"></span><input type="range" id="thr" min="10" max="90" step="5" value="50"></label>
@@ -92,7 +93,8 @@ a{color:var(--series-1)}
 
   <div class="card"><details><summary>איך המחקר עובד ומה כל מדד אומר</summary>
     <dl>
-      <dt>הנקודות</dt><dd>50 נקודות שנבחרו באקראי על היבשה בתחומי ישראל (מפת Natural Earth), לפחות 1.5 ק״מ מהגבול ומהחוף ו־6 ק״מ אחת מהשנייה, ורק כאלה שהמכ״ם מכסה. הבחירה קבועה (זרע אקראי 20261212), כך שאפשר לשחזר אותה.</dd>
+      <dt>הנקודות</dt><dd>בישראל: 50 נקודות שנבחרו באקראי על היבשה (מפת Natural Earth), לפחות 1.5 ק״מ מהגבול ומהחוף ו־6 ק״מ אחת מהשנייה, ורק כאלה שהמכ״ם מכסה. הבחירה קבועה (זרע אקראי 20261212), כך שאפשר לשחזר אותה. ב־12.12 נוספו ביד 10 נקודות בגוש דן, כ־3 ק״מ אחת מהשנייה. אפשר לראות אותן לבד או בלעדיהן בבחירת האזור.</dd>
+      <dt>בריטניה</dt><dd>מחקר נפרד, עם אותה שיטה ואותו קוד: 50 נקודות אקראיות על היבשה בבריטניה ובצפון אירלנד, לפחות 15 ק״מ אחת מהשנייה. שם יורד גשם רוב הימים בדצמבר, ולכן מצטברים יותר מקרים. הבדל אחד: באירופה Open-Meteo נותן תחזית אמיתית לכל רבע שעה, ובישראל הוא ממלא אותה מהתחזית השעתית. השעות בדף הן לפי שעון ישראל.</dd>
       <dt>התחזית</dt><dd>כל 5 דקות מריצים לכל נקודה בדיוק את הקוד של האתר (הוא נלקח מהעמוד עצמו), עם אותן תמונות מכ״ם ואותו מודל Open-Meteo, כאילו מבקר עומד באותה נקודה. נשמר הסיכוי לגשם בנקודה בכל 5 דקות עד שעה קדימה, וגם שני המספרים שהאתר מציג: "ברבע השעה הקרובה" ו"בשעה הקרובה", עם רמת הביטחון.</dd>
       <dt>מה קרה בפועל</dt><dd>עוצמת ההד במכ״ם (dBZ) בתא של כ־2 ק״מ שבו הנקודה, בכל תמונת מכ״ם (כל 10 דקות). כשהזמן נופל בין שתי תמונות, ברירת המחדל היא ממוצע שלהן. המכ״ם הוא לא מד גשם: הוא יכול לראות גשם שמתאדה לפני שהוא מגיע לקרקע, ולפספס גשם נמוך. כשיגיע המפתח מהשירות המטאורולוגי אפשר יהיה להוסיף בדיקה מול תחנות.</dd>
       <dt>תקופות יבשות</dt><dd>תחזית נכנסת לניתוח רק אם בנקודה הזו ירד גשם בטווח של המרווח שנבחר לפני שעת התחזית, או עד שעה ועוד המרווח אחריה. תחזית שאמרה שיירד גשם (מעל הסף) נשארת תמיד, כדי שאזעקות שווא בזמן יבש ייספרו. כך שעות ארוכות של שמיים בהירים, שבהן כל תחזית "יבש" צודקת, לא מנפחות את הציונים.</dd>
@@ -123,24 +125,30 @@ async function load(){
   $("status").textContent="טוען נתונים…";
   try{
     const [pj,sj]=await Promise.all([txt("points.json"),txt("status.json")]);
-    D.pts=JSON.parse(pj).points;D.status=JSON.parse(sj);
+    const PJ=JSON.parse(pj),set=$("set").value;D.set=set;D.pts=PJ.sets?(PJ.sets[set]||[]):(set=="il"?PJ.points:[]);D.status=JSON.parse(sj);
     let files;try{files=JSON.parse(await txt("index.json")).files}catch(e){
       const r=await fetch("https://api.github.com/repos/danielvahd/rain-soon/contents/data?ref=study-data");files=(await r.json()).map(f=>f.name).filter(n=>n.endsWith(".csv"))}
-    const texts=await Promise.all(files.map(f=>txt("data/"+f).then(t=>[f,t])));
+    const mine=f=>{const m=f.match(/^(il|uk)-/);return(m?m[1]:"il")==set};
+    const texts=await Promise.all(files.filter(mine).map(f=>txt("data/"+f).then(t=>[f,t])));
     const fc=[],obs=new Map();
     for(const [f,t] of texts){const L=t.trim().split("\n"),h=L[0].split(",");
-      if(f.startsWith("fc-")){const ix=Object.fromEntries(h.map((k,i)=>[k,i]));
+      if(/(^|-)fc-/.test(f)){const ix=Object.fromEntries(h.map((k,i)=>[k,i]));
         for(let i=1;i<L.length;i++){const c=L[i].split(","),g=k=>{const v=c[ix[k]];return v===""||v==null?null:+v};
           fc.push({t:g("t"),pt:g("pt"),ft:g("ft"),age:g("age"),p:LEADS.map(l=>{const v=g("p"+l);return v==null?null:v/100}),P15:g("P15")/100,P60:g("P60")/100,c15:g("c15"),c60:g("c60"),near:g("near")})}}
-      else{const n=(h.length-1)/2;for(let i=1;i<L.length;i++){const c=L[i].split(",");const t0=+c[0];if(obs.has(t0))continue;
-        obs.set(t0,{d:c.slice(1,1+n).map(v=>v===""?NaN:+v),n:c.slice(1+n).map(v=>v===""?NaN:+v)})}}}
+      else{const np=D.pts.length,cols=h.map(k=>{const m=k.match(/^([dn])(\d+)$/);return m?[m[1],+m[2]]:null});
+        for(let i=1;i<L.length;i++){const c=L[i].split(",");const t0=+c[0];const o=obs.get(t0)||{d:new Array(np).fill(NaN),n:new Array(np).fill(NaN)};
+          cols.forEach((cl,j)=>{if(cl&&cl[1]<np&&c[j]!==""&&c[j]!=null)o[cl[0]][cl[1]]=+c[j]});obs.set(t0,o)}}}
     D.F=[...obs.keys()].sort((a,b)=>a-b);D.O.d=D.F.map(t=>obs.get(t).d);D.O.n=D.F.map(t=>obs.get(t).n);D.fc=fc;
     fillControls();renderStatus();analyse();
   }catch(e){$("status").innerHTML=`עדיין אין נתונים לקריאה (${e.message}). האיסוף שומר את הנתונים הראשונים כמה דקות אחרי שהוא מתחיל.`}
 }
 let mapS=null;
+const REGIONS={il:[["all","כל הנקודות"],["rnd","רק 50 האקראיות"],["gd","רק גוש דן (10 שנוספו)"],["n","צפון (מעל 32.4°)"],["c","מרכז (31.3° עד 32.4°)"],["s","דרום (מתחת ל־31.3°)"]],
+  uk:[["all","כל הנקודות"],["sc","סקוטלנד (מעל 55°)"],["mid","צפון אנגליה ווילס (52.5° עד 55°)"],["so","דרום אנגליה (מתחת ל־52.5°)"]]};
+const ptName=p=>p.name?p.name:`נקודה ${p.id+1} (${p.lat.toFixed(2)}, ${p.lon.toFixed(2)})`;
 function fillControls(){
-  if($("point").options.length<=1)$("point").innerHTML+=D.pts.map(p=>`<option value="${p.id}">נקודה ${p.id+1} (${p.lat.toFixed(2)}, ${p.lon.toFixed(2)})</option>`).join("");
+  if($("region").dataset.set!==D.set){$("region").dataset.set=D.set;$("region").innerHTML=REGIONS[D.set].map(r=>`<option value="${r[0]}">${r[1]}</option>`).join("");
+    $("point").innerHTML=`<option value="all">כל הנקודות</option>`+D.pts.map(p=>`<option value="${p.id}">${ptName(p)}</option>`).join("");$("from").value=$("to").value=""}
   if(D.F.length&&!$("from").value){$("from").value=ilDate(D.F[0]);$("to").value=ilDate(D.F[D.F.length-1])}
 }
 function renderStatus(){
@@ -150,7 +158,7 @@ function renderStatus(){
   $("status").innerHTML=`<div class="tiles">
    <div class="tile"><div class="k">עדכון אחרון</div><div class="v">${ago==null?"–":ago<1?"עכשיו":ago+" דק׳"}</div><div class="s">${last?hm(last):""}${ago!=null&&ago>45?" · נראה שהאיסוף נעצר":""}</div></div>
    <div class="tile"><div class="k">ימי איסוף</div><div class="v">${num(days,1)}</div><div class="s">מתוך 7 לפחות · ${D.F.length?"מ־"+hm(D.F[0]):""}</div></div>
-   <div class="tile"><div class="k">תחזיות שנשמרו</div><div class="v">${D.fc.length.toLocaleString("he-IL")}</div><div class="s">${D.pts.length} נקודות</div></div>
+   <div class="tile"><div class="k">תחזיות שנשמרו</div><div class="v">${D.fc.length.toLocaleString("he-IL")}</div><div class="s">${D.pts.length} נקודות ב${D.set=="uk"?"בריטניה":"ישראל"}</div></div>
    <div class="tile"><div class="k">תמונות מכ״ם</div><div class="v">${D.F.length}</div><div class="s">${wetFrames} עם גשם באחת הנקודות</div></div></div>
    <p class="note">הנתונים נשמרים בערך כל 30 דקות. האיסוף מתוכנן לרוץ עד 26.12.2026.</p>`;
 }
@@ -176,7 +184,8 @@ function sc(C){const pod=C.a+C.c?C.a/(C.a+C.c):null,far=C.a+C.b?C.b/(C.a+C.b):nu
   return{n:C.n,base:C.n?C.o/C.n:null,pod,far,csi,bias,brier:C.n?C.bs/C.n:null,events:C.a+C.c}}
 function settings(){return{H:+$("hours").value*3600,thr:+$("thr").value/100,dbz:+$("dbz").value,sp:$("spatial").value,tm:$("tmode").value,region:$("region").value,point:$("point").value,
   from:$("from").value,to:$("to").value}}
-function inRegion(p,r){return r=="all"||(r=="n"&&p.lat>32.4)||(r=="c"&&p.lat>=31.3&&p.lat<=32.4)||(r=="s"&&p.lat<31.3)}
+function inRegion(p,r){return r=="all"||(r=="rnd"&&!p.manual)||(r=="gd"&&p.manual)||(r=="n"&&p.lat>32.4)||(r=="c"&&p.lat>=31.3&&p.lat<=32.4)||(r=="s"&&p.lat<31.3)||
+  (r=="sc"&&p.lat>55)||(r=="mid"&&p.lat>=52.5&&p.lat<=55)||(r=="so"&&p.lat<52.5)}
 let last=null;
 function analyse(){
   const S=settings();$("hv").textContent=S.H/3600+" שעות";$("thv").textContent=Math.round(S.thr*100)+"%";
@@ -260,19 +269,20 @@ function drawHeadTables(){const L=last,row=(n,m)=>`<tr><td>${n}</td><td>${m.n}</
   $("tConf").innerHTML=`<tr><th>רמת ביטחון</th><th>תחזיות</th><th>Brier רבע שעה</th><th>Brier שעה</th></tr>`+["high","medium","low"].map(k=>{const a=L.conf.P15[k]?sc(L.conf.P15[k]):null,b=L.conf.P60[k]?sc(L.conf.P60[k]):null;
     return`<tr><td>${lab[k]}</td><td>${(a?a.n:0)}</td><td>${a?num(a.brier,3):"–"}</td><td>${b?num(b.brier,3):"–"}</td></tr>`}).join("")+`<tr><td colspan="4" class="note">אם רמת הביטחון עובדת, ה־Brier ב"גבוהה" נמוך מזה שב"נמוכה".</td></tr>`}
 function drawMap(){const L=last;if(!window.L)return;
-  if(!mapS){mapS={map:window.L.map("map",{scrollWheelZoom:false}).setView([31.5,35],7),layer:null};window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:12,attribution:"© OpenStreetMap"}).addTo(mapS.map)}
+  if(!mapS){mapS={map:window.L.map("map",{scrollWheelZoom:false}),layer:null,set:null};window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:12,attribution:"© OpenStreetMap"}).addTo(mapS.map)}
+  if(mapS.set!==D.set){mapS.set=D.set;D.set=="uk"?mapS.map.setView([54.5,-3],5):mapS.map.setView([31.5,35],7)}
   if(mapS.layer)mapS.layer.remove();const g=window.L.layerGroup();
   const ramp=["--s100","--s250","--s400","--s550","--s700"];
   D.pts.forEach(p=>{const m=L.perPt[p.id],ok=m.events>=10,c=ok?css(ramp[Math.min(4,Math.floor((m.csi||0)*5))]):"#9aa3ab";
     const sel=L.S.point==String(p.id);
-    window.L.circleMarker([p.lat,p.lon],{radius:sel?10:7,color:css("--surface-1"),weight:2,fillColor:c,fillOpacity:.95}).bindTooltip(`נקודה ${p.id+1}<br>CSI ב־30 דקות: ${ok?pctf(m.csi):"עוד אין מספיק גשם"}<br>${m.events} מקרי גשם, ${m.n} תחזיות`,{direction:"top"})
+    window.L.circleMarker([p.lat,p.lon],{radius:sel?10:7,color:css("--surface-1"),weight:2,fillColor:c,fillOpacity:.95}).bindTooltip(`${ptName(p)}<br>CSI ב־30 דקות: ${ok?pctf(m.csi):"עוד אין מספיק גשם"}<br>${m.events} מקרי גשם, ${m.n} תחזיות`,{direction:"top"})
      .on("click",()=>{$("point").value=sel?"all":String(p.id);analyse()}).addTo(g)});
   mapS.layer=g.addTo(mapS.map)}
 function drawDays(){const L=last,days=Object.keys(L.perDay).sort();
   $("tDay").innerHTML=`<tr><th>יום</th><th>תחזיות בניתוח</th><th>מקרי גשם (15 דק׳)</th><th>CSI 15 דקות</th><th>Brier "בשעה הקרובה"</th></tr>`+(days.length?days.map(d=>{const v=L.perDay[d],a=sc(v.c15),b=sc(v.h60);
     return`<tr><td>${new Date(d+"T12:00").toLocaleDateString("he-IL",{weekday:"short",day:"numeric",month:"numeric"})}</td><td>${v.n}</td><td>${a.events}</td><td>${pctf(a.csi)}</td><td>${num(b.brier,3)}</td></tr>`}).join(""):`<tr><td colspan="5" class="note">עדיין אין ימים עם גשם.</td></tr>`)}
 ["from","to","region","point","hours","thr","dbz","spatial","tmode"].forEach(id=>$(id).addEventListener("input",()=>D.fc.length&&analyse()));
-$("relSel").addEventListener("input",()=>last&&drawRel());$("reload").addEventListener("click",load);
+$("relSel").addEventListener("input",()=>last&&drawRel());$("set").addEventListener("input",load);$("reload").addEventListener("click",load);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>last&&analyse());
 load();
 </script>
