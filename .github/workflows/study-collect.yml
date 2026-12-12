@@ -51,7 +51,7 @@ jobs:
             if [ "$(date -u +%F)" \> "$END_DATE" ]; then break; fi
           done
       - name: Start the next run
-        if: always()
+        if: success() || failure()
         run: |
           if [ "$(date -u +%F)" \> "$END_DATE" ]; then echo "Study ended, not starting another run"; exit 0; fi
           # if this run ended quickly (an error), wait a little so failures don't loop fast

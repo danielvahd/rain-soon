@@ -81,6 +81,7 @@ async function main(){
     try{await cycle()}catch(e){status.errors++;status.lastError=String(e).slice(0,300);LOG("cycle error",e)}
     status.cycles++;status.last=new Date().toISOString();status.model=M.ver;if(!status.started)status.started=status.last;
     fs.writeFileSync(path.join(DATA,"status.json"),JSON.stringify(status,null,1));
+    try{const fl=fs.readdirSync(path.join(DATA,"data")).filter(f=>f.endsWith(".csv")).sort();fs.writeFileSync(path.join(DATA,"index.json"),JSON.stringify({files:fl,updated:status.last}))}catch(e){}
     seen.frames=[...seenSet].sort((a,b)=>a-b).slice(-200);fs.writeFileSync(path.join(DATA,"seen.json"),JSON.stringify(seen));
     const next=Math.ceil((Date.now()+1000)/300000)*300000+20000;if(next>end)break;
     await sleep(next-Date.now());

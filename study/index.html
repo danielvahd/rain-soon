@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מחקר דיוק: יורד גשם?</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{color-scheme:light;--bg:#f6f8fa;--surface-1:#fff;--surface-2:#eef2f5;--border:#d9e0e6;--grid:#e6ebef;--text-primary:#191919;--text-secondary:#5c6670;--text-muted:#8a949c;
+  --series-1:#257de0;--series-2:#f47230;--accent:#063a56;--good:#0aac23;--warn:#fbb315;--crit:#dc3c3d;
+  --s100:#cce3fd;--s250:#84b9f3;--s400:#338ced;--s550:#1b64be;--s700:#0e3d7e}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111417;--surface-1:#191919;--surface-2:#23272b;--border:#33393f;--grid:#2a2f34;--text-primary:#efefef;--text-secondary:#a4acb3;--text-muted:#7c858c;
+  --series-1:#338ced;--series-2:#e76624;--accent:#9fd3f0;--s100:#0f4a96;--s250:#1b64be;--s400:#338ced;--s550:#84b9f3;--s700:#cce3fd}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text-primary)}
+header{padding:18px 16px 8px;max-width:1100px;margin:auto}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:0 0 10px}h3{font-size:15px;margin:14px 0 6px}
+.sub{color:var(--text-secondary);margin:0}
+main{max-width:1100px;margin:auto;padding:0 16px 40px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+label{font-size:13px;color:var(--text-secondary);display:flex;flex-direction:column;gap:3px}
+select,input{font:inherit;padding:5px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface-1);color:var(--text-primary)}
+input[type=range]{padding:0;width:140px}
+button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-primary);cursor:pointer}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:var(--surface-2);border-radius:10px;padding:10px 12px}
+.tile .k{font-size:13px;color:var(--text-secondary)}.tile .v{font-size:26px;font-weight:650;font-variant-numeric:tabular-nums}.tile .s{font-size:12px;color:var(--text-muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+.grid2 .card{margin:0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{padding:5px 8px;border-bottom:1px solid var(--grid);text-align:start;white-space:nowrap}th{color:var(--text-secondary);font-weight:600}
+.tw{overflow-x:auto}
+.chart{position:relative;direction:ltr}.chart svg{display:block;width:100%;height:auto}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--text-secondary);margin:4px 0}.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-inline-end:5px}
+.tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:12.5px;box-shadow:0 2px 8px rgba(0,0,0,.15);white-space:nowrap;display:none;z-index:5;direction:rtl}
+.note{font-size:13px;color:var(--text-secondary)}
+.warn{background:var(--surface-2);border-inline-start:4px solid var(--warn);padding:8px 12px;border-radius:8px;margin:8px 0}
+#map{height:380px;border-radius:10px}
+details summary{cursor:pointer;font-weight:600}
+dl dt{font-weight:600;margin-top:8px}dl dd{margin:2px 0 0;color:var(--text-secondary)}
+a{color:var(--series-1)}
+</style>
+</head>
+<body>
+<header>
+  <h1>כמה מדויקת התחזית של "יורד גשם?"</h1>
+  <p class="sub">50 נקודות אקראיות בישראל. כל 5 דקות נשמרת התחזית של האתר לכל נקודה, ואחר כך היא נבדקת מול מה שהמכ״ם ראה בפועל. <a href="../">לאתר עצמו</a></p>
+</header>
+<main>
+  <div class="card" id="statusCard"><h2>מצב האיסוף</h2><div id="status">טוען נתונים…</div></div>
+
+  <div class="card">
+    <h2>הגדרות הניתוח</h2>
+    <div class="row">
+      <label>מתאריך<input type="date" id="from"></label>
+      <label>עד תאריך<input type="date" id="to"></label>
+      <label>אזור<select id="region"><option value="all">כל הארץ</option><option value="n">צפון (מעל 32.4°)</option><option value="c">מרכז (31.3° עד 32.4°)</option><option value="s">דרום (מתחת ל־31.3°)</option></select></label>
+      <label>נקודה<select id="point"><option value="all">כל הנקודות</option></select></label>
+      <label>מרווח סביב גשם: <span id="hv"></span><input type="range" id="hours" min="0.5" max="6" step="0.5" value="2"></label>
+      <label>סף "יירד גשם": <span id="thv"></span><input type="range" id="thr" min="10" max="90" step="5" value="50"></label>
+      <label>מה נחשב גשם במכ״ם<select id="dbz"><option value="20">20 dBZ ומעלה (כמו באתר)</option><option value="25">25 dBZ ומעלה</option><option value="30">30 dBZ ומעלה (גשם בינוני)</option></select></label>
+      <label>מיקום<select id="spatial"><option value="d">בדיוק בנקודה</option><option value="n">עד כ־2 ק״מ מהנקודה</option></select></label>
+      <label>זמן בין תמונות מכ״ם<select id="tmode"><option value="interp">ממוצע של שתי התמונות הקרובות</option><option value="either">גשם באחת מהן</option><option value="nearest">התמונה המאוחרת</option></select></label>
+      <button id="reload">לרענן נתונים</button>
+    </div>
+    <p class="note" id="kept"></p>
+  </div>
+
+  <div class="card"><h2>תוצאות עיקריות</h2><div class="tiles" id="tiles"></div><p class="note">CSI הוא אחוז הפגיעות מכל המקרים שבהם ירד גשם או שנחזה גשם (100% זה מושלם). "התמדה" היא תחזית פשוטה שאומרת שמה שיש עכשיו יימשך. הסבר מלא בתחתית.</p></div>
+
+  <div class="grid2">
+    <div class="card"><h2>פגיעה (CSI) לפי כמה דקות קדימה</h2><div class="legend"><span><i style="background:var(--series-1)"></i>תחזית האתר</span><span><i style="background:var(--series-2)"></i>התמדה</span></div><div class="chart" id="cCsi"></div></div>
+    <div class="card"><h2>ציון Brier לפי כמה דקות קדימה</h2><div class="legend"><span><i style="background:var(--series-1)"></i>תחזית האתר</span><span><i style="background:var(--series-2)"></i>התמדה</span></div><div class="chart" id="cBrier"></div><p class="note">נמוך יותר עדיף. 0 זה מושלם.</p></div>
+  </div>
+
+  <div class="card"><h2>כל המדדים לפי טווח</h2><div class="tw"><table id="tLead"></table></div></div>
+
+  <div class="grid2">
+    <div class="card"><h2>האם האחוזים נכונים? (כיול)</h2>
+      <div class="row"><label>מה לבדוק<select id="relSel"><option value="P15">"ברבע השעה הקרובה" (המספר באתר)</option><option value="P60">"בשעה הקרובה" (המספר באתר)</option><option value="5">מכ״ם, 5 דקות קדימה</option><option value="15">מכ״ם, 15 דקות קדימה</option><option value="30">מכ״ם, 30 דקות קדימה</option><option value="60">מכ״ם, 60 דקות קדימה</option></select></label></div>
+      <div class="chart" id="cRel"></div><p class="note">כל נקודה היא קבוצת תחזיות עם אחוז דומה. אם היא על הקו האלכסוני, האחוז נכון: מתוך התחזיות של 30%, ירד גשם ב־30% מהמקרים. מתחת לקו זה אומר שהאתר מגזים, ומעל הקו שהוא ממעיט.</p></div>
+    <div class="card"><h2>דיוק השעה שבה הגשם מתחיל</h2><div class="chart" id="cTime"></div><p id="timeNote" class="note"></p></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h2>המספרים שבאתר: ברבע השעה ובשעה הקרובה</h2><div class="tw"><table id="tHead"></table></div><h3>לפי רמת הביטחון שהאתר מציג</h3><div class="tw"><table id="tConf"></table></div></div>
+    <div class="card"><h2>הנקודות</h2><div id="map"></div><p class="note">הצבע לפי CSI ב־30 דקות קדימה, כהה יותר זה טוב יותר. נקודה אפורה: עדיין אין בה מספיק גשם (פחות מ־10 מקרים). לחיצה על נקודה בוחרת אותה.</p></div>
+  </div>
+
+  <div class="card"><h2>לפי יום</h2><div class="tw"><table id="tDay"></table></div></div>
+
+  <div class="card"><details><summary>איך המחקר עובד ומה כל מדד אומר</summary>
+    <dl>
+      <dt>הנקודות</dt><dd>50 נקודות שנבחרו באקראי על היבשה בתחומי ישראל (מפת Natural Earth), לפחות 1.5 ק״מ מהגבול ומהחוף ו־6 ק״מ אחת מהשנייה, ורק כאלה שהמכ״ם מכסה. הבחירה קבועה (זרע אקראי 20261212), כך שאפשר לשחזר אותה.</dd>
+      <dt>התחזית</dt><dd>כל 5 דקות מריצים לכל נקודה בדיוק את הקוד של האתר (הוא נלקח מהעמוד עצמו), עם אותן תמונות מכ״ם ואותו מודל Open-Meteo, כאילו מבקר עומד באותה נקודה. נשמר הסיכוי לגשם בנקודה בכל 5 דקות עד שעה קדימה, וגם שני המספרים שהאתר מציג: "ברבע השעה הקרובה" ו"בשעה הקרובה", עם רמת הביטחון.</dd>
+      <dt>מה קרה בפועל</dt><dd>עוצמת ההד במכ״ם (dBZ) בתא של כ־2 ק״מ שבו הנקודה, בכל תמונת מכ״ם (כל 10 דקות). כשהזמן נופל בין שתי תמונות, ברירת המחדל היא ממוצע שלהן. המכ״ם הוא לא מד גשם: הוא יכול לראות גשם שמתאדה לפני שהוא מגיע לקרקע, ולפספס גשם נמוך. כשיגיע המפתח מהשירות המטאורולוגי אפשר יהיה להוסיף בדיקה מול תחנות.</dd>
+      <dt>תקופות יבשות</dt><dd>תחזית נכנסת לניתוח רק אם בנקודה הזו ירד גשם בטווח של המרווח שנבחר לפני שעת התחזית, או עד שעה ועוד המרווח אחריה. כך שעות ארוכות של שמיים בהירים, שבהן כל תחזית "יבש" צודקת, לא מנפחות את הציונים.</dd>
+      <dt>POD (אחוז הגילוי)</dt><dd>מכל הפעמים שירד גשם, בכמה האתר אמר שיירד.</dd>
+      <dt>FAR (אזעקות שווא)</dt><dd>מכל הפעמים שהאתר אמר שיירד, בכמה לא ירד.</dd>
+      <dt>CSI</dt><dd>פגיעות חלקי (פגיעות + פספוסים + אזעקות שווא). לא מושפע מהרבה זמן יבש.</dd>
+      <dt>הטיה</dt><dd>כמה פעמים נחזה גשם חלקי כמה פעמים ירד. 1 זה מאוזן, מעל 1 זה יותר מדי תחזיות גשם.</dd>
+      <dt>ציון Brier</dt><dd>הממוצע של (הסיכוי שנחזה פחות מה שקרה, 0 או 1) בריבוע. בודק את האחוזים עצמם ולא רק את הסף.</dd>
+      <dt>שיפור על התמדה</dt><dd>כמה אחוזים מציון ה־Brier של "מה שיש עכשיו יימשך" התחזית חוסכת. מעל 0 פירושו שהתחזית מוסיפה משהו על פני הסתכלות על המכ״ם עכשיו.</dd>
+      <dt>תחילת הגשם</dt><dd>מקרים שבהם לא ירד גשם בתמונה האחרונה, והגשם התחיל בתוך שעה. משווים את הדקה הראשונה שבה התחזית עברה את הסף לזמן של תמונת המכ״ם הראשונה עם גשם. מספר חיובי: האתר אמר מאוחר מדי.</dd>
+    </dl>
+    <p class="note">הנתונים הגולמיים (קבצי CSV) נמצאים בענף <a href="https://github.com/danielvahd/rain-soon/tree/study-data">study-data</a> במאגר.</p>
+  </details></div>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const BASE="https://raw.githubusercontent.com/danielvahd/rain-soon/study-data/";
+const LEADS=[0,5,10,15,20,25,30,35,40,45,50,55,60],KEY=[5,15,30,60];
+const $=id=>document.getElementById(id);
+const D={pts:[],fc:[],F:[],O:{d:[],n:[]},status:null};
+const pctf=x=>x==null||isNaN(x)?"–":Math.round(x*100)+"%";
+const num=(x,d=2)=>x==null||isNaN(x)?"–":x.toFixed(d);
+const hm=t=>new Date(t*1000).toLocaleString("he-IL",{timeZone:"Asia/Jerusalem",day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"});
+const ilDate=t=>new Date(t*1000).toLocaleDateString("en-CA",{timeZone:"Asia/Jerusalem"});
+
+async function txt(u){const r=await fetch(BASE+u+"?t="+Math.floor(Date.now()/60000));if(!r.ok)throw new Error(r.status+" "+u);return r.text()}
+async function load(){
+  $("status").textContent="טוען נתונים…";
+  try{
+    const [pj,sj]=await Promise.all([txt("points.json"),txt("status.json")]);
+    D.pts=JSON.parse(pj).points;D.status=JSON.parse(sj);
+    let files;try{files=JSON.parse(await txt("index.json")).files}catch(e){
+      const r=await fetch("https://api.github.com/repos/danielvahd/rain-soon/contents/data?ref=study-data");files=(await r.json()).map(f=>f.name).filter(n=>n.endsWith(".csv"))}
+    const texts=await Promise.all(files.map(f=>txt("data/"+f).then(t=>[f,t])));
+    const fc=[],obs=new Map();
+    for(const [f,t] of texts){const L=t.trim().split("\n"),h=L[0].split(",");
+      if(f.startsWith("fc-")){const ix=Object.fromEntries(h.map((k,i)=>[k,i]));
+        for(let i=1;i<L.length;i++){const c=L[i].split(","),g=k=>{const v=c[ix[k]];return v===""||v==null?null:+v};
+          fc.push({t:g("t"),pt:g("pt"),ft:g("ft"),age:g("age"),p:LEADS.map(l=>{const v=g("p"+l);return v==null?null:v/100}),P15:g("P15")/100,P60:g("P60")/100,c15:g("c15"),c60:g("c60"),near:g("near")})}}
+      else{const n=(h.length-1)/2;for(let i=1;i<L.length;i++){const c=L[i].split(",");const t0=+c[0];if(obs.has(t0))continue;
+        obs.set(t0,{d:c.slice(1,1+n).map(v=>v===""?NaN:+v),n:c.slice(1+n).map(v=>v===""?NaN:+v)})}}}
+    D.F=[...obs.keys()].sort((a,b)=>a-b);D.O.d=D.F.map(t=>obs.get(t).d);D.O.n=D.F.map(t=>obs.get(t).n);D.fc=fc;
+    fillControls();renderStatus();analyse();
+  }catch(e){$("status").innerHTML=`עדיין אין נתונים לקריאה (${e.message}). האיסוף שומר את הנתונים הראשונים כמה דקות אחרי שהוא מתחיל.`}
+}
+let mapS=null;
+function fillControls(){
+  if($("point").options.length<=1)$("point").innerHTML+=D.pts.map(p=>`<option value="${p.id}">נקודה ${p.id+1} (${p.lat.toFixed(2)}, ${p.lon.toFixed(2)})</option>`).join("");
+  if(D.F.length&&!$("from").value){$("from").value=ilDate(D.F[0]);$("to").value=ilDate(D.F[D.F.length-1])}
+}
+function renderStatus(){
+  const s=D.status,last=s&&s.last?new Date(s.last).getTime()/1000:null,ago=last?Math.round((Date.now()/1000-last)/60):null;
+  const days=D.F.length?((D.F[D.F.length-1]-D.F[0])/86400):0;
+  const wetFrames=D.F.filter((t,k)=>D.O.d[k].some(v=>v>=20)).length;
+  $("status").innerHTML=`<div class="tiles">
+   <div class="tile"><div class="k">עדכון אחרון</div><div class="v">${ago==null?"–":ago<1?"עכשיו":ago+" דק׳"}</div><div class="s">${last?hm(last):""}${ago!=null&&ago>45?" · נראה שהאיסוף נעצר":""}</div></div>
+   <div class="tile"><div class="k">ימי איסוף</div><div class="v">${num(days,1)}</div><div class="s">מתוך 7 לפחות · ${D.F.length?"מ־"+hm(D.F[0]):""}</div></div>
+   <div class="tile"><div class="k">תחזיות שנשמרו</div><div class="v">${D.fc.length.toLocaleString("he-IL")}</div><div class="s">${D.pts.length} נקודות</div></div>
+   <div class="tile"><div class="k">תמונות מכ״ם</div><div class="v">${D.F.length}</div><div class="s">${wetFrames} עם גשם באחת הנקודות</div></div></div>
+   <p class="note">הנתונים נשמרים בערך כל 30 דקות. האיסוף מתוכנן לרוץ עד 26.12.2026.</p>`;
+}
+// ---------- observation helpers
+function fIndex(t){let lo=0,hi=D.F.length-1;if(hi<0||t<D.F[0]-60||t>D.F[hi]+60)return -1;while(lo<hi){const m=(lo+hi+1)>>1;if(D.F[m]<=t)lo=m;else hi=m-1}return lo}
+function val(k,pt,S){const v=D.O[S.sp][k][pt];return isNaN(v)?null:v}
+function obsAt(pt,t,S){const k=fIndex(t);if(k<0)return null;const t0=D.F[k];
+  if(Math.abs(t-t0)<=90){const v=val(k,pt,S);return v==null?null:v>=S.dbz}
+  if(k+1>=D.F.length)return null;const t1=D.F[k+1];if(t1-t0>1260)return null;if(Math.abs(t-t1)<=90){const v=val(k+1,pt,S);return v==null?null:v>=S.dbz}
+  const a=val(k,pt,S),b=val(k+1,pt,S);if(a==null||b==null)return null;
+  if(S.tm=="either")return a>=S.dbz||b>=S.dbz;if(S.tm=="nearest")return b>=S.dbz;
+  const w=(t-t0)/(t1-t0);return (Math.max(a,0)*(1-w)+Math.max(b,0)*w)>=S.dbz}
+function windowObs(pt,t,W,S){let k=fIndex(t);if(k<0)return null;let any=false,n=0,first=null;
+  for(let j=k+1;j<D.F.length&&D.F[j]<=t+W;j++){const v=val(j,pt,S);if(v==null)continue;n++;if(v>=S.dbz){any=true;if(first==null)first=D.F[j]-t}}
+  if(D.F.length&&D.F[D.F.length-1]<t+W-120)return null;if(n<Math.max(1,Math.floor(W/600)-1))return null;return{any,first}}
+function nowObs(r,S){const k=r.ft!=null?D.F.indexOf(r.ft):fIndex(r.t);if(k<0)return null;const v=val(k,r.pt,S);return v==null?null:v>=S.dbz}
+function wetTimes(S){const W=D.pts.map(()=>[]);D.F.forEach((t,k)=>{for(let p=0;p<D.pts.length;p++){const v=D.O[S.sp][k][p];if(v>=S.dbz)W[p].push(t)}});return W}
+function hasWet(arr,a,b){let lo=0,hi=arr.length;while(lo<hi){const m=(lo+hi)>>1;if(arr[m]<a)lo=m+1;else hi=m}return lo<arr.length&&arr[lo]<=b}
+// ---------- scoring
+const cont=()=>({a:0,b:0,c:0,d:0,bs:0,n:0,o:0});
+function add(C,p,o,thr){C.n++;C.o+=o?1:0;C.bs+=(p-(o?1:0))**2;const y=p>=thr;if(y&&o)C.a++;else if(y)C.b++;else if(o)C.c++;else C.d++}
+function sc(C){const pod=C.a+C.c?C.a/(C.a+C.c):null,far=C.a+C.b?C.b/(C.a+C.b):null,csi=C.a+C.b+C.c?C.a/(C.a+C.b+C.c):null,bias=C.a+C.c?(C.a+C.b)/(C.a+C.c):null;
+  return{n:C.n,base:C.n?C.o/C.n:null,pod,far,csi,bias,brier:C.n?C.bs/C.n:null,events:C.a+C.c}}
+function settings(){return{H:+$("hours").value*3600,thr:+$("thr").value/100,dbz:+$("dbz").value,sp:$("spatial").value,tm:$("tmode").value,region:$("region").value,point:$("point").value,
+  from:$("from").value,to:$("to").value}}
+function inRegion(p,r){return r=="all"||(r=="n"&&p.lat>32.4)||(r=="c"&&p.lat>=31.3&&p.lat<=32.4)||(r=="s"&&p.lat<31.3)}
+let last=null;
+function analyse(){
+  const S=settings();$("hv").textContent=S.H/3600+" שעות";$("thv").textContent=Math.round(S.thr*100)+"%";
+  const WT=wetTimes(S);const M=LEADS.map(()=>cont()),P=LEADS.map(()=>cont()),H={P15:cont(),P60:cont(),pP15:cont(),pP60:cont()};
+  const rel={};for(const k of ["P15","P60",...KEY])rel[k]=Array.from({length:10},()=>({n:0,o:0,s:0}));
+  const conf={P15:{},P60:{}},timing=[],perPt=D.pts.map(()=>cont()),perDay={};let total=0,kept=0,falseOn=0,onN=0;
+  for(const r of D.fc){const p=D.pts[r.pt];if(!p||!inRegion(p,S.region)||(S.point!="all"&&+S.point!==r.pt))continue;
+    const day=ilDate(r.t);if((S.from&&day<S.from)||(S.to&&day>S.to))continue;total++;
+    if(!hasWet(WT[r.pt],r.t-S.H,r.t+3600+S.H))continue;
+    const now=nowObs(r,S);kept++;const dy=perDay[day]=perDay[day]||{n:0,c15:cont(),h60:cont()};dy.n++;
+    LEADS.forEach((L,i)=>{const pv=r.p[i];const o=obsAt(r.pt,r.t+L*60,S);if(o==null)return;
+      if(pv!=null){add(M[i],pv,o,S.thr);if(L==30)add(perPt[r.pt],pv,o,S.thr);if(L==15)add(dy.c15,pv,o,S.thr);
+        if(rel[L]){const b=Math.min(9,Math.floor(pv*10));rel[L][b].n++;rel[L][b].s+=pv;if(o)rel[L][b].o++}}
+      if(now!=null)add(P[i],now?1:0,o,S.thr)});
+    for(const [k,W] of [["P15",900],["P60",3600]]){const w=windowObs(r.pt,r.t,W,S);if(!w||r[k]==null||isNaN(r[k]))continue;const pv=r[k];
+      add(H[k],pv,w.any,S.thr);if(k=="P60")add(dy.h60,pv,w.any,S.thr);if(now!=null)add(H["p"+k],now?1:0,w.any,S.thr);
+      const b=Math.min(9,Math.floor(pv*10));rel[k][b].n++;rel[k][b].s+=pv;if(w.any)rel[k][b].o++;
+      const c=r[k=="P15"?"c15":"c60"],lab=c>=70?"high":c>=45?"medium":"low";const cc=conf[k][lab]=conf[k][lab]||cont();add(cc,pv,w.any,S.thr)}
+    if(now===false){const w=windowObs(r.pt,r.t,3600,S);const i=LEADS.findIndex((L,j)=>L>0&&r.p[j]!=null&&r.p[j]>=S.thr);const pred=i>0?LEADS[i]:null;
+      if(w&&w.any){onN++;timing.push({act:w.first/60,pred})}else if(w&&pred!=null)falseOn++}}
+  last={S,M:M.map(sc),P:P.map(sc),H:{P15:sc(H.P15),P60:sc(H.P60),pP15:sc(H.pP15),pP60:sc(H.pP60)},rel,conf,timing,falseOn,onN,perPt:perPt.map(sc),perDay,total,kept};
+  $("kept").textContent=total?`בניתוח ${kept.toLocaleString("he-IL")} תחזיות מתוך ${total.toLocaleString("he-IL")}. ${(total-kept).toLocaleString("he-IL")} נשארו בחוץ כי היו בתקופה יבשה ארוכה.`:"";
+  drawTiles();drawLeadCharts();drawLeadTable();drawRel();drawTiming();drawHeadTables();drawMap();drawDays();
+}
+// ---------- rendering
+function drawTiles(){const L=last,ix=l=>LEADS.indexOf(l);
+  const imp=(m,p)=>m.brier!=null&&p.brier?1-m.brier/p.brier:null;
+  $("tiles").innerHTML=KEY.map(l=>{const m=L.M[ix(l)],p=L.P[ix(l)];return`<div class="tile"><div class="k">${l} דקות קדימה</div><div class="v">${pctf(m.csi)}</div><div class="s">CSI · התמדה ${pctf(p.csi)} · ${m.events} מקרי גשם</div></div>`}).join("")+
+   [["P15","ברבע השעה הקרובה"],["P60","בשעה הקרובה"]].map(([k,t])=>{const m=L.H[k],p=L.H["p"+k];const i=imp(m,p);return`<div class="tile"><div class="k">"${t}"</div><div class="v">${pctf(m.csi)}</div><div class="s">CSI · שיפור על התמדה ${i==null?"–":Math.round(i*100)+"%"}</div></div>`}).join("")+
+   (L.kept<200?`<div class="tile" style="grid-column:1/-1"><div class="warn">עדיין מעט נתוני גשם (${L.kept} תחזיות). המספרים יתייצבו אחרי כמה ימים עם גשם.</div></div>`:"")}
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+function lineChart(el,series,{ymax=1,yfmt=v=>Math.round(v*100)+"%",xlab="דקות קדימה",ylab=""}={}){
+  const W=520,Hh=260,ml=44,mr=16,mt=12,mb=36,X=l=>ml+(l/60)*(W-ml-mr),Y=v=>mt+(1-v/ymax)*(Hh-mt-mb);
+  let s=`<svg viewBox="0 0 ${W} ${Hh}" role="img">`;
+  for(let i=0;i<=4;i++){const v=ymax*i/4;s+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css("--grid")}"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="${css("--text-secondary")}">${yfmt(v)}</text>`}
+  for(const l of [0,15,30,45,60])s+=`<text x="${X(l)}" y="${Hh-mb+16}" text-anchor="middle" font-size="11" fill="${css("--text-secondary")}">${l}</text>`;
+  s+=`<text x="${(ml+W-mr)/2}" y="${Hh-4}" text-anchor="middle" font-size="11" fill="${css("--text-secondary")}">${xlab}</text>`;
+  series.forEach(se=>{const pts=se.v.map((v,i)=>v==null?null:[X(LEADS[i]),Y(Math.min(v,ymax))]);let d="",pen=false;pts.forEach(p=>{if(!p){pen=false;return}d+=(pen?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1);pen=true});
+    s+=`<path d="${d}" fill="none" stroke="${css(se.c)}" stroke-width="2" stroke-linejoin="round"/>`;pts.forEach(p=>{if(p)s+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${css(se.c)}" stroke="${css("--surface-1")}" stroke-width="2"/>`})});
+  s+=`<line id="xh" x1="0" x2="0" y1="${mt}" y2="${Hh-mb}" stroke="${css("--text-muted")}" stroke-dasharray="3 3" visibility="hidden"/><rect x="${ml}" y="${mt}" width="${W-ml-mr}" height="${Hh-mt-mb}" fill="transparent"/></svg><div class="tip"></div>`;
+  el.innerHTML=s;const svg=el.querySelector("svg"),tip=el.querySelector(".tip"),xh=svg.querySelector("#xh");
+  svg.addEventListener("pointermove",e=>{const b=svg.getBoundingClientRect(),x=(e.clientX-b.left)*W/b.width;const l=Math.round(Math.max(0,Math.min(60,(x-ml)/(W-ml-mr)*60))/5)*5,i=LEADS.indexOf(l);
+    xh.setAttribute("x1",X(l));xh.setAttribute("x2",X(l));xh.setAttribute("visibility","visible");
+    tip.innerHTML=`<b>${l} דקות קדימה</b><br>`+series.map(se=>`${se.name}: ${se.v[i]==null?"–":yfmt(se.v[i])}${se.n?` (${se.n[i]})`:""}`).join("<br>");tip.style.display="block";
+    const px=X(l)/W*b.width;tip.style.left=Math.min(b.width-150,Math.max(0,px+10))+"px";tip.style.top="10px"});
+  svg.addEventListener("pointerleave",()=>{tip.style.display="none";xh.setAttribute("visibility","hidden")})}
+function drawLeadCharts(){const L=last;
+  lineChart($("cCsi"),[{name:"תחזית האתר",c:"--series-1",v:L.M.map(m=>m.csi),n:L.M.map(m=>m.events+" מקרי גשם")},{name:"התמדה",c:"--series-2",v:L.P.map(m=>m.csi)}]);
+  const mx=Math.max(.05,...L.M.map(m=>m.brier||0),...L.P.map(m=>m.brier||0));const ym=Math.ceil(mx*20)/20;
+  lineChart($("cBrier"),[{name:"תחזית האתר",c:"--series-1",v:L.M.map(m=>m.brier)},{name:"התמדה",c:"--series-2",v:L.P.map(m=>m.brier)}],{ymax:ym,yfmt:v=>v.toFixed(3)})}
+function drawLeadTable(){const L=last;
+  $("tLead").innerHTML=`<tr><th>דקות קדימה</th><th>תחזיות</th><th>היה גשם</th><th>POD</th><th>FAR</th><th>CSI</th><th>הטיה</th><th>Brier</th><th>CSI התמדה</th><th>Brier התמדה</th><th>שיפור על התמדה</th></tr>`+
+   LEADS.map((l,i)=>{const m=L.M[i],p=L.P[i];const imp=m.brier!=null&&p.brier?1-m.brier/p.brier:null;return`<tr${KEY.includes(l)?' style="font-weight:600"':""}><td>${l}</td><td>${m.n}</td><td>${pctf(m.base)}</td><td>${pctf(m.pod)}</td><td>${pctf(m.far)}</td><td>${pctf(m.csi)}</td><td>${num(m.bias)}</td><td>${num(m.brier,3)}</td><td>${pctf(p.csi)}</td><td>${num(p.brier,3)}</td><td>${imp==null?"–":Math.round(imp*100)+"%"}</td></tr>`}).join("")}
+function drawRel(){const L=last,k=$("relSel").value,B=L.rel[k],W=420,Hh=320,ml=44,mr=14,mt=12,mb=40,X=v=>ml+v*(W-ml-mr),Y=v=>mt+(1-v)*(Hh-mt-mb-50),BY=Hh-mb,BH=40;
+  const mxN=Math.max(1,...B.map(b=>b.n));let s=`<svg viewBox="0 0 ${W} ${Hh}">`;
+  for(let i=0;i<=4;i++){const v=i/4;s+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css("--grid")}"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="${css("--text-secondary")}">${v*100}%</text><text x="${X(v)}" y="${Hh-mb+28}" text-anchor="middle" font-size="11" fill="${css("--text-secondary")}">${v*100}%</text>`}
+  s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(1)}" stroke="${css("--text-muted")}" stroke-dasharray="4 4"/>`;
+  s+=`<text x="${(ml+W-mr)/2}" y="${Hh-2}" text-anchor="middle" font-size="11" fill="${css("--text-secondary")}">הסיכוי שהאתר נתן · מתחת: כמה תחזיות בכל קבוצה</text>`;
+  const pts=B.map((b,i)=>b.n>=5?[X(b.s/b.n),Y(b.o/b.n),b]:null);let d="",pen=false;pts.forEach(p=>{if(!p){pen=false;return}d+=(pen?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1);pen=true});
+  s+=`<path d="${d}" fill="none" stroke="${css("--series-1")}" stroke-width="2"/>`;
+  B.forEach((b,i)=>{const h=b.n/mxN*BH;s+=`<rect data-i="${i}" x="${X(i/10)+2}" y="${BY-h}" width="${(W-ml-mr)/10-4}" height="${Math.max(h,b.n?1:0)}" rx="2" fill="${css("--s250")}"/>`});
+  pts.forEach((p,i)=>{if(p)s+=`<circle data-i="${i}" cx="${p[0]}" cy="${p[1]}" r="5" fill="${css("--series-1")}" stroke="${css("--surface-1")}" stroke-width="2"/>`});
+  s+=`</svg><div class="tip"></div>`;const el=$("cRel");el.innerHTML=s;const tip=el.querySelector(".tip");
+  el.querySelectorAll("[data-i]").forEach(n=>{n.addEventListener("pointerenter",e=>{const b=B[+n.dataset.i];tip.innerHTML=`<b>תחזיות של ${n.dataset.i*10}% עד ${n.dataset.i*10+10}%</b><br>${b.n} תחזיות${b.n?`<br>ירד גשם ב־${Math.round(b.o/b.n*100)}%`:""}`;tip.style.display="block";
+    const r=el.getBoundingClientRect(),q=n.getBoundingClientRect();tip.style.left=Math.min(r.width-160,q.left-r.left+12)+"px";tip.style.top=Math.max(0,q.top-r.top-10)+"px"});n.addEventListener("pointerleave",()=>tip.style.display="none")})}
+function drawTiming(){const L=last,T=L.timing.filter(x=>x.pred!=null),miss=L.timing.length-T.length;
+  const bins=[];for(let e=-50;e<=50;e+=10)bins.push({e,n:0});T.forEach(x=>{const err=x.pred-x.act;const i=Math.max(0,Math.min(bins.length-1,Math.round(err/10)+5));bins[i].n++});
+  const W=520,Hh=230,ml=36,mr=10,mt=12,mb=40,mx=Math.max(1,...bins.map(b=>b.n)),bw=(W-ml-mr)/bins.length;let s=`<svg viewBox="0 0 ${W} ${Hh}">`;
+  for(let i=0;i<=4;i++){const v=Math.round(mx*i/4),y=mt+(1-i/4)*(Hh-mt-mb);s+=`<line x1="${ml}" x2="${W-mr}" y1="${y}" y2="${y}" stroke="${css("--grid")}"/><text x="${ml-5}" y="${y+4}" text-anchor="end" font-size="11" fill="${css("--text-secondary")}">${v}</text>`}
+  bins.forEach((b,i)=>{const h=b.n/mx*(Hh-mt-mb),x=ml+i*bw;s+=`<rect data-i="${i}" x="${x+1}" y="${Hh-mb-h}" width="${bw-2}" height="${h}" rx="3" fill="${css(b.e==0?"--series-1":"--s250")}"/><text x="${x+bw/2}" y="${Hh-mb+15}" text-anchor="middle" font-size="11" fill="${css("--text-secondary")}">${b.e>0?"+":""}${b.e}</text>`});
+  s+=`<text x="${(ml+W-mr)/2}" y="${Hh-4}" text-anchor="middle" font-size="11" fill="${css("--text-secondary")}">טעות בדקות (שלילי: האתר אמר מוקדם מדי, חיובי: מאוחר מדי)</text></svg><div class="tip"></div>`;
+  const el=$("cTime");el.innerHTML=s;const tip=el.querySelector(".tip");
+  el.querySelectorAll("[data-i]").forEach(n=>{n.addEventListener("pointerenter",()=>{const b=bins[+n.dataset.i];tip.innerHTML=`טעות של כ־${b.e} דקות: ${b.n} מקרים`;tip.style.display="block";const r=el.getBoundingClientRect(),q=n.getBoundingClientRect();tip.style.left=Math.min(r.width-160,q.left-r.left)+"px";tip.style.top="0px"});n.addEventListener("pointerleave",()=>tip.style.display="none")});
+  const errs=T.map(x=>x.pred-x.act).sort((a,b)=>a-b),mae=errs.length?errs.reduce((s,e)=>s+Math.abs(e),0)/errs.length:null,med=errs.length?errs[errs.length>>1]:null;
+  $("timeNote").textContent=L.onN?`${L.onN} מקרים שבהם הגשם התחיל בתוך שעה. האתר חזה את ההתחלה ב־${T.length} מהם, ופספס ${miss}. הטעות הממוצעת (בערך מוחלט) ${num(mae,0)} דקות, והחציון ${num(med,0)} דקות. בעוד ${L.falseOn} מקרים האתר חזה התחלה של גשם שלא הגיע בתוך שעה. התחזיות כל 5 דקות, ולכן אותו גשם נספר כמה פעמים.`:"עדיין אין מקרים שבהם הגשם התחיל בנקודה."}
+function drawHeadTables(){const L=last,row=(n,m)=>`<tr><td>${n}</td><td>${m.n}</td><td>${pctf(m.base)}</td><td>${pctf(m.pod)}</td><td>${pctf(m.far)}</td><td>${pctf(m.csi)}</td><td>${num(m.brier,3)}</td></tr>`;
+  const h=`<tr><th></th><th>תחזיות</th><th>היה גשם</th><th>POD</th><th>FAR</th><th>CSI</th><th>Brier</th></tr>`;
+  $("tHead").innerHTML=h+row("ברבע השעה הקרובה",L.H.P15)+row("התמדה, רבע שעה",L.H.pP15)+row("בשעה הקרובה",L.H.P60)+row("התמדה, שעה",L.H.pP60);
+  const lab={high:"גבוהה",medium:"בינונית",low:"נמוכה"};
+  $("tConf").innerHTML=`<tr><th>רמת ביטחון</th><th>תחזיות</th><th>Brier רבע שעה</th><th>Brier שעה</th></tr>`+["high","medium","low"].map(k=>{const a=L.conf.P15[k]?sc(L.conf.P15[k]):null,b=L.conf.P60[k]?sc(L.conf.P60[k]):null;
+    return`<tr><td>${lab[k]}</td><td>${(a?a.n:0)}</td><td>${a?num(a.brier,3):"–"}</td><td>${b?num(b.brier,3):"–"}</td></tr>`}).join("")+`<tr><td colspan="4" class="note">אם רמת הביטחון עובדת, ה־Brier ב"גבוהה" נמוך מזה שב"נמוכה".</td></tr>`}
+function drawMap(){const L=last;if(!window.L)return;
+  if(!mapS){mapS={map:window.L.map("map",{scrollWheelZoom:false}).setView([31.5,35],7),layer:null};window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:12,attribution:"© OpenStreetMap"}).addTo(mapS.map)}
+  if(mapS.layer)mapS.layer.remove();const g=window.L.layerGroup();
+  const ramp=["--s100","--s250","--s400","--s550","--s700"];
+  D.pts.forEach(p=>{const m=L.perPt[p.id],ok=m.events>=10,c=ok?css(ramp[Math.min(4,Math.floor((m.csi||0)*5))]):"#9aa3ab";
+    const sel=L.S.point==String(p.id);
+    window.L.circleMarker([p.lat,p.lon],{radius:sel?10:7,color:css("--surface-1"),weight:2,fillColor:c,fillOpacity:.95}).bindTooltip(`נקודה ${p.id+1}<br>CSI ב־30 דקות: ${ok?pctf(m.csi):"עוד אין מספיק גשם"}<br>${m.events} מקרי גשם, ${m.n} תחזיות`,{direction:"top"})
+     .on("click",()=>{$("point").value=sel?"all":String(p.id);analyse()}).addTo(g)});
+  mapS.layer=g.addTo(mapS.map)}
+function drawDays(){const L=last,days=Object.keys(L.perDay).sort();
+  $("tDay").innerHTML=`<tr><th>יום</th><th>תחזיות בניתוח</th><th>מקרי גשם (15 דק׳)</th><th>CSI 15 דקות</th><th>Brier "בשעה הקרובה"</th></tr>`+(days.length?days.map(d=>{const v=L.perDay[d],a=sc(v.c15),b=sc(v.h60);
+    return`<tr><td>${new Date(d+"T12:00").toLocaleDateString("he-IL",{weekday:"short",day:"numeric",month:"numeric"})}</td><td>${v.n}</td><td>${a.events}</td><td>${pctf(a.csi)}</td><td>${num(b.brier,3)}</td></tr>`}).join(""):`<tr><td colspan="5" class="note">עדיין אין ימים עם גשם.</td></tr>`)}
+["from","to","region","point","hours","thr","dbz","spatial","tmode"].forEach(id=>$(id).addEventListener("input",()=>D.fc.length&&analyse()));
+$("relSel").addEventListener("input",()=>last&&drawRel());$("reload").addEventListener("click",load);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>last&&analyse());
+load();
+</script>
+</body>
+</html>
