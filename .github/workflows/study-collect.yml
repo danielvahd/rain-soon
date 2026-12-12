@@ -1,7 +1,7 @@
 name: Accuracy study collector
 # Records the site's forecast and the radar's answer for 50 points every 5 minutes.
-# Each run collects for about 5.5 hours, saves to the study-data branch every 30 minutes,
-# then starts the next run. It stops by itself after END_DATE.
+# Each run first queues the next run, then collects for about 5.3 hours,
+# saving to the study-data branch every 30 minutes. It stops by itself after END_DATE.
 on:
   workflow_dispatch:
   schedule:
@@ -23,6 +23,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Queue the next run
+        # it waits until this one ends (same concurrency group), so the chain goes on even if this run fails
+        run: |
+          if [ "$(date -u +%F)" \> "$END_DATE" ]; then echo "Study ended"; exit 0; fi
+          curl -s -o /dev/null -w "dispatch %{http_code}\n" -X POST \
+            -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/study-collect.yml/dispatches" \
+            -d '{"ref":"main"}'
       - name: Get the study-data branch
         run: |
           git config --global user.name "github-actions[bot]"
@@ -50,14 +58,3 @@ jobs:
             cd ..; seg=30
             if [ "$(date -u +%F)" \> "$END_DATE" ]; then break; fi
           done
-      - name: Start the next run
-        if: success() || failure()
-        run: |
-          if [ "$(date -u +%F)" \> "$END_DATE" ]; then echo "Study ended, not starting another run"; exit 0; fi
-          # if this run ended quickly (an error), wait a little so failures don't loop fast
-          up=$(awk '{print int($1)}' /proc/uptime)
-          if [ "$up" -lt 600 ]; then sleep 300; fi
-          curl -s -o /dev/null -w "dispatch %{http_code}\n" -X POST \
-            -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/study-collect.yml/dispatches" \
-            -d '{"ref":"main"}'
