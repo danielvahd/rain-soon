@@ -1,35 +1,57 @@
 name: IMS station rain
+# Pulls rain from the Meteorological Service stations every 10 minutes and writes
+# stations.json to the data branch. GitHub's own schedule fires only every few hours,
+# so each run lasts about 5.5 hours and queues the next run when it starts.
 on:
-  schedule:
-    - cron: "*/10 * * * *"
   workflow_dispatch:
+  schedule:
+    - cron: "41 */3 * * *"  # backup, in case the chain ever breaks
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: ims-stations
   cancel-in-progress: false
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 9
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
+      - name: Queue the next run
+        run: |
+          curl -s -o /dev/null -w "dispatch %{http_code}\n" -X POST \
+            -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/ims-stations.yml/dispatches" \
+            -d '{"ref":"main"}'
       - name: Get the previous data
         run: |
           git fetch --depth=1 origin data || true
           mkdir -p out
           git show origin/data:stations.json > out/stations.json 2>/dev/null || rm -f out/stations.json
-      - name: Pull station rain
+      - name: Pull station rain every 10 minutes
         env:
           IMS_TOKEN: ${{ secrets.IMS_TOKEN }}
-        run: python3 scripts/ims_stations.py out/stations.json
-      - name: Publish to the data branch
+          PUSH_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
         run: |
-          [ -f out/stations.json ] || { echo "no data yet"; exit 0; }
-          cd out
-          git init -q -b data
-          git config user.name "github-actions[bot]"
-          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add stations.json
-          git commit -q -m "Station rain $(date -u +%FT%TZ)"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
+          publish() {
+            [ -f out/stations.json ] || { echo "no data yet"; return 0; }
+            rm -rf pub && mkdir pub && cp out/stations.json pub/ && cd pub
+            git init -q -b data
+            git config user.name "github-actions[bot]"
+            git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+            git add stations.json
+            git commit -q -m "Station rain $(date -u +%FT%TZ)"
+            git push -q -f "$PUSH_URL" data || echo "push failed"
+            cd ..
+          }
+          end=$((SECONDS + 330*60))
+          while :; do
+            python3 scripts/ims_stations.py out/stations.json || echo "fetch failed"
+            publish
+            [ -n "$IMS_TOKEN" ] || break
+            # next run at one minute past the next 10-minute mark
+            wait=$(( (600 - $(date +%s) % 600) + 60 ))
+            [ $((SECONDS + wait + 360)) -lt $end ] || break
+            sleep $wait
+          done
