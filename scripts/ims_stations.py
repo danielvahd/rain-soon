@@ -15,6 +15,8 @@ from datetime import datetime, timedelta, timezone
 
 API = "https://api.ims.gov.il/v1/envista/stations"
 TOKEN = os.environ.get("IMS_TOKEN", "").strip()
+if TOKEN.lower().startswith("apitoken"):
+    TOKEN = TOKEN[8:].strip()
 OUT = sys.argv[1] if len(sys.argv) > 1 else "stations.json"
 IL = timezone(timedelta(hours=2))  # dates only; IMS returns times with their own offset
 
