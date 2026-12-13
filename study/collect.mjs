@@ -149,8 +149,6 @@ async function main(){
 function modelAt_m(j,now){const h=j.hourly,t=h.time;let i=t.findIndex((x,k)=>x<=now&&now<(t[k+1]??x+3600));if(i<0)return null;
   const p0=(h.precipitation_probability[i]??0)/100,p1=(h.precipitation_probability[i+1]??h.precipitation_probability[i]??0)/100;
   const f=1-(now-t[i])/3600;let m15=p0;
-  const mt=j.minutely_15&&j.minutely_15.time||[],mp=j.minutely_15&&j.minutely_15.precipitation||[];
-  const k=mt.findIndex(x=>x>=now-900&&x<now+900);if(k>=0&&(mp[k]||0)>=0.1)m15=Math.max(m15,0.6);
   return{m15,m60:1-(1-p0*Math.max(f,.25))*(1-p1*(1-f)),p0,p1}}
 // commit and push the data branch (only in GitHub Actions, where PUSH is set)
 function save(){try{execSync(`git add -A && (git diff --cached --quiet || (git commit -q -m "Study data $(date -u +%FT%H:%MZ)" && (git push -q origin HEAD:study-data || (git pull -q --rebase origin study-data && git push -q origin HEAD:study-data))))`,{cwd:DATA,stdio:"inherit",shell:"/bin/bash"});LOG("saved")}catch(e){LOG("save failed",String(e).slice(0,200))}}
