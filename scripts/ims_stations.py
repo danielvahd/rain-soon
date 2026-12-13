@@ -21,23 +21,49 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "stations.json"
 IL = timezone(timedelta(hours=2))  # dates only; IMS returns times with their own offset
 
 
-def get(url):
+START = time.monotonic()
+BUDGET = float(os.environ.get("IMS_BUDGET", "330"))  # seconds of fetching per run, then write what we have
+STATS = {"ok": 0, "empty": 0, "bad": 0, "fail": 0}
+
+
+def left():
+    return BUDGET - (time.monotonic() - START)
+
+
+def get(url, tries=2, timeout=25):
     req = urllib.request.Request(url, headers={"Accept": "application/json", "Authorization": f"ApiToken {TOKEN}"})
-    for attempt in range(3):
+    err = None
+    for attempt in range(tries):
+        if left() < 5:
+            break
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with urllib.request.urlopen(req, timeout=min(timeout, max(5, left()))) as r:
                 body = r.read()
-                return json.loads(body) if body.strip() else None
+                if not body.strip():
+                    STATS["empty"] += 1
+                    return None
+                try:
+                    STATS["ok"] += 1
+                    return json.loads(body)
+                except ValueError:
+                    STATS["ok"] -= 1
+                    STATS["bad"] += 1
+                    kind = r.headers.get("Content-Type", "?")
+                    snippet = body[:80].decode("utf-8", "replace").replace("\n", " ")
+                    print(f"not json {url} (HTTP {r.status}, {kind}): {snippet!r}", file=sys.stderr)
+                    return None
         except urllib.error.HTTPError as e:
             if e.code in (204, 404):
+                STATS["empty"] += 1
                 return None
             if e.code in (401, 403):
                 sys.exit(f"IMS refused the token (HTTP {e.code})")
-            err = e
+            err = f"HTTP {e.code}"
         except Exception as e:  # network hiccup
             err = e
         time.sleep(2 * (attempt + 1))
-    print(f"skip {url}: {err}", file=sys.stderr)
+    STATS["fail"] += 1
+    print(f"skip {url}: {err or 'out of time'}", file=sys.stderr)
     return None
 
 
@@ -73,17 +99,19 @@ def main():
             old = {s["id"]: s for s in json.load(open(OUT))["stations"]}
         except Exception:
             old = {}
-    stations = get(API) or []
+    stations = get(API, tries=3, timeout=40) or []
+    print(f"{len(stations)} stations listed")
     today = datetime.now(IL).date()
     yday = today - timedelta(days=1)
-    result = []
-    for st in stations:
+    boots = [0]
+
+    def one(st):
         if not st.get("active"):
-            continue
+            return None
         ch = next((m for m in st.get("monitors") or [] if m.get("name") == "Rain" and m.get("active", True)), None)
         loc = st.get("location") or {}
         if not ch or loc.get("latitude") is None:
-            continue
+            return None
         sid, cid = st["stationId"], ch["channelId"]
         prev = old.get(sid, {})
         rec = {"id": sid, "name": st.get("name", "").strip(), "lat": round(float(loc["latitude"]), 4), "lon": round(float(loc["longitude"]), 4)}
@@ -97,7 +125,9 @@ def main():
             rec["yday_date"] = yday.isoformat()
         t_series = rain_series(get(f"{API}/{sid}/data/{cid}/daily"))
         if not t_series and not y_series and not prev:
-            continue
+            return None
+        if not t_series and prev:
+            return prev  # no fresh readings this run, keep what we had
         series = t_series
         latest = t_series[-1][0] if t_series else None
         now_mm = t_series[-1][1] if t_series else 0.0
@@ -107,7 +137,8 @@ def main():
             yw = [d for d, v in y_series if v > 0]
             last = yw[-1] if yw else None
         boot = prev.get("boot", False)
-        if not last and not boot:
+        if not last and not boot and boots[0] < 15 and left() > 60:
+            boots[0] += 1
             # first run for this station: look back through this month and last month once
             first = today.replace(day=1)
             for m in (first, (first - timedelta(days=1)).replace(day=1)):
@@ -132,12 +163,23 @@ def main():
                 if prev.get("since"):
                     since = min(since, parse_time(prev["since"]))
         rec.update({"now_mm": round(now_mm, 1), "since": iso(since), "last": iso(last), "latest": iso(latest)})
-        result.append(rec)
-        time.sleep(0.2)
+        return rec
+
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        got = list(pool.map(one, stations))
+    seen = set()
+    result = []
+    for rec in got:
+        if rec:
+            result.append(rec)
+            seen.add(rec["id"])
+    # stations we couldn't reach this time keep their last record
+    result += [r for sid, r in old.items() if sid not in seen]
     out = {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "source": "Israel Meteorological Service", "stations": result}
     with open(OUT, "w") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"wrote {len(result)} stations")
+    print(f"wrote {len(result)} stations in {time.monotonic() - START:.0f}s; calls {STATS}")
 
 
 if __name__ == "__main__":
