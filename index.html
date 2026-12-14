@@ -548,7 +548,7 @@ function renderTimeline(){
   for(const p of rtPast.pts||[]){const i=idx(p.time);if(i>=0&&i<RT_PAST)rad[i]=p.dbz}
   const nc=S.res&&S.res.nc,fut=cols.map((t,k)=>{if(k<RT_PAST||!nc)return null;const j=Math.max(0,(t-now)/300),a=Math.min(12,Math.floor(j)),b=Math.min(12,a+1),f=Math.min(1,j-a);return nc.p[a]*(1-f)+nc.p[b]*f});
   const D=stS.data,sn=D&&Array.isArray(D.stations)?D.stations.filter(s=>Array.isArray(s.s)&&s.s.length&&s.lat!=null).map(s=>({...s,km:kmBetween(st.loc.lat,st.loc.lon,s.lat,s.lon)})).filter(s=>s.km<=15).sort((a,b)=>a.km-b.km)[0]:null;
-  if(sn)for(const [t,mm] of sn.s){const i=idx(t);if(i>=0&&i<RT_PAST)stv[i]=mm}
+  if(sn)for(const [t,mm] of sn.s){const i=Math.ceil((t-T0)/600-1e-6)+RT_PAST-1;if(i>=0&&i<RT_PAST)stv[i]=Math.round(((stv[i]||0)+mm)*10)/10}
   const rc=d=>d>=40?3:d>=30?2:d>=RAIN?1:0,sc=mm=>mm>=1.5?3:mm>=.5?2:mm>0?1:0,cat=[T("rtDry"),T("lg1"),T("lg2"),T("lg3")];
   const cell=(k,cls,desc)=>`<i class="${cls}${k==RT_PAST?" nowc":""}" title="${tfmt(cols[k])} · ${esc(desc)}"></i>`;
   const rRow=cols.map((t,k)=>k<RT_PAST?(rad[k]==null?cell(k,"na",T("rtNA")):cell(k,"r"+rc(rad[k]),cat[rc(rad[k])])):fut[k]==null?cell(k,"na",T("rtNA")):cell(k,fut[k]>=.5?"f2":fut[k]>=.3?"f1":"f0",`${T(fut[k]>=.5?"rtF2":fut[k]>=.3?"rtF1":"rtF0")} (${Math.round(fut[k]*100)}%)`)).join("");

@@ -164,7 +164,8 @@ def main():
                     since = min(since, parse_time(prev["since"]))
         rec.update({"now_mm": round(now_mm, 1), "since": iso(since), "last": iso(last), "latest": iso(latest)})
         # the last 3 hours of 10-minute readings, for the page's timeline: [unix time, mm]
-        tail = ((y_series or []) + t_series)[-19:]
+        both = (y_series or []) + t_series
+        tail = [(d, v) for d, v in both if both and d > both[-1][0] - timedelta(hours=3, minutes=5)]
         rec["s"] = [[int(d.timestamp()), round(v, 1)] for d, v in tail]
         return rec
 
