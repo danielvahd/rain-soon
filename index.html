@@ -72,6 +72,8 @@ figure{margin:0}
 .scope .fig{position:relative;aspect-ratio:1;width:100%;max-width:560px;margin-inline-start:auto;border-radius:50%;background:var(--scope);box-shadow:0 0 0 6px light-dark(#dfeaf0,#11293a)}
 .scope canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
 figcaption{font-size:14px;color:var(--muted);margin-top:14px;max-width:560px;margin-inline-start:auto}
+.mvarrow{background:none;border:0}
+.mv{display:flex;align-items:center;gap:8px;font-size:17px;color:var(--ink,inherit);margin-bottom:8px}.mv[hidden]{display:none}.mv svg{flex:none;color:#e0a800;transition:transform .3s}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
 .legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
@@ -172,7 +174,7 @@ html[lang=he] h1,html[lang=he] h3,html[lang=he] .pct{letter-spacing:0}
     <p class="now" id="now"></p>
   </section>
   <figure class="scope" id="scope"><div class="seg" role="group" data-ta="viewgrp"><button type="button" id="vrad" aria-pressed="true" data-t="vrad">מכ״ם עכשיו</button><button type="button" id="vprob" aria-pressed="false" data-t="vprob">סיכוי לגשם בשעה הקרובה</button></div><div class="fig"><canvas id="sc" role="img" data-ta="scope"></canvas></div>
-    <figcaption><span id="cap" data-t="cap">תמונת המכ״ם האחרונה על גבי המפה, 75 ק״מ סביבך. הקו המקווקו מראה איפה נמצא עכשיו הגשם שיגיע אליך בעוד 15 ובעוד 60 דקות.</span>
+    <figcaption><span class="mv" id="mv" hidden><svg id="mvic" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 11h15M12 5l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b id="mvt"></b></span><span id="cap" data-t="cap">תמונת המכ״ם האחרונה על גבי המפה, 75 ק״מ סביבך. החצים הצהובים מראים לאן נע הגשם: הוא מגיע מקצה הקו וזז לכיוון הנקודה שלך במרכז. הנקודות על הקו מסמנות איפה נמצא עכשיו הגשם שיגיע אליך בעוד 15 ובעוד 60 דקות. זו תנועת ענני הגשם, שבדרך כלל קרובה לכיוון הרוח בגובה העננים, ולא בהכרח לרוח שמרגישים ליד הקרקע.</span>
       <button id="mapbtn2" type="button" class="mapopen" data-t="mapbtn2">לפתוח את מפת הגשם המלאה</button>
       <span class="legend lgr" id="legend"><span><i style="background:#36bae5"></i><span data-t="lg1">קל</span></span><span><i style="background:#005b8e"></i><span data-t="lg2">בינוני</span></span><span><i style="background:#ffc500"></i><span data-t="lg3">חזק</span></span><span><i style="background:#e62800"></i><span data-t="lg4">חזק מאוד</span></span></span><span class="legend lgp"><span><i style="background:#bfe3f2"></i>10%</span><span><i style="background:#6cc3e6"></i>30%</span><span><i style="background:#1f8fc9"></i>50%</span><span><i style="background:#0b5aa3"></i>70%</span><span><i style="background:#08306b"></i>90%</span></span><span class="attr" data-t="osm">מפה: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></span></figcaption></figure>
 </div></main>
@@ -307,7 +309,7 @@ html[lang=he] h1,html[lang=he] h3,html[lang=he] .pct{letter-spacing:0}
 const PLACES=[["תל אביב","Tel Aviv",32.0853,34.7818],["ירושלים","Jerusalem",31.7683,35.2137],["חיפה","Haifa",32.794,34.9896],["באר שבע","Be'er Sheva",31.2518,34.7913],["אשדוד","Ashdod",31.8014,34.6435],["נתניה","Netanya",32.3215,34.8532],["ראשון לציון","Rishon LeZion",31.973,34.7925],["פתח תקווה","Petah Tikva",32.084,34.8878],["מודיעין","Modi'in",31.898,35.0104],["כפר סבא","Kfar Saba",32.175,34.9069],["רחובות","Rehovot",31.8928,34.8113],["הרצליה","Herzliya",32.1624,34.8447],["נצרת","Nazareth",32.6996,35.3035],["טבריה","Tiberias",32.7922,35.5312],["אשקלון","Ashkelon",31.6688,34.5743],["אילת","Eilat",29.5577,34.9519]];
 const TX={
 he:{title:"יורד גשם?",h1:"האם יירד גשם בקרוב?",near:"ליד",mapbtn:"מפת גשם",coords:"קואורדינטות",lat:"קו רוחב",lon:"קו אורך",check:"לבדוק את הנקודה הזו",retry:"לנסות נתונים חיים",
-  n15:"ב־15 הדקות הקרובות",n60:"בשעה הקרובה",conf:"רמת ביטחון",cap:"תמונת המכ״ם האחרונה על גבי המפה, 75 ק״מ סביבך. הקו המקווקו מראה איפה נמצא עכשיו הגשם שיגיע אליך בעוד 15 ובעוד 60 דקות.",
+  n15:"ב־15 הדקות הקרובות",n60:"בשעה הקרובה",conf:"רמת ביטחון",cap:"תמונת המכ״ם האחרונה על גבי המפה, 75 ק״מ סביבך. החצים הצהובים מראים לאן נע הגשם: הוא מגיע מקצה הקו וזז לכיוון הנקודה שלך במרכז. הנקודות על הקו מסמנות איפה נמצא עכשיו הגשם שיגיע אליך בעוד 15 ובעוד 60 דקות. זו תנועת ענני הגשם, שבדרך כלל קרובה לכיוון הרוח בגובה העננים, ולא בהכרח לרוח שמרגישים ליד הקרקע.",
   mapbtn2:"לפתוח את מפת הגשם המלאה",lg1:"קל",lg2:"בינוני",lg3:"חזק",lg4:"חזק מאוד",tl:"הסיכוי לגשם אצלך, כל 5 דקות",vrad:"מכ״ם עכשיו",vprob:"סיכוי לגשם בשעה הקרובה",viewgrp:"תצוגת המפה",scopeProb:"הסיכוי לגשם בשעה הקרובה סביב המיקום שלך",capProb:"הסיכוי שיירד גשם בשעה הקרובה בכל נקודה, 75 ק״מ סביבך, לפי תנועת הגשם במכ״ם. גשם חדש שעוד לא נוצר לא נכלל, ולכן בנקודה שלך המספר בכרטיס, שכולל גם את מודל מזג האוויר, יכול להיות שונה.",osm:'מפה: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',radar:"מכ״ם גשם",close:"סגירה",
   mnote:"מכ״ם: RainViewer, מנתוני מכ״מי השירות המטאורולוגי הישראלי. הסיכה הצהובה היא המיקום שלך, והקו הצהוב מראה איפה נמצא עכשיו הגשם שיגיע אליך בשעה הקרובה. הקשה על המפה מעבירה את הסיכה ואת התחזית לנקודה אחרת.",how:"איך מחושבת ההערכה",refresh:"רענון",
   city:"בחירת עיר",scope:"תמונת המכ״ם סביב המיקום שלך",mapdlg:"מפת גשם",mtime:"זמן המכ״ם",other:"English",otherLang:"en",
@@ -321,8 +323,8 @@ he:{title:"יורד גשם?",h1:"האם יירד גשם בקרוב?",near:"לי�
   nowNear:(d,k)=>`יש גשם במכ״ם בסביבה, והוא נע ${d} במהירות של כ־${k} קמ״ש.`,
   high:"גבוהה",medium:"בינונית",low:"נמוכה",whyR:x=>`מכ״ם ${x}%`,whyNoR:"אין מכ״ם, מודל בלבד",whyM:x=>`מודל ${x}%`,tnow:"עכשיו",
   stRadar:(t,a)=>`תמונת מכ״ם מ־${t} (לפני ${a} דק׳)`,stNoRadar:"המכ״ם לא זמין",stModel:"מודל Open-Meteo",stOut:"מחוץ לכיסוי המכ״ם",stChecked:t=>`נבדק ב־${t}`,stSample:"נתוני דוגמה · ",
-  slowly:"לאט",dirs:["צפונה","לצפון־מזרח","מזרחה","לדרום־מזרח","דרומה","לדרום־מערב","מערבה","לצפון־מערב"],
-  noPic:"אין תמונת מכ״ם",loadingRadar:"טוען מכ״ם…",m15:"15 דק׳",m60:"60 דק׳",north:"צ",km25:"25 ק״מ",
+  slowly:"לאט",moveBadge:(d,k)=>`הגשם נע ${d}, כ־${k} קמ״ש`,dirs:["צפונה","לצפון־מזרח","מזרחה","לדרום־מזרח","דרומה","לדרום־מערב","מערבה","לצפון־מערב"],
+  noPic:"אין תמונת מכ״ם",loadingRadar:"טוען מכ״ם…",m15:"בעוד 15 דק׳",m60:"בעוד 60 דק׳",north:"צ",km25:"25 ק״מ",
   loadingPics:"טוען את תמונות המכ״ם האחרונות…",banner:"הנתונים החיים לא נטענו, ולכן מוצגת רצועת גשם לדוגמה. בתצוגה המקדימה של Claude המכ״ם החי תמיד חסום. עותק מתארח, כמו זה שב־GitHub Pages, טוען אותו.",
   oops:"משהו השתבש: ",noGeo:"הדפדפן הזה לא יכול לשתף מיקום. אפשר לבחור עיר.",geoDenied:n=>`המיקום לא שותף, ולכן מוצג ${n}. אפשר לבחור עיר או להזין קואורדינטות.`,
   manErr:"יש להזין קו רוחב בין \u200e-80 ל־80, וקו אורך בין \u200e-180 ל־180.",ago:(t,a)=>`${t} · לפני ${a} דק׳`,mapFail:"המפה לא הצליחה להיטען כאן.",radarFail:"המכ״ם לא נטען. כדאי לנסות שוב בעוד דקה.",
@@ -342,7 +344,7 @@ he:{title:"יורד גשם?",h1:"האם יירד גשם בקרוב?",near:"לי�
   sRain:(mm)=>`יורד גשם, ${mm} מ״מ ב־10 הדקות האחרונות`,sDry:"יבש",sOld:t=>`מדידה אחרונה ב־${t}`,sYday:v=>`אתמול ${v} מ״מ`,sLast:t=>`גשם אחרון ${t}`,km:k=>`${k} ק״מ`,
   stnNote:t=>`מקור: <a href="https://ims.gov.il/">השירות המטאורולוגי הישראלי</a>, מדי גשם שמדווחים כל 10 דקות. עודכן ב־${t}. שמות התחנות כפי שהשירות כותב אותם.`},
 en:{title:"Rain soon",h1:"Will it rain soon?",near:"Near",mapbtn:"Rain map",coords:"Coordinates",lat:"Latitude",lon:"Longitude",check:"Check this spot",retry:"Try live data",
-  n15:"Next 15 minutes",n60:"Next hour",conf:"Confidence",cap:"Latest radar picture over the map, 75 km around you. The dashed line shows where rain that reaches you in 15 and 60 minutes is now.",
+  n15:"Next 15 minutes",n60:"Next hour",conf:"Confidence",cap:"Latest radar picture over the map, 75 km around you. The yellow arrows show which way the rain is moving: it comes from the far end of the line toward your dot in the middle. The dots on the line mark where the rain that reaches you in 15 and 60 minutes is now. This is how the rain clouds move, usually close to the wind at cloud height, not always the wind you feel on the ground.",
   mapbtn2:"Open the full rain map",lg1:"light",lg2:"moderate",lg3:"heavy",lg4:"very heavy",tl:"Chance of rain at your spot, every 5 minutes",vrad:"Radar now",vprob:"Chance of rain in the next hour",viewgrp:"Map view",scopeProb:"Chance of rain in the next hour around your location",capProb:"The chance of rain in the next hour at each point, 75 km around you, from how the rain on the radar is moving. New rain that hasn't formed yet isn't included, so at your spot the number in the card, which also uses the weather model, can differ.",osm:'Map &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',radar:"Rain radar",close:"Close",
   mnote:"Radar: RainViewer, from the Israel Meteorological Service radars. The yellow pin is your location, and the yellow line shows where rain that reaches you in the next hour is now. Tap the map to move the pin and the forecast to another spot.",how:"How the estimate is calculated",refresh:"Refresh",
   city:"Choose a city",scope:"Radar picture around your location",mapdlg:"Rain map",mtime:"Radar time",other:"עברית",otherLang:"he",
@@ -356,8 +358,8 @@ en:{title:"Rain soon",h1:"Will it rain soon?",near:"Near",mapbtn:"Rain map",coor
   nowNear:(d,k)=>`Rain is on the radar nearby, moving ${d} at about ${k} km/h.`,
   high:"High",medium:"Medium",low:"Low",whyR:x=>`radar ${x}%`,whyNoR:"no radar, model only",whyM:x=>`model ${x}%`,tnow:"now",
   stRadar:(t,a)=>`Radar picture from ${t} (${a} min old)`,stNoRadar:"Radar unavailable",stModel:"Open-Meteo model",stOut:"outside radar coverage",stChecked:t=>`checked ${t}`,stSample:"Sample data · ",
-  slowly:"slowly",dirs:["north","northeast","east","southeast","south","southwest","west","northwest"].map(d=>"toward the "+d),
-  noPic:"No radar picture",loadingRadar:"Loading radar…",m15:"15 min",m60:"60 min",north:"N",km25:"25 km",
+  slowly:"slowly",moveBadge:(d,k)=>`Rain moving ${d}, about ${k} km/h`,dirs:["north","northeast","east","southeast","south","southwest","west","northwest"].map(d=>"toward the "+d),
+  noPic:"No radar picture",loadingRadar:"Loading radar…",m15:"in 15 min",m60:"in 60 min",north:"N",km25:"25 km",
   loadingPics:"Loading the latest radar pictures…",banner:"Live data didn't load, so this shows a sample rain band. Inside Claude's preview the live radar is always blocked. A hosted copy, like one on GitHub Pages, loads it.",
   oops:"Something went wrong: ",noGeo:"This browser can't share its location. Pick a city instead.",geoDenied:n=>`Location wasn't shared, so this uses ${n}. Pick a city or enter coordinates.`,
   manErr:"Enter a latitude between -80 and 80 and a longitude between -180 and 180.",ago:(t,a)=>`${t} · ${a} min ago`,mapFail:"The map couldn't load here.",radarFail:"The radar didn't load. Try again in a minute.",
@@ -615,7 +617,11 @@ function drawScope(){
   const nc=S&&S.res&&S.res.nc;if(!prob&&nc&&nc.speed>.05){const pts=[15,60].map(L=>{const t=L+nc.age;return px(u.x-nc.v.x*t,u.y-nc.v.y*t)});
     x.setLineDash([]);x.strokeStyle="#063a56";x.lineWidth=5;x.beginPath();x.moveTo(cx,cy);x.lineTo(...pts[1]);x.stroke();
     x.setLineDash([6,6]);x.strokeStyle="#ffc500";x.lineWidth=3;x.beginPath();x.moveTo(cx,cy);x.lineTo(...pts[1]);x.stroke();x.setLineDash([]);
+    const ang=Math.atan2(cy-pts[1][1],cx-pts[1][0]),len=Math.hypot(cx-pts[1][0],cy-pts[1][1]),cs=Math.max(7,Math.min(11,len/9));
+    for(const fr of[.22,.5,.78]){const ax=pts[1][0]+(cx-pts[1][0])*fr,ay=pts[1][1]+(cy-pts[1][1])*fr;if(Math.hypot(ax-cx,ay-cy)<14)continue;
+      for(const [col,lw] of[["#063a56",6],["#ffc500",3]]){x.save();x.translate(ax,ay);x.rotate(ang);x.strokeStyle=col;x.lineWidth=lw;x.lineCap="round";x.lineJoin="round";x.beginPath();x.moveTo(-cs,-cs*.85);x.lineTo(0,0);x.lineTo(-cs,cs*.85);x.stroke();x.restore()}}
     x.font="500 13px Rubik,sans-serif";pts.forEach((p,i)=>{x.fillStyle="#ffc500";x.strokeStyle="#063a56";x.lineWidth=2;x.beginPath();x.arc(p[0],p[1],5,0,7);x.fill();x.stroke();halo(x,T(i?"m60":"m15"),p[0]+8,p[1]-8)})}
+  {const mv=$("mv"),on=!!(nc&&nc.speed>.05);mv.hidden=!on;if(on){$("mvt").textContent=T("moveBadge",dirName(nc.v),Math.round(nc.speed*60));$("mvic").style.transform=`rotate(${Math.atan2(nc.v.y,nc.v.x)*180/Math.PI}deg)`}}
   x.restore();
   x.fillStyle="#ffc500";x.strokeStyle="#063a56";x.lineWidth=3;x.beginPath();x.arc(cx,cy,7,0,7);x.fill();x.stroke();
   x.font="500 12px Rubik,sans-serif";x.textAlign="center";halo(x,T("north"),cx,16);halo(x,T("km25"),cx+25/Rk*W/2-20,cy-7);
@@ -656,7 +662,10 @@ function playMap(on){clearInterval(mapS.timer);mapS.timer=null;$("mplay").textCo
 function markMe(){const m=mapS.map,l=st.loc;if(!m)return;if(mapS.me)mapS.me.remove();if(mapS.path)mapS.path.remove();mapS.path=null;
   mapS.me=L.marker([l.lat,l.lon],{icon:L.divIcon({className:"mepin",html:PIN,iconSize:[34,46],iconAnchor:[17,44],tooltipAnchor:[0,-44]}),zIndexOffset:1000,keyboard:false,title:placeName(l)}).addTo(m).bindTooltip(l.gps?T("here"):placeName(l),{permanent:true,direction:"top",className:"metip"});
   const nc=st.res&&st.res.res&&st.res.res.nc;if(nc&&nc.speed>.05&&!st.res.res.demo){const km=st.res.geo.km,t=60+nc.age,dx=-nc.v.x*t*km,dy=nc.v.y*t*km;
-    mapS.path=L.polyline([[l.lat,l.lon],[l.lat+dy/110.57,l.lon+dx/(111.32*Math.cos(l.lat*Math.PI/180))]],{color:"#ffc500",weight:3,dashArray:"6 6"}).addTo(m)}}
+    const end=[l.lat+dy/110.57,l.lon+dx/(111.32*Math.cos(l.lat*Math.PI/180))],deg=Math.atan2(nc.v.y,nc.v.x)*180/Math.PI;
+    mapS.path=L.layerGroup([L.polyline([[l.lat,l.lon],end],{color:"#063a56",weight:6,opacity:.6}),L.polyline([[l.lat,l.lon],end],{color:"#ffc500",weight:3,dashArray:"6 6"})].concat([.25,.55,.85].map(fr=>
+      L.marker([end[0]+(l.lat-end[0])*fr,end[1]+(l.lon-end[1])*fr],{interactive:false,keyboard:false,icon:L.divIcon({className:"mvarrow",iconSize:[22,22],iconAnchor:[11,11],
+        html:`<svg width="22" height="22" viewBox="0 0 22 22" style="transform:rotate(${deg}deg)"><path d="M6 4l8 7-8 7" fill="none" stroke="#063a56" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 4l8 7-8 7" fill="none" stroke="#ffc500" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`})})))).addTo(m)}}
 async function openMap(){
   $("mapwrap").hidden=false;document.body.style.overflow="hidden";$("mclose").focus();if(!mapS.layers.length)$("mtime").textContent=T("loading");
   try{await loadLeaflet()}catch(e){$("mtime").textContent=T("mapFail");return}
