@@ -74,6 +74,16 @@ figure{margin:0}
 figcaption{font-size:14px;color:var(--muted);margin-top:14px;max-width:560px;margin-inline-start:auto}
 .mvarrow{background:none;border:0}
 .mv{display:flex;align-items:center;gap:8px;font-size:17px;color:var(--ink,inherit);margin-bottom:8px}.mv[hidden]{display:none}.mv svg{flex:none;color:#e0a800;transition:transform .3s}
+.rtrow{display:grid;grid-template-columns:58px repeat(24,minmax(0,1fr));gap:2px;align-items:center;margin:3px 0}
+.rtrow>b{font-weight:500;font-size:14px}
+.rtrow i,.lgi{position:relative;display:block;height:30px;border-radius:3px}
+.lgi{width:14px;height:14px;display:inline-block}
+.r0{background:light-dark(#dde8ee,#1d3546)}.r1{background:#36bae5}.r2{background:#005b8e}.r3{background:#ffc500}
+.f0{background:light-dark(#dde8ee,#1d3546);opacity:.55}.f1{background:repeating-linear-gradient(135deg,#9fd6ee 0 3px,light-dark(#dde8ee,#1d3546) 3px 6px)}.f2{background:repeating-linear-gradient(135deg,#0091ca 0 3px,#36bae5 3px 6px)}
+.na{background:none;border:1px dashed light-dark(#b7c7d1,#3a5568)}.rtrow i.blank{background:none}
+.rtrow i.nowc::before{content:"";position:absolute;inset-inline-start:-3px;top:-5px;bottom:-5px;width:3px;border-radius:2px;background:var(--ink)}
+.rtax span{font-size:11px;color:var(--muted);white-space:nowrap;overflow:visible;min-width:0}
+.rtsum{font-size:18px;margin:4px 0 10px}.rtsum:empty{display:none}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
 .legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
@@ -188,6 +198,13 @@ html[lang=he] h1,html[lang=he] h3,html[lang=he] .pct{letter-spacing:0}
   </div>
   <ul class="slist" id="slist"></ul>
   <p class="small" id="stnNote"></p>
+</div></section>
+<section class="band rtline" id="rt" hidden><div class="wrap">
+  <h3 data-t="rtH">גשם אצלך: 3 שעות אחורה ושעה קדימה</h3>
+  <p class="rtsum" id="rtSum"></p>
+  <div class="rtg" id="rtg"></div>
+  <span class="legend"><span><i class="lgi r0"></i><span data-t="rtDry">יבש</span></span><span><i class="lgi r1"></i><span data-t="lg1">קל</span></span><span><i class="lgi r2"></i><span data-t="lg2">בינוני</span></span><span><i class="lgi r3"></i><span data-t="lg3">חזק</span></span><span><i class="lgi f2"></i><span data-t="rtF2">צפוי גשם</span></span><span><i class="lgi f1"></i><span data-t="rtF1">אולי</span></span><span><i class="lgi na"></i><span data-t="rtNA">אין נתון</span></span></span>
+  <p class="small" id="rtNote"></p>
 </div></section>
 <section class="band tl"><div class="wrap">
   <h3 data-t="tl">הסיכוי לגשם אצלך, כל 5 דקות</h3>
@@ -310,7 +327,7 @@ const PLACES=[["תל אביב","Tel Aviv",32.0853,34.7818],["ירושלים","Je
 const TX={
 he:{title:"יורד גשם?",h1:"האם יירד גשם בקרוב?",near:"ליד",mapbtn:"מפת גשם",coords:"קואורדינטות",lat:"קו רוחב",lon:"קו אורך",check:"לבדוק את הנקודה הזו",retry:"לנסות נתונים חיים",
   n15:"ב־15 הדקות הקרובות",n60:"בשעה הקרובה",conf:"רמת ביטחון",cap:"תמונת המכ״ם האחרונה על גבי המפה, 75 ק״מ סביבך. החצים הצהובים מראים לאן נע הגשם: הוא מגיע מקצה הקו וזז לכיוון הנקודה שלך במרכז. הנקודות על הקו מסמנות איפה נמצא עכשיו הגשם שיגיע אליך בעוד 15 ובעוד 60 דקות. זו תנועת ענני הגשם, שבדרך כלל קרובה לכיוון הרוח בגובה העננים, ולא בהכרח לרוח שמרגישים ליד הקרקע.",
-  mapbtn2:"לפתוח את מפת הגשם המלאה",lg1:"קל",lg2:"בינוני",lg3:"חזק",lg4:"חזק מאוד",tl:"הסיכוי לגשם אצלך, כל 5 דקות",vrad:"מכ״ם עכשיו",vprob:"סיכוי לגשם בשעה הקרובה",viewgrp:"תצוגת המפה",scopeProb:"הסיכוי לגשם בשעה הקרובה סביב המיקום שלך",capProb:"הסיכוי שיירד גשם בשעה הקרובה בכל נקודה, 75 ק״מ סביבך, לפי תנועת הגשם במכ״ם. גשם חדש שעוד לא נוצר לא נכלל, ולכן בנקודה שלך המספר בכרטיס, שכולל גם את מודל מזג האוויר, יכול להיות שונה.",osm:'מפה: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',radar:"מכ״ם גשם",close:"סגירה",
+  mapbtn2:"לפתוח את מפת הגשם המלאה",lg1:"קל",lg2:"בינוני",lg3:"חזק",lg4:"חזק מאוד",rtH:"גשם אצלך: 3 שעות אחורה ושעה קדימה",rtRad:"מכ״ם",rtStn:"מד גשם",rtDry:"יבש",rtF2:"צפוי גשם",rtF1:"אולי",rtF0:"כנראה יבש",rtNA:"אין נתון",rtNowL:"עכשיו",rtLast:t=>`לפי המכ״ם, הגשם האחרון אצלך היה בסביבות ${t}.`,rtNowWet:"לפי תמונת המכ״ם האחרונה, יש גשם אצלך.",rtNone:"בשעתיים האחרונות המכ״ם לא ראה גשם אצלך.",rtNote:(n,k)=>`המכ״ם שומר רק כשעתיים אחורה, לכן השעה הראשונה בשורה שלו ריקה. שורת מד הגשם היא מה שנמדד בתחנת ${n}, ${k} ק״מ ממך, בכל 10 דקות. השעה הקרובה היא תחזית לפי תנועת הגשם. הקו העבה מסמן את עכשיו.`,rtNoteNo:"המכ״ם שומר רק כשעתיים אחורה, ואין תחנת מדידה בטווח 15 ק״מ ממך. השעה הקרובה היא תחזית לפי תנועת הגשם. הקו העבה מסמן את עכשיו.",tl:"הסיכוי לגשם אצלך, כל 5 דקות",vrad:"מכ״ם עכשיו",vprob:"סיכוי לגשם בשעה הקרובה",viewgrp:"תצוגת המפה",scopeProb:"הסיכוי לגשם בשעה הקרובה סביב המיקום שלך",capProb:"הסיכוי שיירד גשם בשעה הקרובה בכל נקודה, 75 ק״מ סביבך, לפי תנועת הגשם במכ״ם. גשם חדש שעוד לא נוצר לא נכלל, ולכן בנקודה שלך המספר בכרטיס, שכולל גם את מודל מזג האוויר, יכול להיות שונה.",osm:'מפה: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',radar:"מכ״ם גשם",close:"סגירה",
   mnote:"מכ״ם: RainViewer, מנתוני מכ״מי השירות המטאורולוגי הישראלי. הסיכה הצהובה היא המיקום שלך, והקו הצהוב מראה איפה נמצא עכשיו הגשם שיגיע אליך בשעה הקרובה. הקשה על המפה מעבירה את הסיכה ואת התחזית לנקודה אחרת.",how:"איך מחושבת ההערכה",refresh:"רענון",
   city:"בחירת עיר",scope:"תמונת המכ״ם סביב המיקום שלך",mapdlg:"מפת גשם",mtime:"זמן המכ״ם",other:"English",otherLang:"en",
   pick:"בחירת עיר",here:"המיקום שלך",picked:(a,b)=>`הנקודה שבחרת (${a}, ${b})`,useLoc:"המיקום שלי",finding:"מחפש את המיקום שלך…",checking:"בודק את המכ״ם.",starting:"מתחיל…",loading:"טוען…",pause:"עצור",play:"נגן",
@@ -345,7 +362,7 @@ he:{title:"יורד גשם?",h1:"האם יירד גשם בקרוב?",near:"לי�
   stnNote:t=>`מקור: <a href="https://ims.gov.il/">השירות המטאורולוגי הישראלי</a>, מדי גשם שמדווחים כל 10 דקות. עודכן ב־${t}. שמות התחנות כפי שהשירות כותב אותם.`},
 en:{title:"Rain soon",h1:"Will it rain soon?",near:"Near",mapbtn:"Rain map",coords:"Coordinates",lat:"Latitude",lon:"Longitude",check:"Check this spot",retry:"Try live data",
   n15:"Next 15 minutes",n60:"Next hour",conf:"Confidence",cap:"Latest radar picture over the map, 75 km around you. The yellow arrows show which way the rain is moving: it comes from the far end of the line toward your dot in the middle. The dots on the line mark where the rain that reaches you in 15 and 60 minutes is now. This is how the rain clouds move, usually close to the wind at cloud height, not always the wind you feel on the ground.",
-  mapbtn2:"Open the full rain map",lg1:"light",lg2:"moderate",lg3:"heavy",lg4:"very heavy",tl:"Chance of rain at your spot, every 5 minutes",vrad:"Radar now",vprob:"Chance of rain in the next hour",viewgrp:"Map view",scopeProb:"Chance of rain in the next hour around your location",capProb:"The chance of rain in the next hour at each point, 75 km around you, from how the rain on the radar is moving. New rain that hasn't formed yet isn't included, so at your spot the number in the card, which also uses the weather model, can differ.",osm:'Map &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',radar:"Rain radar",close:"Close",
+  mapbtn2:"Open the full rain map",lg1:"light",lg2:"moderate",lg3:"heavy",lg4:"very heavy",rtH:"Rain at your spot: 3 hours back, 1 hour ahead",rtRad:"Radar",rtStn:"Gauge",rtDry:"dry",rtF2:"rain expected",rtF1:"maybe",rtF0:"likely dry",rtNA:"no data",rtNowL:"now",rtLast:t=>`By the radar, the last rain at your spot was around ${t}.`,rtNowWet:"The latest radar picture shows rain at your spot.",rtNone:"The radar saw no rain at your spot in the last 2 hours.",rtNote:(n,k)=>`The radar keeps only about 2 hours, so the first hour of its row is empty. The gauge row is what the ${n} station, ${k} km from you, measured every 10 minutes. The next hour is a forecast from how the rain moves. The thick line marks now.`,rtNoteNo:"The radar keeps only about 2 hours, and there's no station within 15 km of you. The next hour is a forecast from how the rain moves. The thick line marks now.",tl:"Chance of rain at your spot, every 5 minutes",vrad:"Radar now",vprob:"Chance of rain in the next hour",viewgrp:"Map view",scopeProb:"Chance of rain in the next hour around your location",capProb:"The chance of rain in the next hour at each point, 75 km around you, from how the rain on the radar is moving. New rain that hasn't formed yet isn't included, so at your spot the number in the card, which also uses the weather model, can differ.",osm:'Map &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',radar:"Rain radar",close:"Close",
   mnote:"Radar: RainViewer, from the Israel Meteorological Service radars. The yellow pin is your location, and the yellow line shows where rain that reaches you in the next hour is now. Tap the map to move the pin and the forecast to another spot.",how:"How the estimate is calculated",refresh:"Refresh",
   city:"Choose a city",scope:"Radar picture around your location",mapdlg:"Rain map",mtime:"Radar time",other:"עברית",otherLang:"he",
   pick:"Pick a city",here:"You are here",picked:(a,b)=>`the spot you picked (${a}, ${b})`,useLoc:"Use my location",finding:"Finding you…",checking:"Checking the radar.",starting:"Starting…",loading:"Loading…",pause:"Pause",play:"Play",
@@ -422,7 +439,7 @@ async function getRadar(geo){
   let covered=null;
   try{const b=await getImg(`${host}/v2/coverage/0/${TS}/${Z}/${geo.tx}/${geo.ty}/0/0_0.png`);const c=document.createElement("canvas");c.width=c.height=TS;const x=c.getContext("2d");x.drawImage(b,0,0);
     const px=x.getImageData(Math.min(TS-1,Math.floor(geo.u.x*2-TS)),Math.min(TS-1,Math.floor(geo.u.y*2-TS)),1,1).data;covered=px[3]<128}catch(e){}
-  return{frames,covered};
+  return{frames,covered,past:meta.radar.past,host};
 }
 async function getModel(lat,lon){
   const farP=getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(4)}&longitude=${lon.toFixed(4)}&hourly=precipitation_probability,precipitation&forecast_days=8&timeformat=unixtime&timezone=auto`).catch(()=>null);
@@ -514,8 +531,37 @@ function compute(R,M,geo){
   const arrive=nc?LEADS.find(L=>nc.p[LEADS.indexOf(L)]>=.5):null;
   return{at:Date.now()/1000,far:M&&"next" in M?M:null,nc,P15,P60,r15,r60,m15,m60,arrive,c15:confidence(15,P15,r15,m15,nc,R&&R.covered),c60:confidence(60,P60,r60,m60,nc,R&&R.covered),demo:R&&R.demo,covered:R&&R.covered};
 }
+const RT_PAST=18,RT_FUT=6;let rtPast={pts:[]};
+function radarAt(g,u){let m=-99;const cx=Math.round(u.x),cy=Math.round(u.y);for(let y=cy-1;y<=cy+1;y++)for(let x=cx-1;x<=cx+1;x++){if(x>=0&&y>=0&&x<N&&y<N&&g[y*N+x]>m)m=g[y*N+x]}return m}
+async function getPastRadar(R,geo){
+  const have=new Map(R.frames.map(f=>[f.time,radarAt(f.grid,geo.u)]));
+  const list=(R.past||[]).filter(f=>!have.has(f.time)),px=2*Math.round(geo.u.x)-TS,py=2*Math.round(geo.u.y)-TS;
+  await Promise.all(list.map(async f=>{try{const b=await getImg(`${R.host}${f.path}/${TS}/${Z}/${geo.tx}/${geo.ty}/2/0_0.png`);
+    const c=document.createElement("canvas");c.width=c.height=TS;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(b,0,0);
+    const x0=Math.max(0,px-2),y0=Math.max(0,py-2),w=Math.min(TS,px+4)-x0,h=Math.min(TS,py+4)-y0;if(w<=0||h<=0)return;
+    const d=x.getImageData(x0,y0,w,h).data;let m=-99;for(let i=0;i<d.length;i+=4){const v=decode(d[i],d[i+1],d[i+2],d[i+3]);if(v>m)m=v}have.set(f.time,m)}catch(e){}}));
+  return[...have].map(([time,dbz])=>({time,dbz})).sort((a,b)=>a.time-b.time)}
+function renderTimeline(){
+  const sec=$("rt"),S=st.res;if(!S||!st.loc){sec.hidden=true;return}sec.hidden=false;
+  const now=Date.now()/1000,T0=Math.floor(now/600)*600,cols=[];for(let i=-RT_PAST+1;i<=RT_FUT;i++)cols.push(T0+i*600);
+  const idx=t=>Math.round((t-T0)/600)+RT_PAST-1,rad=cols.map(()=>null),stv=cols.map(()=>null);
+  for(const p of rtPast.pts||[]){const i=idx(p.time);if(i>=0&&i<RT_PAST)rad[i]=p.dbz}
+  const nc=S.res&&S.res.nc,fut=cols.map((t,k)=>{if(k<RT_PAST||!nc)return null;const j=Math.max(0,(t-now)/300),a=Math.min(12,Math.floor(j)),b=Math.min(12,a+1),f=Math.min(1,j-a);return nc.p[a]*(1-f)+nc.p[b]*f});
+  const D=stS.data,sn=D&&Array.isArray(D.stations)?D.stations.filter(s=>Array.isArray(s.s)&&s.s.length&&s.lat!=null).map(s=>({...s,km:kmBetween(st.loc.lat,st.loc.lon,s.lat,s.lon)})).filter(s=>s.km<=15).sort((a,b)=>a.km-b.km)[0]:null;
+  if(sn)for(const [t,mm] of sn.s){const i=idx(t);if(i>=0&&i<RT_PAST)stv[i]=mm}
+  const rc=d=>d>=40?3:d>=30?2:d>=RAIN?1:0,sc=mm=>mm>=1.5?3:mm>=.5?2:mm>0?1:0,cat=[T("rtDry"),T("lg1"),T("lg2"),T("lg3")];
+  const cell=(k,cls,desc)=>`<i class="${cls}${k==RT_PAST?" nowc":""}" title="${tfmt(cols[k])} · ${esc(desc)}"></i>`;
+  const rRow=cols.map((t,k)=>k<RT_PAST?(rad[k]==null?cell(k,"na",T("rtNA")):cell(k,"r"+rc(rad[k]),cat[rc(rad[k])])):fut[k]==null?cell(k,"na",T("rtNA")):cell(k,fut[k]>=.5?"f2":fut[k]>=.3?"f1":"f0",`${T(fut[k]>=.5?"rtF2":fut[k]>=.3?"rtF1":"rtF0")} (${Math.round(fut[k]*100)}%)`)).join("");
+  const sRow=cols.map((t,k)=>k>=RT_PAST?`<i class="blank${k==RT_PAST?" nowc":""}"></i>`:stv[k]==null?cell(k,"na",T("rtNA")):cell(k,"r"+sc(stv[k]),`${cat[sc(stv[k])]} · ${T("mm",stv[k])}`)).join("");
+  const ax=cols.map((t,k)=>`<span>${k==RT_PAST-1?T("rtNowL"):t%3600==0&&Math.abs(k-(RT_PAST-1))>2?tfmt(t):""}</span>`).join("");
+  $("rtg").innerHTML=`<div class="rtrow"><b>${T("rtRad")}</b>${rRow}</div>`+(sn?`<div class="rtrow"><b>${T("rtStn")}</b>${sRow}</div>`:"")+`<div class="rtrow rtax"><b></b>${ax}</div>`;
+  let lw=-1;for(let k=RT_PAST-1;k>=0;k--)if(rad[k]!=null&&rad[k]>=RAIN){lw=k;break}
+  const have=rad.slice(0,RT_PAST).some(v=>v!=null);
+  $("rtSum").textContent=!have?"":lw==RT_PAST-1?T("rtNowWet"):lw>=0?T("rtLast",tfmt(cols[lw])):T("rtNone");
+  $("rtNote").textContent=sn?T("rtNote",stnName(sn.name),sn.km<10?sn.km.toFixed(1):Math.round(sn.km)):T("rtNoteNo");
+}
 function render(res,geo,R){
-  st.res={res,geo,R};
+  st.res={res,geo,R};setTimeout(renderTimeline,0);
   for(const [k,P,c] of [["15",res.P15,res.c15],["60",res.P60,res.c60]]){
     $("p"+k).textContent=P==null?"–":Math.round(P*100);$("a"+k).classList.toggle("hot",P!=null&&P>=.6);
     $("v"+k).textContent=P==null?T("noData"):verdict(P,+k,k=="15"?(res.arrive<=15?res.arrive:null):res.arrive,!!res.nc);
@@ -566,7 +612,7 @@ function renderStations(){
   $("slist").innerHTML=near.map(s=>{const f=isFresh(s),bits=[f?(s.now_mm>0?T("sRain",s.now_mm):T("sDry")):T("sOld",hm(s.latest))];
     if(s.yday!=null&&s.yday_date==ydate)bits.push(T("sYday",s.yday));if(!(f&&s.now_mm>0)&&s.last)bits.push(T("sLast",whenText(s.last,now)));
     return`<li><b>${esc(stnName(s.name))}</b> · ${T("km",s.km<10?s.km.toFixed(1):Math.round(s.km))} · ${esc(bits.join(" · "))}</li>`}).join("");
-  $("stnNote").innerHTML=T("stnNote",D.updated?hm(D.updated):"–");
+  $("stnNote").innerHTML=T("stnNote",D.updated?hm(D.updated):"–");renderTimeline();
 }
 function untilText(res){
   const clk=L=>tfmt(Math.round((Date.now()+L*60000)/300000)*300);
@@ -639,6 +685,7 @@ async function run(){
   let R=r.status=="fulfilled"?r.value:null,M=m.status=="fulfilled"?m.value:null;
   if(!R&&!M){R=makeDemo(geo);M={m15:.45,m60:.7};$("bannertext").textContent=T("banner");$("banner").hidden=false}
   else $("banner").hidden=true;
+  rtPast={pts:R?R.frames.map(f=>({time:f.time,dbz:radarAt(f.grid,geo.u)})):[]};if(R&&R.past)getPastRadar(R,geo).then(p=>{if(st.res&&st.res.R===R){rtPast={pts:p};renderTimeline()}}).catch(()=>{});
   try{render(compute(R,M,geo),geo,R)}catch(e){$("status").textContent=T("oops")+e.message}
   st.busy=false;if(st.again)run();
 }

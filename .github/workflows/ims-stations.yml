@@ -47,6 +47,8 @@ jobs:
           }
           end=$((SECONDS + 330*60))
           while :; do
+            # pick up script changes pushed while this long run is going
+            git fetch -q --depth=1 origin main && git checkout -q FETCH_HEAD -- scripts/ims_stations.py || true
             python3 scripts/ims_stations.py out/stations.json || echo "fetch failed"
             publish
             [ -n "$IMS_TOKEN" ] || break

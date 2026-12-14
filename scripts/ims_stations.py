@@ -163,6 +163,9 @@ def main():
                 if prev.get("since"):
                     since = min(since, parse_time(prev["since"]))
         rec.update({"now_mm": round(now_mm, 1), "since": iso(since), "last": iso(last), "latest": iso(latest)})
+        # the last 3 hours of 10-minute readings, for the page's timeline: [unix time, mm]
+        tail = ((y_series or []) + t_series)[-19:]
+        rec["s"] = [[int(d.timestamp()), round(v, 1)] for d, v in tail]
         return rec
 
     from concurrent.futures import ThreadPoolExecutor
