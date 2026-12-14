@@ -319,7 +319,7 @@ he:{title:"יורד גשם?",h1:"האם יירד גשם בקרוב?",near:"לי�
   prob:"כנראה יבש, עם סיכוי קטן לממטר חולף.",couldA:a=>`ייתכן גשם. ממטרים עשויים להגיע בעוד כ־${a} דקות.`,could:"ייתכן גשם. הסיכוי קרוב לחצי.",
   likelyA:a=>`גשם צפוי, החל מבעוד כ־${a} דקות.`,likely:"גשם צפוי.",comingA:a=>`הגשם בדרך, בעוד כ־${a} דקות.`,coming:"הגשם בדרך, או שכבר יורד.",
   noData:"לא התקבלו נתונים.",rainingNow:"יורד גשם אצלך עכשיו, או שעומד לרדת.",easeA:e=>`הגשם אמור להיחלש בעוד כ־${e} דקות.`,cont:"נראה שהגשם יימשך לאורך כל השעה.",
-  nowNoRadar:"המכ״ם לא נטען, ולכן המספרים מבוססים על מודל מזג האוויר בלבד.",nowOver:"תמונת המכ״ם האחרונה מראה גשם מעליך ממש עכשיו.",nowNone:"אין גשם במכ״ם ברדיוס 120 ק״מ ממך.",
+  nowNoRadar:"המכ״ם לא נטען, ולכן המספרים מבוססים על מודל מזג האוויר בלבד.",nowOver:"לפי תמונת המכ״ם האחרונה, יש גשם בדיוק מעל המיקום שלך.",nowClose:"יש גשם במכ״ם ממש קרוב אליך, בטווח של כמה ק״מ. ממטרים קטנים יכולים לעבור לידך בלי להרטיב אותך.",nowNone:"אין גשם במכ״ם ברדיוס 120 ק״מ ממך.",
   nowNear:(d,k)=>`יש גשם במכ״ם בסביבה, והוא נע ${d} במהירות של כ־${k} קמ״ש.`,
   high:"גבוהה",medium:"בינונית",low:"נמוכה",whyR:x=>`מכ״ם ${x}%`,whyNoR:"אין מכ״ם, מודל בלבד",whyM:x=>`מודל ${x}%`,tnow:"עכשיו",
   stRadar:(t,a)=>`תמונת מכ״ם מ־${t} (לפני ${a} דק׳)`,stNoRadar:"המכ״ם לא זמין",stModel:"מודל Open-Meteo",stOut:"מחוץ לכיסוי המכ״ם",stChecked:t=>`נבדק ב־${t}`,stSample:"נתוני דוגמה · ",
@@ -328,7 +328,7 @@ he:{title:"יורד גשם?",h1:"האם יירד גשם בקרוב?",near:"לי�
   loadingPics:"טוען את תמונות המכ״ם האחרונות…",banner:"הנתונים החיים לא נטענו, ולכן מוצגת רצועת גשם לדוגמה. בתצוגה המקדימה של Claude המכ״ם החי תמיד חסום. עותק מתארח, כמו זה שב־GitHub Pages, טוען אותו.",
   oops:"משהו השתבש: ",noGeo:"הדפדפן הזה לא יכול לשתף מיקום. אפשר לבחור עיר.",geoDenied:n=>`המיקום לא שותף, ולכן מוצג ${n}. אפשר לבחור עיר או להזין קואורדינטות.`,
   manErr:"יש להזין קו רוחב בין \u200e-80 ל־80, וקו אורך בין \u200e-180 ל־180.",ago:(t,a)=>`${t} · לפני ${a} דק׳`,mapFail:"המפה לא הצליחה להיטען כאן.",radarFail:"המכ״ם לא נטען. כדאי לנסות שוב בעוד דקה.",
-  dryUntil:t=>`יבש עד בערך ${t}, ואז צפוי גשם.`,stopsAt:t=>`הגשם אמור להיפסק בערך ב־${t}.`,rainTill:t=>`הגשם צפוי להימשך לפחות עד ${t}.`,
+  dryUntil:t=>`יבש עד בערך ${t}, ואז צפוי גשם.`,stopsAt:t=>`הגשם אמור להיפסק בערך ב־${t}.`,stopsAtNear:t=>`הגשם באזור שלך אמור לעבור בערך ב־${t}.`,rainTillNear:t=>`יש גשם באזור שלך, וכנראה יימשך לפחות עד ${t}.`,rainTill:t=>`הגשם צפוי להימשך לפחות עד ${t}.`,
   dryHour:t=>`צפוי יבש לפחות עד ${t}.`,dryNew:"אין במכ״ם גשם בדרך אליך, אבל ייתכנו ממטרים חדשים בשעה הקרובה.",
   dryHourM:t=>`לפי המודל, כנראה יבש לפחות עד ${t}.`,
   parts:["בבוקר","אחר הצהריים","בערב","בלילה"],days:["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"],
@@ -336,8 +336,8 @@ he:{title:"יורד גשם?",h1:"האם יירד גשם בקרוב?",near:"לי�
   farTomorrow:(s,p)=>`לא היום. ${s?"צפוי":"ייתכן"} גשם מחר ${p}.`,farDay2:"לא היום וגם לא מחר. ייתכן גשם מחרתיים.",
   farDay3:d=>`לא בימים הקרובים. ייתכן גשם ${d=="שבת"?"בשבת":"ביום "+d}.`,farWeek:"לא בקרוב. אולי בהמשך השבוע.",farNextWeek:"לא בקרוב. אולי בשבוע הבא.",
   farNone:"לא בקרוב. אין גשם בתחזית לשבוע הקרוב.",maybeM:n=>`המכ״ם לא זמין, והמודל נותן ${n}% לגשם בשעה הקרובה.`,
-  stnH:"מה מודדות תחנות השירות המטאורולוגי הקרובות",fNow:"יורד גשם עכשיו?",fLong:"כמה זמן כבר יורד",fLast:"הגשם האחרון באזור",fYday:"אתמול, בממוצע",
-  yes:"כן",no:"לא",nowIn:(a,b)=>`ב־${a} מתוך ${b} התחנות`,stnDry:n=>n==1?"בתחנה הקרובה":`באף אחת מ־${n} התחנות`,nowOld:"אין מדידה עדכנית",
+  stnH:"מה מודדות תחנות השירות המטאורולוגי הקרובות",fNow:"יורד גשם בתחנות הקרובות?",fLong:"כמה זמן כבר יורד",fLast:"הגשם האחרון באזור",fYday:"אתמול, בממוצע",
+  yes:"כן",no:"לא",nowIn:(a,b,n,k)=>a==1?`בתחנת ${n}, ${k} ק״מ ממך`:`ב־${a} מתוך ${b} התחנות`,stnDry:n=>n==1?"בתחנה הקרובה":`באף אחת מ־${n} התחנות`,nowOld:"אין מדידה עדכנית",
   forMin:m=>m<60?`${m} דק׳`:m<120?`שעה ו־${m-60} דק׳`.replace(" ו־0 דק׳",""):`${Math.floor(m/60)} שעות`,sinceT:(t,n)=>`מאז ${t}, בתחנת ${n}`,notNow:"עכשיו לא יורד",
   rightNow:"ממש עכשיו",today:t=>`היום ב־${t}`,yday:t=>`אתמול ב־${t}`,daysAgo:d=>`לפני ${d} ימים`,onDate:d=>`ב־${d}`,lastIn:n=>`בתחנת ${n}`,lastNone:"לא בחודשיים האחרונים",
   mm:v=>`${v} מ״מ`,avgOf:n=>n==1?"בתחנה אחת":`ממוצע של ${n} תחנות`,noYday:"אין נתון",
@@ -354,7 +354,7 @@ en:{title:"Rain soon",h1:"Will it rain soon?",near:"Near",mapbtn:"Rain map",coor
   prob:"Probably dry, with a small chance of a passing shower.",couldA:a=>`Could rain. Showers may arrive in about ${a} minutes.`,could:"Could rain. It's close to even.",
   likelyA:a=>`Rain likely, starting in about ${a} minutes.`,likely:"Rain likely.",comingA:a=>`Rain is coming, in about ${a} minutes.`,coming:"Rain is on its way or already falling.",
   noData:"No data reached the page.",rainingNow:"It's raining at your spot, or about to.",easeA:e=>`The rain should ease off in about ${e} minutes.`,cont:"Rain looks set to continue through the hour.",
-  nowNoRadar:"The radar didn't load, so these numbers come from the weather model alone.",nowOver:"The latest radar picture shows rain over you right now.",nowNone:"No rain on the radar within 120 km of you.",
+  nowNoRadar:"The radar didn't load, so these numbers come from the weather model alone.",nowOver:"The latest radar picture shows rain right over your spot.",nowClose:"There's rain on the radar very close to you, within a few km. Small showers can pass by without reaching you.",nowNone:"No rain on the radar within 120 km of you.",
   nowNear:(d,k)=>`Rain is on the radar nearby, moving ${d} at about ${k} km/h.`,
   high:"High",medium:"Medium",low:"Low",whyR:x=>`radar ${x}%`,whyNoR:"no radar, model only",whyM:x=>`model ${x}%`,tnow:"now",
   stRadar:(t,a)=>`Radar picture from ${t} (${a} min old)`,stNoRadar:"Radar unavailable",stModel:"Open-Meteo model",stOut:"outside radar coverage",stChecked:t=>`checked ${t}`,stSample:"Sample data · ",
@@ -363,7 +363,7 @@ en:{title:"Rain soon",h1:"Will it rain soon?",near:"Near",mapbtn:"Rain map",coor
   loadingPics:"Loading the latest radar pictures…",banner:"Live data didn't load, so this shows a sample rain band. Inside Claude's preview the live radar is always blocked. A hosted copy, like one on GitHub Pages, loads it.",
   oops:"Something went wrong: ",noGeo:"This browser can't share its location. Pick a city instead.",geoDenied:n=>`Location wasn't shared, so this uses ${n}. Pick a city or enter coordinates.`,
   manErr:"Enter a latitude between -80 and 80 and a longitude between -180 and 180.",ago:(t,a)=>`${t} · ${a} min ago`,mapFail:"The map couldn't load here.",radarFail:"The radar didn't load. Try again in a minute.",
-  dryUntil:t=>`Dry until about ${t}, then rain is likely.`,stopsAt:t=>`The rain should stop around ${t}.`,rainTill:t=>`The rain looks set to last until at least ${t}.`,
+  dryUntil:t=>`Dry until about ${t}, then rain is likely.`,stopsAt:t=>`The rain should stop around ${t}.`,stopsAtNear:t=>`The rain around you should pass by about ${t}.`,rainTillNear:t=>`There's rain around you, likely lasting until at least ${t}.`,rainTill:t=>`The rain looks set to last until at least ${t}.`,
   dryHour:t=>`Dry until at least ${t}.`,dryNew:"No rain on the radar is heading your way, but new showers could still form within the hour.",
   dryHourM:t=>`By the weather model, probably dry until at least ${t}.`,
   parts:["morning","afternoon","evening","night"],days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
@@ -371,8 +371,8 @@ en:{title:"Rain soon",h1:"Will it rain soon?",near:"Near",mapbtn:"Rain map",coor
   farTomorrow:(s,p)=>`Not today. Rain is ${s?"likely":"possible"} tomorrow ${p=="night"?"night":p}.`,farDay2:"Not today or tomorrow. Rain is possible the day after.",
   farDay3:d=>`Not in the next few days. Rain is possible on ${d}.`,farWeek:"Not soon. Maybe later this week.",farNextWeek:"Not soon. Maybe next week.",
   farNone:"Not soon. No rain in the forecast for the coming week.",maybeM:n=>`The radar isn't available, and the model gives a ${n}% chance of rain within the hour.`,
-  stnH:"What the nearest Meteorological Service stations measure",fNow:"Raining now?",fLong:"Raining for",fLast:"Last rain nearby",fYday:"Yesterday, on average",
-  yes:"Yes",no:"No",nowIn:(a,b)=>`at ${a} of ${b} stations`,stnDry:n=>n==1?"at the nearest station":`at none of ${n} stations`,nowOld:"No recent reading",
+  stnH:"What the nearest Meteorological Service stations measure",fNow:"Raining at the nearby stations?",fLong:"Raining for",fLast:"Last rain nearby",fYday:"Yesterday, on average",
+  yes:"Yes",no:"No",nowIn:(a,b,n,k)=>a==1?`at ${n}, ${k} km from you`:`at ${a} of ${b} stations`,stnDry:n=>n==1?"at the nearest station":`at none of ${n} stations`,nowOld:"No recent reading",
   forMin:m=>m<60?`${m} min`:m<120?`1 h ${m-60} min`.replace(" 0 min",""):`${Math.floor(m/60)} hours`,sinceT:(t,n)=>`since ${t}, at ${n}`,notNow:"Not raining now",
   rightNow:"Right now",today:t=>`Today at ${t}`,yday:t=>`Yesterday at ${t}`,daysAgo:d=>`${d} days ago`,onDate:d=>`on ${d}`,lastIn:n=>`at ${n}`,lastNone:"Not in the last two months",
   mm:v=>`${v} mm`,avgOf:n=>n==1?"at one station":`average of ${n} stations`,noYday:"No data",
@@ -476,7 +476,9 @@ function nowcast(R,geo){
   const p=LEADS.map(L=>{const t=L+age,c={x:u.x-v.x*t,y:u.y-v.y*t};const r=Math.max(1.5,(2+.08*t+.18*speed*t)/km);let sw=0,sr=0;
     for(let y=Math.floor(c.y-r);y<=c.y+r;y++)for(let x=Math.floor(c.x-r);x<=c.x+r;x++){if(x<0||y<0||x>=N||y>=N)continue;const q=((x-c.x)**2+(y-c.y)**2)/(r*r);if(q>1)continue;const w=1-.5*q;sw+=w;if(g[y*N+x]>=RAIN)sr+=w}
     return sw?sr/sw:0});
-  return{p,v,speed,spread,rainNear,age,last:last.time,frames:fr.length};
+  // is the rain that is over you now in the newest picture right at your cell (about 2 km), not only somewhere close?
+  let atYou=false;{const cx=Math.round(u.x-v.x*age),cy=Math.round(u.y-v.y*age);for(let y=cy-1;y<=cy+1;y++)for(let x=cx-1;x<=cx+1;x++){if(x>=0&&y>=0&&x<N&&y<N&&g[y*N+x]>=RAIN)atYou=true}}
+  return{p,v,speed,spread,rainNear,atYou,age,last:last.time,frames:fr.length};
 }
 function probField(g,geo,nc){
   const u=geo.u,km=geo.km,rc=75/km,wet=new Uint8Array(N*N);for(let i=0;i<N*N;i++)wet[i]=g[i]>=RAIN?1:0;
@@ -525,7 +527,7 @@ function render(res,geo,R){
   if(nc&&nc.p[0]>=.5){$("v15").textContent=T("rainingNow");const e=LEADS.find((L,i)=>i>0&&nc.p[i]<.25);
     $("v60").textContent=e!=null?T("easeA",e):T("cont")}
   $("until").textContent=untilText(res);
-  $("now").textContent=!nc?T("nowNoRadar"):nc.p[0]>=.5?T("nowOver"):!nc.rainNear?T("nowNone"):T("nowNear",dirName(nc.v),Math.round(nc.speed*60));
+  $("now").textContent=!nc?T("nowNoRadar"):nc.p[0]>=.5?T(nc.atYou?"nowOver":"nowClose"):!nc.rainNear?T("nowNone"):T("nowNear",dirName(nc.v),Math.round(nc.speed*60));
   const pa=res.nc?res.nc.p:LEADS.map(()=>null);
   $("bars").innerHTML=pa.map((p,i)=>`<div class="col${p!=null&&p>=.5?" hi":""}"><span class="v">${p==null?"–":Math.round(p*100)+"%"}</span><div class="b" style="height:${p==null?0:Math.max(1.5,p*82)}%"></div></div>`).join("");
   $("ticks").innerHTML=LEADS.map(L=>`<span>${L?L+"′":T("tnow")}</span>`).join("");
@@ -552,7 +554,7 @@ function renderStations(){
   sec.hidden=false;
   const isFresh=s=>now-Date.parse(s.latest)<=40*60*1000,fresh=near.filter(isFresh),wet=fresh.filter(s=>s.now_mm>0);
   const set=(id,v,sub,cls)=>{$(id+"V").textContent=v;$(id+"S").textContent=sub||"";$(id).classList.toggle("wet",!!cls)};
-  if(!fresh.length)set("fNow","–",T("nowOld"));else if(wet.length)set("fNow",T("yes"),T("nowIn",wet.length,fresh.length),1);else set("fNow",T("no"),T("stnDry",fresh.length));
+  if(!fresh.length)set("fNow","–",T("nowOld"));else if(wet.length)set("fNow",T("yes"),T("nowIn",wet.length,fresh.length,stnName(wet[0].name),wet[0].km<10?wet[0].km.toFixed(1):Math.round(wet[0].km)),1);else set("fNow",T("no"),T("stnDry",fresh.length));
   if(wet.length){const w=wet[0],m=w.since?Math.max(10,Math.round((now-Date.parse(w.since))/60000)):null;
     set("fLong",m!=null?T("forMin",m):"–",w.since?T("sinceT",hm(w.since),stnName(w.name)):"",1)}else set("fLong","–",T("notNow"));
   if(wet.length)set("fLast",T("rightNow"),T("lastIn",stnName(wet[0].name)),1);
@@ -570,7 +572,7 @@ function untilText(res){
   const clk=L=>tfmt(Math.round((Date.now()+L*60000)/300000)*300);
   const nc=res.nc;
   if(nc){const p=nc.p;
-    if(p[0]>=.5){const k=p.findIndex((v,i)=>i>0&&v<.3);return k>0?T("stopsAt",clk(LEADS[k])):T("rainTill",clk(60))}
+    if(p[0]>=.5){const k=p.findIndex((v,i)=>i>0&&v<.3),o=nc.atYou?"":"Near";return k>0?T("stopsAt"+o,clk(LEADS[k])):T("rainTill"+o,clk(60))}
     const k=p.findIndex(v=>v>=.5);if(k>0)return T("dryUntil",clk(LEADS[k]));
     return res.P60<.3?(farText(res.far,T("dryHour",clk(60)))):T("dryNew")}
   if(res.P60==null)return"";return res.P60<.3?farText(res.far,T("dryHourM",clk(60))):T("maybeM",Math.round(res.P60*100))}
