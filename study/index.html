@@ -128,7 +128,7 @@ async function load(){
     const PJ=JSON.parse(pj),set=$("set").value;D.set=set;D.pts=PJ.sets?(PJ.sets[set]||[]):(set=="il"?PJ.points:[]);D.status=JSON.parse(sj);
     let files;try{files=JSON.parse(await txt("index.json")).files}catch(e){
       const r=await fetch("https://api.github.com/repos/danielvahd/rain-soon/contents/data?ref=study-data");files=(await r.json()).map(f=>f.name).filter(n=>n.endsWith(".csv"))}
-    const mine=f=>{const m=f.match(/^(il|uk)-/);return(m?m[1]:"il")==set};
+    const mine=f=>{const m=f.match(/^(il|uk|ims)-/);return(m?m[1]:/^(fc|obs)-/.test(f)?"il":"")==set};
     const texts=await Promise.all(files.filter(mine).map(f=>txt("data/"+f).then(t=>[f,t])));
     const fc=[],obs=new Map();
     for(const [f,t] of texts){const L=t.trim().split("\n"),h=L[0].split(",");

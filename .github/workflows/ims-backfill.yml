@@ -1,0 +1,37 @@
+name: IMS station rain, one-time backfill
+# Pulls past 10-minute rain readings from the Meteorological Service stations into the
+# study-data branch (data/gauge-backfill.csv), for checking the radar against gauges.
+# Run by hand from the Actions tab.
+on:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: "First day (Israel date)"
+        default: "2026-12-12"
+      to:
+        description: "Last day (Israel date)"
+        default: "2026-12-17"
+permissions:
+  contents: write
+concurrency:
+  group: ims-backfill
+  cancel-in-progress: false
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull the readings
+        env:
+          IMS_TOKEN: ${{ secrets.IMS_TOKEN }}
+        run: python3 scripts/ims_backfill.py out "${{ inputs.from }}" "${{ inputs.to }}"
+      - name: Save to the study-data branch
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git clone -q --depth 1 --branch study-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sd
+          mkdir -p sd/data && cp out/gauge-backfill.csv out/gauge-stations.json sd/data/
+          cd sd && git add data && git commit -q -m "Gauge readings ${{ inputs.from }} to ${{ inputs.to }}"
+          for i in 1 2 3 4 5; do git push -q origin HEAD:study-data && exit 0; sleep 5; git pull -q --rebase origin study-data; done
+          exit 1

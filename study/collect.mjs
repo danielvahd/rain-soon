@@ -1,5 +1,9 @@
 // Rain-soon accuracy study: collects the site's own forecast and the radar's answer
-// for 50 fixed points every 5 minutes, and writes CSV files to the study-data branch.
+// for fixed points every 5 minutes, and writes CSV files to the study-data branch.
+// Sets: "il" (50 random + 10 Gush Dan), "uk" (50 random), and from Dec 17 "ims":
+// one point at each Meteorological Service rain station, plus the stations' own
+// 10-minute rain readings in data/gauge-DATE.csv, so the radar can be checked
+// against real gauges.
 // Usage: node study/collect.mjs <site index.html> <data dir> <minutes to run>
 import fs from "node:fs";import zlib from "node:zlib";import vm from "node:vm";import crypto from "node:crypto";import path from "node:path";import {execSync} from "node:child_process";
 const [,,SITE,DATA,RUNMIN="5"]=process.argv;
@@ -64,9 +68,15 @@ function append(f,header,lines){if(!lines.length)return;const p=path.join(DATA,f
 // the study areas. Israel: 50 random points, then 10 points added by hand in Gush Dan (Dec 12).
 const GUSHDAN=[["צפון תל אביב",32.110,34.800],["יפו",32.050,34.765],["רמת גן",32.075,34.825],["בני ברק",32.090,34.842],["פתח תקווה",32.090,34.885],
   ["חולון",32.015,34.785],["בת ים",32.020,34.755],["הרצליה",32.165,34.845],["ראשון לציון",31.965,34.800],["אור יהודה",32.030,34.855]];
-const SETS=[{id:"il",cand:"candidates.json",extra:GUSHDAN},{id:"uk",cand:"candidates-uk.json",extra:[]}];
+const SETS=[{id:"il",cand:"candidates.json",extra:GUSHDAN},{id:"uk",cand:"candidates-uk.json",extra:[]},{id:"ims",stations:true,extra:[],modelEvery:60}];
+// the station file the site reads, written every 10 minutes by .github/workflows/ims-stations.yml
+const STATIONS_URL=`https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY||"danielvahd/rain-soon"}/data/stations.json`;
+async function stations(){const j=await get(STATIONS_URL+"?t="+Math.floor(Date.now()/60000));return(j&&j.stations)||[]}
 
 async function pickPoints(M,host,set){
+  if(set.stations){const st=(await stations()).filter(s=>s.lat!=null&&s.lon!=null).sort((a,b)=>a.id-b.id),pts=[];
+    for(const s of st)pts.push({id:pts.length,lat:s.lat,lon:s.lon,cov:await covered(M,host,s.lat,s.lon),sid:s.id,name:s.name,added:new Date().toISOString()});
+    return pts}
   const C=readJSON(new URL("./"+set.cand,import.meta.url).pathname).candidates,pts=[];
   for(const [lat,lon] of C){if(pts.length>=NPTS)break;const c=await covered(M,host,lat,lon);if(c!==false)pts.push({id:pts.length,lat,lon,cov:c})}
   return pts}
@@ -83,20 +93,32 @@ async function main(){
   if(PJ.points&&!PJ.sets)PJ={made:PJ.made,sets:{il:PJ.points}}; // first version had Israel only
   PJ.sets=PJ.sets||{};
   for(const set of SETS){let pts=PJ.sets[set.id];
-    if(!pts){pts=await pickPoints(M,meta0.host,set);LOG(set.id,"picked",pts.length,"points")}
+    if(!pts){try{pts=await pickPoints(M,meta0.host,set)}catch(e){LOG(set.id,"could not pick points",String(e).slice(0,200));continue}
+      if(!pts.length){LOG(set.id,"no points yet");continue}
+      LOG(set.id,"picked",pts.length,"points")}
     for(const [name,lat,lon] of set.extra){if(pts.some(p=>p.name==name))continue;pts.push({id:pts.length,lat,lon,cov:await covered(M,meta0.host,lat,lon),name,manual:true,added:new Date().toISOString()})}
     PJ.sets[set.id]=pts}
   fs.writeFileSync(path.join(DATA,"points.json"),JSON.stringify(PJ,null,1));
   const seen=readJSON(path.join(DATA,"seen.json"),{});if(seen.frames&&!seen.il){seen.il=seen.frames;delete seen.frames}
-  const S=SETS.map(set=>({id:set.id,pts:PJ.sets[set.id],geos:PJ.sets[set.id].map(p=>M.frameGeo(p.lat,p.lon)),seen:new Set(seen[set.id]||[]),model:null,modelAt:0}));
+  const S=SETS.filter(set=>PJ.sets[set.id]).map(set=>({id:set.id,modelEvery:set.modelEvery||30,pts:PJ.sets[set.id],geos:PJ.sets[set.id].map(p=>M.frameGeo(p.lat,p.lon)),seen:new Set(seen[set.id]||[]),model:null,modelAt:0}));
+  // the stations' 10-minute rain readings, kept from Dec 17 on (stations.json holds only the last 3 hours)
+  const gaugeLast=seen.gauge||{};
+  async function gauges(){const rows=[];
+    for(const s of await stations()){const last=gaugeLast[s.id]||0;let mx=last;
+      for(const [t,mm] of s.s||[]){if(t>last){rows.push([t,s.id,mm]);mx=Math.max(mx,t)}}
+      gaugeLast[s.id]=mx}
+    const byDay={};for(const r of rows.sort((a,b)=>a[0]-b[0]||a[1]-b[1])){const d=dayOf(r[0]);(byDay[d]=byDay[d]||[]).push(r.join(","))}
+    for(const d in byDay)append(`data/gauge-${d}.csv`,"t,sid,mm",byDay[d]);
+    if(rows.length)LOG("gauges: new readings",rows.length)}
   const end=Date.now()+RUNMIN*60000;let lastPush=Date.now(),pushed=false;
   while(true){
     let meta=null;try{meta=await get("https://api.rainviewer.com/public/weather-maps.json")}catch(e){status.errors++;status.lastError=String(e).slice(0,300);LOG("meta error",e)}
     if(meta)for(const D of S){try{await cycle(D,meta)}catch(e){status.errors++;status.lastError=D.id+": "+String(e).slice(0,300);LOG(D.id,"cycle error",e)}}
+    try{await gauges()}catch(e){status.gaugeErrors=(status.gaugeErrors||0)+1;LOG("gauge error",String(e).slice(0,200))}
     status.cycles++;status.last=new Date().toISOString();status.model=M.ver;if(!status.started)status.started=status.last;
     fs.writeFileSync(path.join(DATA,"status.json"),JSON.stringify(status,null,1));
     try{const fl=fs.readdirSync(path.join(DATA,"data")).filter(f=>f.endsWith(".csv")).sort();fs.writeFileSync(path.join(DATA,"index.json"),JSON.stringify({files:fl,updated:status.last}))}catch(e){}
-    for(const D of S)seen[D.id]=[...D.seen].sort((a,b)=>a-b).slice(-200);fs.writeFileSync(path.join(DATA,"seen.json"),JSON.stringify(seen));
+    for(const D of S)seen[D.id]=[...D.seen].sort((a,b)=>a-b).slice(-200);seen.gauge=gaugeLast;fs.writeFileSync(path.join(DATA,"seen.json"),JSON.stringify(seen));
     if(process.env.PUSH&&(Date.now()-lastPush>30*60000||!pushed)){pushed=true;lastPush=Date.now();save()}
     const next=Math.ceil((Date.now()+1000)/300000)*300000+20000;if(next>end)break;
     await sleep(next-Date.now());
@@ -125,8 +147,8 @@ async function main(){
     const byDay={};for(const l of obs){const d=dayOf(+l.split(",")[0]);(byDay[d]=byDay[d]||[]).push(l)}
     // a new point list gets new files (v = number of points), since the obs columns change
     for(const d in byDay)append(`data/${D.id}-obs-${d}-p${pts.length}.csv`,oh,byDay[d]);
-    // model (Open-Meteo), refreshed every 30 minutes for all points in one request
-    if(!D.model||Date.now()-D.modelAt>30*60000){try{
+    // model (Open-Meteo), refreshed every 30 minutes (stations: 60) for all points of a set in one request
+    if(!D.model||Date.now()-D.modelAt>D.modelEvery*60000){try{
         const la=pts.map(p=>p.lat.toFixed(4)).join(","),lo=pts.map(p=>p.lon.toFixed(4)).join(",");
         const j=await get(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&hourly=precipitation_probability,precipitation&minutely_15=precipitation&forecast_hours=3&forecast_minutely_15=6&past_hours=1&timeformat=unixtime&timezone=auto`);
         D.model=Array.isArray(j)?j:[j];D.modelAt=Date.now()}catch(e){LOG(D.id,"model error",String(e));if(Date.now()-D.modelAt>2*3600000)D.model=null}}
