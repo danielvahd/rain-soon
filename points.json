@@ -694,6 +694,764 @@
     "lon": -5.1078,
     "cov": true
    }
+  ],
+  "ims": [
+   {
+    "id": 0,
+    "lat": 32.8174,
+    "lon": 35.7622,
+    "cov": true,
+    "sid": 2,
+    "name": "AVNE ETAN",
+    "added": "2026-12-17T22:12:40.974Z"
+   },
+   {
+    "id": 1,
+    "lat": 32.88,
+    "lon": 35.6504,
+    "cov": true,
+    "sid": 6,
+    "name": "BET ZAYDA",
+    "added": "2026-12-17T22:12:40.974Z"
+   },
+   {
+    "id": 2,
+    "lat": 32.7024,
+    "lon": 35.5839,
+    "cov": true,
+    "sid": 8,
+    "name": "ZEMAH",
+    "added": "2026-12-17T22:12:40.974Z"
+   },
+   {
+    "id": 3,
+    "lat": 32.6978,
+    "lon": 35.5101,
+    "cov": true,
+    "sid": 11,
+    "name": "YAVNEEL",
+    "added": "2026-12-17T22:12:40.974Z"
+   },
+   {
+    "id": 4,
+    "lat": 32.7053,
+    "lon": 35.4069,
+    "cov": true,
+    "sid": 13,
+    "name": "TAVOR KADOORIE",
+    "added": "2026-12-17T22:12:40.974Z"
+   },
+   {
+    "id": 5,
+    "lat": 32.596,
+    "lon": 35.2769,
+    "cov": true,
+    "sid": 16,
+    "name": "AFULA NIR HAEMEQ",
+    "added": "2026-12-17T22:12:40.974Z"
+   },
+   {
+    "id": 6,
+    "lat": 32.1752,
+    "lon": 35.0959,
+    "cov": true,
+    "sid": 20,
+    "name": "QARNE SHOMERON",
+    "added": "2026-12-17T22:12:40.974Z"
+   },
+   {
+    "id": 7,
+    "lat": 32.1056,
+    "lon": 35.2114,
+    "cov": true,
+    "sid": 21,
+    "name": "ARIEL",
+    "added": "2026-12-17T22:12:40.974Z"
+   },
+   {
+    "id": 8,
+    "lat": 31.7704,
+    "lon": 35.1973,
+    "cov": true,
+    "sid": 22,
+    "name": "JERUSALEM GIVAT RAM",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 9,
+    "lat": 31.7806,
+    "lon": 35.2217,
+    "cov": true,
+    "sid": 23,
+    "name": "JERUSALEM CENTRE",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 10,
+    "lat": 31.9449,
+    "lon": 35.1499,
+    "cov": true,
+    "sid": 24,
+    "name": "HAR HARASHA",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 11,
+    "lat": 31.6898,
+    "lon": 34.9744,
+    "cov": true,
+    "sid": 25,
+    "name": "NETIV HALAMED HE",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 12,
+    "lat": 31.3568,
+    "lon": 35.0662,
+    "cov": true,
+    "sid": 28,
+    "name": "SHANI",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 13,
+    "lat": 31.25,
+    "lon": 35.1855,
+    "cov": true,
+    "sid": 29,
+    "name": "ARAD",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 14,
+    "lat": 31.9973,
+    "lon": 35.4509,
+    "cov": true,
+    "sid": 30,
+    "name": "GILGAL",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 15,
+    "lat": 30.7787,
+    "lon": 35.2389,
+    "cov": true,
+    "sid": 33,
+    "name": "HAZEVA",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 16,
+    "lat": 29.8851,
+    "lon": 35.0771,
+    "cov": true,
+    "sid": 36,
+    "name": "YOTVATA",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 17,
+    "lat": 32.8034,
+    "lon": 35.0548,
+    "cov": true,
+    "sid": 41,
+    "name": "HAIFA REFINERIES",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 18,
+    "lat": 32.7611,
+    "lon": 35.0208,
+    "cov": true,
+    "sid": 42,
+    "name": "HAIFA UNIVERSITY",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 19,
+    "lat": 32.774,
+    "lon": 35.0225,
+    "cov": true,
+    "sid": 43,
+    "name": "HAIFA TECHNION",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 20,
+    "lat": 32.6808,
+    "lon": 34.9594,
+    "cov": true,
+    "sid": 44,
+    "name": "EN KARMEL",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 21,
+    "lat": 32.5724,
+    "lon": 34.9546,
+    "cov": true,
+    "sid": 45,
+    "name": "ZIKHRON YAAQOV",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 22,
+    "lat": 32.4732,
+    "lon": 34.8815,
+    "cov": true,
+    "sid": 46,
+    "name": "HADERA PORT",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 23,
+    "lat": 32.0073,
+    "lon": 34.8138,
+    "cov": true,
+    "sid": 54,
+    "name": "BET DAGAN",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 24,
+    "lat": 31.2716,
+    "lon": 34.3894,
+    "cov": true,
+    "sid": 58,
+    "name": "BESOR FARM",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 25,
+    "lat": 32.98,
+    "lon": 35.507,
+    "cov": true,
+    "sid": 62,
+    "name": "ZEFAT HAR KENAAN",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 26,
+    "lat": 29.5526,
+    "lon": 34.952,
+    "cov": true,
+    "sid": 64,
+    "name": "ELAT",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 27,
+    "lat": 31.0306,
+    "lon": 35.3919,
+    "cov": true,
+    "sid": 65,
+    "name": "SEDOM",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 28,
+    "lat": 32.6028,
+    "lon": 35.0964,
+    "cov": true,
+    "sid": 67,
+    "name": "EN HASHOFET",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 29,
+    "lat": 33.0653,
+    "lon": 35.2173,
+    "cov": true,
+    "sid": 73,
+    "name": "ELON",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 30,
+    "lat": 31.8166,
+    "lon": 34.7244,
+    "cov": true,
+    "sid": 74,
+    "name": "QEVUZAT YAVNE",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 31,
+    "lat": 31.7248,
+    "lon": 34.9762,
+    "cov": true,
+    "sid": 75,
+    "name": "BEIT JIMAL",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 32,
+    "lat": 31.6644,
+    "lon": 35.1233,
+    "cov": true,
+    "sid": 77,
+    "name": "ROSH ZURIM",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 33,
+    "lat": 32.8466,
+    "lon": 35.1123,
+    "cov": true,
+    "sid": 78,
+    "name": "AFEQ",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 34,
+    "lat": 31.5036,
+    "lon": 34.648,
+    "cov": true,
+    "sid": 79,
+    "name": "DOROT",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 35,
+    "lat": 31.6585,
+    "lon": 34.6798,
+    "cov": true,
+    "sid": 82,
+    "name": "NEGBA",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 36,
+    "lat": 32.1598,
+    "lon": 35.3513,
+    "cov": true,
+    "sid": 90,
+    "name": "ITAMAR",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 37,
+    "lat": 30.8702,
+    "lon": 34.795,
+    "cov": true,
+    "sid": 98,
+    "name": "SEDE BOQER",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 38,
+    "lat": 32.8627,
+    "lon": 35.3739,
+    "cov": true,
+    "sid": 99,
+    "name": "DEIR HANNA",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 39,
+    "lat": 33.0806,
+    "lon": 35.1079,
+    "cov": true,
+    "sid": 106,
+    "name": "ROSH HANIQRA",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 40,
+    "lat": 32.3877,
+    "lon": 34.9376,
+    "cov": true,
+    "sid": 107,
+    "name": "EN HAHORESH",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 41,
+    "lat": 31.0708,
+    "lon": 34.8513,
+    "cov": true,
+    "sid": 112,
+    "name": "ZOMET HANEGEV",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 42,
+    "lat": 32.8214,
+    "lon": 35.6053,
+    "cov": true,
+    "sid": 115,
+    "name": "LEV KINERET",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 43,
+    "lat": 31.791,
+    "lon": 34.805,
+    "cov": true,
+    "sid": 121,
+    "name": "HAFEZ HAYYIM",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 44,
+    "lat": 32.915,
+    "lon": 35.5135,
+    "cov": true,
+    "sid": 123,
+    "name": "AMMIAD",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 45,
+    "lat": 31.8342,
+    "lon": 34.6377,
+    "cov": true,
+    "sid": 124,
+    "name": "ASHDOD PORT",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 46,
+    "lat": 32.058,
+    "lon": 34.7588,
+    "cov": true,
+    "sid": 178,
+    "name": "TEL AVIV COAST",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 47,
+    "lat": 32.7078,
+    "lon": 35.1784,
+    "cov": true,
+    "sid": 186,
+    "name": "NEWE YAAR",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 48,
+    "lat": 31.7878,
+    "lon": 35.1258,
+    "cov": true,
+    "sid": 188,
+    "name": "ZOVA",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 49,
+    "lat": 33.1716,
+    "lon": 35.6133,
+    "cov": true,
+    "sid": 202,
+    "name": "KEFAR BLUM",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 50,
+    "lat": 32.8847,
+    "lon": 35.3012,
+    "cov": true,
+    "sid": 205,
+    "name": "ESHHAR",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 51,
+    "lat": 32.4679,
+    "lon": 35.4888,
+    "cov": true,
+    "sid": 206,
+    "name": "EDEN FARM",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 52,
+    "lat": 30.3655,
+    "lon": 35.1479,
+    "cov": true,
+    "sid": 207,
+    "name": "PARAN",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 53,
+    "lat": 31.6394,
+    "lon": 34.5215,
+    "cov": true,
+    "sid": 208,
+    "name": "ASHQELON PORT",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 54,
+    "lat": 31.5881,
+    "lon": 35.3916,
+    "cov": true,
+    "sid": 210,
+    "name": "METZOKE DRAGOT",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 55,
+    "lat": 31.774,
+    "lon": 35.2961,
+    "cov": true,
+    "sid": 218,
+    "name": "MAALE ADUMMIM",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 56,
+    "lat": 32.481,
+    "lon": 35.415,
+    "cov": true,
+    "sid": 224,
+    "name": "MAALE GILBOA",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 57,
+    "lat": 32.9052,
+    "lon": 35.7487,
+    "cov": true,
+    "sid": 227,
+    "name": "GAMLA",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 58,
+    "lat": 31.8052,
+    "lon": 35.501,
+    "cov": true,
+    "sid": 228,
+    "name": "BET HAARAVA",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 59,
+    "lat": 30.048,
+    "lon": 35.0233,
+    "cov": true,
+    "sid": 232,
+    "name": "NEOT SMADAR",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 60,
+    "lat": 32.8835,
+    "lon": 35.5792,
+    "cov": true,
+    "sid": 233,
+    "name": "KEFAR NAHUM",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 61,
+    "lat": 31.6303,
+    "lon": 34.7913,
+    "cov": true,
+    "sid": 236,
+    "name": "GAT",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 62,
+    "lat": 33.2404,
+    "lon": 35.5696,
+    "cov": true,
+    "sid": 241,
+    "name": "KEFAR GILADI",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 63,
+    "lat": 31.8341,
+    "lon": 34.9616,
+    "cov": true,
+    "sid": 259,
+    "name": "NAHSHON",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 64,
+    "lat": 32.5564,
+    "lon": 35.0725,
+    "cov": true,
+    "sid": 263,
+    "name": "GALED",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 65,
+    "lat": 32.956,
+    "lon": 35.3287,
+    "cov": true,
+    "sid": 269,
+    "name": "HARASHIM",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 66,
+    "lat": 30.7877,
+    "lon": 34.7712,
+    "cov": true,
+    "sid": 271,
+    "name": "AVDAT",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 67,
+    "lat": 31.7319,
+    "lon": 34.6348,
+    "cov": true,
+    "sid": 274,
+    "name": "NIZZAN",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 68,
+    "lat": 32.13,
+    "lon": 34.8324,
+    "cov": true,
+    "sid": 275,
+    "name": "HAKFAR HAYAROK",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 69,
+    "lat": 30.7911,
+    "lon": 34.4715,
+    "cov": true,
+    "sid": 338,
+    "name": "EZUZ",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 70,
+    "lat": 32.9836,
+    "lon": 35.0923,
+    "cov": true,
+    "sid": 343,
+    "name": "SHAVE ZIYYON",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 71,
+    "lat": 31.205,
+    "lon": 34.9227,
+    "cov": true,
+    "sid": 349,
+    "name": "NEVATIM",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 72,
+    "lat": 31.3812,
+    "lon": 34.8729,
+    "cov": true,
+    "sid": 350,
+    "name": "LAHAV",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 73,
+    "lat": 33.0255,
+    "lon": 35.577,
+    "cov": true,
+    "sid": 353,
+    "name": "AYYELET HASHAHAR",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 74,
+    "lat": 32.6833,
+    "lon": 35.6008,
+    "cov": true,
+    "sid": 355,
+    "name": "MASSADA",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 75,
+    "lat": 32.439,
+    "lon": 35.5106,
+    "cov": true,
+    "sid": 366,
+    "name": "SEDE ELIYYAHU",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 76,
+    "lat": 30.6125,
+    "lon": 34.7967,
+    "cov": true,
+    "sid": 379,
+    "name": "MIZPE RAMON",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 77,
+    "lat": 32.5462,
+    "lon": 35.3945,
+    "cov": true,
+    "sid": 380,
+    "name": "TEL YOSEF",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 78,
+    "lat": 30.983,
+    "lon": 34.708,
+    "cov": true,
+    "sid": 381,
+    "name": "ASHALIM",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 79,
+    "lat": 31.2642,
+    "lon": 34.8045,
+    "cov": true,
+    "sid": 411,
+    "name": "BEER SHEVA BGU",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 80,
+    "lat": 33.2254,
+    "lon": 35.6337,
+    "cov": true,
+    "sid": 499,
+    "name": "DAFNA",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 81,
+    "lat": 32.7104,
+    "lon": 35.3034,
+    "cov": true,
+    "sid": 500,
+    "name": "NAZARETH",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 82,
+    "lat": 32.7724,
+    "lon": 35.5458,
+    "cov": true,
+    "sid": 502,
+    "name": "TIBERIAS",
+    "added": "2026-12-17T22:12:41.460Z"
+   },
+   {
+    "id": 83,
+    "lat": 31.7621,
+    "lon": 35.4109,
+    "cov": true,
+    "sid": 506,
+    "name": "NABI MUSA",
+    "added": "2026-12-17T22:12:41.460Z"
+   }
   ]
  }
 }
