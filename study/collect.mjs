@@ -3,7 +3,8 @@
 // Sets: "il" (50 random + 10 Gush Dan), "uk" (50 random), and from Dec 17 "ims":
 // one point at each Meteorological Service rain station, plus the stations' own
 // 10-minute rain readings in data/gauge-DATE.csv, so the radar can be checked
-// against real gauges.
+// against real gauges. Also wind at three heights in data/wind-SET-DATE.csv,
+// to compare later with the radar's own motion estimate.
 // Usage: node study/collect.mjs <site index.html> <data dir> <minutes to run>
 import fs from "node:fs";import zlib from "node:zlib";import vm from "node:vm";import crypto from "node:crypto";import path from "node:path";import {execSync} from "node:child_process";
 const [,,SITE,DATA,RUNMIN="5"]=process.argv;
@@ -150,8 +151,13 @@ async function main(){
     // model (Open-Meteo), refreshed every 30 minutes (stations: 60) for all points of a set in one request
     if(!D.model||Date.now()-D.modelAt>D.modelEvery*60000){try{
         const la=pts.map(p=>p.lat.toFixed(4)).join(","),lo=pts.map(p=>p.lon.toFixed(4)).join(",");
-        const j=await get(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&hourly=precipitation_probability,precipitation&minutely_15=precipitation&forecast_hours=3&forecast_minutely_15=6&past_hours=1&timeformat=unixtime&timezone=auto`);
-        D.model=Array.isArray(j)?j:[j];D.modelAt=Date.now()}catch(e){LOG(D.id,"model error",String(e));if(Date.now()-D.modelAt>2*3600000)D.model=null}}
+        // wind at three heights comes in the same request (it does not change the forecast); it is kept to compare later
+        // with the radar's own motion estimate (spd, vx, vy in the fc files). If the request with wind fails, ask without it.
+        const base=`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&minutely_15=precipitation&forecast_hours=3&forecast_minutely_15=6&past_hours=1&timeformat=unixtime&timezone=auto&hourly=precipitation_probability,precipitation`;
+        let j;try{j=await get(base+","+WIND_VARS.join(","))}catch(e){LOG(D.id,"model with wind failed, retrying without",String(e).slice(0,120));j=await get(base)}
+        D.model=Array.isArray(j)?j:[j];D.modelAt=Date.now();
+        try{windRows(D,pts)}catch(e){LOG(D.id,"wind error",String(e).slice(0,200))}
+      }catch(e){LOG(D.id,"model error",String(e));if(Date.now()-D.modelAt>2*3600000)D.model=null}}
     // the site's forecast for each point, as a visitor at that point would get it right now
     const last4=past.slice(-4).map(f=>f.time).filter(t=>grids.has(t));
     const nowS=Date.now()/1000,rows=[];
@@ -167,6 +173,15 @@ async function main(){
     LOG(D.id,"cycle ok: frames",grids.size,"new obs",obs.length,"forecasts",rows.length,"model",!!D.model);
   }
 }
+// wind from Open-Meteo at about 1.5, 3 and 5.5 km: speed in km/h, direction it blows FROM in degrees.
+// One row per point and hour, each time the model is refreshed (tr = refresh time, ht = the hour).
+// The file name starts with "wind-" so the study page does not read it as a set's file.
+const WIND_VARS=["wind_speed_850hPa","wind_direction_850hPa","wind_speed_700hPa","wind_direction_700hPa","wind_speed_500hPa","wind_direction_500hPa"];
+function windRows(D,pts){const tr=Math.round(Date.now()/1000),rows=[];
+  pts.forEach((p,k)=>{const h=D.model[k]&&D.model[k].hourly;if(!h||!h.time||!h[WIND_VARS[0]])return;
+    h.time.forEach((t,i)=>rows.push([tr,p.id,t,...WIND_VARS.map(v=>{const x=h[v]&&h[v][i];return x==null?"":x})].join(",")))});
+  append(`data/wind-${D.id}-${dayOf(tr)}.csv`,"tr,pt,ht,ws850,wd850,ws700,wd700,ws500,wd500",rows);
+  LOG(D.id,"wind rows",rows.length)}
 // same arithmetic as the site's getModel(), for one point at time now
 function modelAt_m(j,now){const h=j.hourly,t=h.time;let i=t.findIndex((x,k)=>x<=now&&now<(t[k+1]??x+3600));if(i<0)return null;
   const p0=(h.precipitation_probability[i]??0)/100,p1=(h.precipitation_probability[i+1]??h.precipitation_probability[i]??0)/100;
