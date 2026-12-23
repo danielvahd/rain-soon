@@ -160,7 +160,7 @@ function renderStatus(){
    <div class="tile"><div class="k">ימי איסוף</div><div class="v">${num(days,1)}</div><div class="s">מתוך 7 לפחות · ${D.F.length?"מ־"+hm(D.F[0]):""}</div></div>
    <div class="tile"><div class="k">תחזיות שנשמרו</div><div class="v">${D.fc.length.toLocaleString("he-IL")}</div><div class="s">${D.pts.length} נקודות ב${D.set=="uk"?"בריטניה":"ישראל"}</div></div>
    <div class="tile"><div class="k">תמונות מכ״ם</div><div class="v">${D.F.length}</div><div class="s">${wetFrames} עם גשם באחת הנקודות</div></div></div>
-   <p class="note">הנתונים נשמרים בערך כל 30 דקות. האיסוף מתוכנן לרוץ עד 26.12.2026.</p>`;
+   <p class="note">הנתונים נשמרים בערך כל 30 דקות. האיסוף מתוכנן לרוץ עד 9.1.2027.</p>`;
 }
 // ---------- observation helpers
 function fIndex(t){let lo=0,hi=D.F.length-1;if(hi<0||t<D.F[0]-60||t>D.F[hi]+60)return -1;while(lo<hi){const m=(lo+hi+1)>>1;if(D.F[m]<=t)lo=m;else hi=m-1}return lo}

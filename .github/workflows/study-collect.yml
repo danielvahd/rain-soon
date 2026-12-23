@@ -13,7 +13,7 @@ concurrency:
   group: study-collect
   cancel-in-progress: false
 env:
-  END_DATE: "2026-12-26"
+  END_DATE: "2027-01-09"
 jobs:
   collect:
     runs-on: ubuntu-latest
